@@ -736,7 +736,7 @@
     {
       "id": "CRED",
       "lane": "ledger",
-      "label": "Algorithm-tagged credentials and addresses (algorithm-agnostic)",
+      "label": "28-byte domain-tagged key hashes and scheme-tagged addresses (algorithm-agnostic)",
       "durationMonths": 1,
       "dependsOn": [],
       "refs": "PQ-009, 1.21, 2.05, CIP-0019 · from January",
@@ -1198,7 +1198,7 @@
     {
       "id": "VRFINT",
       "lane": "consensus",
-      "label": "PQ VRF integration (placeholder primitives; at risk until the June VRF decision)",
+      "label": "PQ VRF integration (placeholder primitives; moves to a later variant if the June decision takes the fallback)",
       "durationMonths": 4,
       "dependsOn": [
         "IFACE",
@@ -1223,7 +1223,7 @@
     {
       "id": "VRFDROP",
       "lane": "consensus",
-      "label": "Drop in real VRF primitives and exact sizes",
+      "label": "Drop in real VRF primitives and exact sizes (only if Euler keeps a PQ VRF)",
       "durationMonths": 0.5,
       "dependsOn": [
         "PRIMC",
@@ -2213,7 +2213,7 @@
     {
       "id": "T6",
       "lane": "testnet",
-      "label": "R6 · PQ leader election",
+      "label": "R6 · PQ leader election (or the classical-VRF fallback, decided in June)",
       "durationMonths": 0.5,
       "dependsOn": [
         "T5",

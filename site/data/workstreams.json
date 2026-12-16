@@ -50,7 +50,7 @@
         "coverage": "full"
       }
     ],
-    "cipNote": "#1346 adds credential constructor [2, alg_ref, pq_keyhash] and witness-set key 9. Its native-script constructor 7 and voter kinds 5/6 may be unnecessary in the plan: PQ key hashes are 28 bytes, so existing fields can carry them, and voters stay identified by pool ID and DRep ID. KES and VRF fields are algorithm-tagged byte strings with generous bounds; exact sizes arrive in June."
+    "cipNote": "#1346 adds credential constructor [2, alg_ref, pq_keyhash] and witness-set key 9. The plan proposes instead 28-byte key hashes over a domain tag, the algorithm ID and the key, with the algorithm ID carried in a new address header type (D22); native-script constructor 7 and voter kinds 5/6 then go away, and voters stay identified by pool ID and DRep ID. KES and VRF fields are algorithm-tagged byte strings with generous bounds; exact sizes arrive in June."
   },
   {
     "id": "WS03",

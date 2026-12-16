@@ -14,7 +14,7 @@
         "Reference a consensus-layer companion CIP for KES, VRF, operational certificates through the cold-key map, the issue counter per pool ID, and the block-production variants (one or two per era) with the parameter that swaps between them. Consensus BLS replacement is out of scope (later consensus CIP).",
         "State the size envelope per transaction, not per witness; size limits are protocol parameters set from benchmarks.",
         "Path to Active: wallet and exchange support is not a precondition for the fork; Active when PQ Readiness is enacted on mainnet; PQ Enabled may never be needed.",
-        "Possible simplification: let PQ key hashes satisfy the existing required-signer field and native-script sig constructor."
+        "Replace the [2, alg_ref, pq_keyhash] constructor: credentials keep a 28-byte key hash (Blake2b-224 over a domain tag, the algorithm ID and the key), and addresses for new credentials carry the algorithm ID under a new CIP-0019 header type, checked against the witness at spend time. Native-script constructor 7 and voter kinds 5 and 6 go away. Pending the co-authors."
       ] },
     { "pr": 1371, "url": "https://github.com/cardano-foundation/CIPs/pull/1371", "title": "Post-quantum migration: technical foundations and transition mechanisms", "authors": "Research team (five authors)", "category": "Consensus", "planStatus": "baseline", "summary": "A strategic baseline answering CPS-0030: protection goals, PQ signature candidates, measured capacity and diffusion costs, and migration paths for pool cold keys and op certs, KES, VRF, payment and stake credentials, governance credentials, scripts, recovery and checkpoints. Component CIPs follow; no dates.",
       "revisions": [
@@ -30,8 +30,8 @@
   ],
   "needed": [
     { "title": "Algorithm CIP", "due": "Q1 2027", "scope": "A component CIP under #1371. ML-DSA and SLH-DSA parameter sets (two hardness families), sizes and fee implications.", "task": "F.10" },
-    { "title": "Consensus-layer CIP", "due": "Q1 2027", "scope": "A component CIP under #1371. PQ KES and VRF, operational certificates through the cold-key map with the cold key sent only when an op cert is introduced, a KES scheme identifier, block-production variants (one or two per era) and the swap parameter, pulser eligibility. States that replacing consensus BLS (Peras/Leios) is out of scope: 2027 meets the aggregation research deadline (end of June) and PQ certificates follow in the later era that implements #1347.", "task": "F.11" },
+    { "title": "Consensus-layer CIP", "due": "Q1 2027", "scope": "A component CIP under #1371. PQ KES and VRF, operational certificates through the cold-key map with the cold key sent only when an op cert is introduced, a KES scheme identifier, VRF credentials as (scheme, key hash) with the PQ VRF separable from Euler if research isn't ready, block-production variants (one or two per era) and the swap parameter, pulser eligibility. States that replacing consensus BLS (Peras/Leios) is out of scope: 2027 meets the aggregation research deadline (end of June) and PQ certificates follow in the later era that implements #1347.", "task": "F.11" },
     { "title": "CIP-0175 update", "due": "Q1 2027", "scope": "Pool voting credential (key or script, any accepted algorithm, set by the cold credential); must ship in the Euler fork. Proposed softly: a pool update certificate with optional fields (key fields need only the cold credential, economic fields also the owners); the design works without it. Agreed with its author. Pending its author's agreement.", "task": null },
-    { "title": "CIP-0019 address header", "due": "Q1 2027", "scope": "Header value and layout for PQ addresses.", "task": null }
+    { "title": "CIP-0019 address header", "due": "Q1 2027", "scope": "A new header type for scheme-tagged addresses: the existing layout plus the algorithm ID for each key part. Key hashes stay 28 bytes.", "task": null }
   ]
 }

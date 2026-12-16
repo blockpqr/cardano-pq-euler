@@ -80,7 +80,7 @@ Euler adds no PQ-specific certificate types. Pool, DRep and CC credentials becom
 **Credential framework (from January).** Built without waiting for the algorithm choice:
 
 - 2-byte algorithm IDs and an `acceptedAlgorithms` protocol parameter with a status per role (pool cold, pool voting, DRep, CC hot, CC cold). A hard fork adds an algorithm; a parameter change retires it for a role. Payment and stake keys aren't retired in Euler.
-- Credential constructor `[2, alg_ref, pq_keyhash]`; the PQ key hash is Blake2b-224, still 28 bytes.
+- Credentials keep a 28-byte key hash: Blake2b-224 over a domain tag, the algorithm ID and the key. Native-script `sig`, required signers, Plutus signatories and governance credentials accept PQ keys unchanged. Addresses for new credentials carry the algorithm ID under a new CIP-0019 header type, checked against the witness at spend time, so later eras can find funds by scheme. This replaces #1346's `[2, alg_ref, pq_keyhash]` constructor, pending the co-authors.
 - Witness-set key 9 for PQ witnesses, and the hybrid rule: both halves verify until the classical part is retired.
 
 **Certificates and state maps (February–April, about 3 months, on the critical path).**
@@ -113,7 +113,7 @@ Each era carries one or two block-production variants. Euler has two, classic an
 
 - **Hard fork combinator (February):** Euler added to the Cardano block type, with the era transition from Dijkstra.
 - **KES (May–July):** hash-based KES signatures in Euler headers. Operational certificates are checked against the pool's current cold key through the pool ID → cold-key map. The issue counter stays keyed by pool ID across rotations, so old certificates can't be replayed. This step needs the ledger's cold-key map, which is why that map is on the critical path. Following #1371, a header carries the cold public key and signature only when it introduces a new op cert (about 0.38% of mainnet headers); later headers carry the pool key hash, and nodes check the op cert against the one already verified on that chain. The op cert also gains a KES scheme identifier.
-- **VRF (April–July):** the PQ VRF in leader checks and nonce derivation, built against placeholders and dropped in once research reports. At risk: #1371 says current PQ VRF constructions have large proofs and are a risk for 2027, and leader election may be redesigned. The end of June is the decision point for whether Euler's PQ variant includes a PQ VRF.
+- **VRF (April–July):** the PQ VRF in leader checks and nonce derivation, built against placeholders and dropped in once research reports. At risk: #1371 says current PQ VRF constructions have large proofs and are a risk for 2027, and leader election may be redesigned. The end of June is the decision point. If there's no practical PQ VRF by then, Euler's PQ variant is PQ cold keys and PQ KES with the classical VRF: forged blocks and pool impersonation are still stopped, a pool's leader schedule stays exposed, and a later hard fork adds a PQ VRF variant. Pool parameters carry a generic list of (VRF scheme, key hash), at most one per variant, so the ledger doesn't wait on the decision.
 - **Protocol switch (August–September):** the Praos → Euler protocol switch, mixed-era chain selection and rollback tests, and the parameter that swaps the block-production variant.
 - **The swap:** headers must carry PQ KES op certs and leader checks use each pool's PQ VRF key; pools without one leave the leader schedule. Consensus BLS for Peras/Leios stays: 2027 only meets the aggregation research deadline (a candidate comparison by the end of June), and PQ certificates ship in the later era that implements #1347. Governance can swap quickly if an attack looks viable. Plutus BLS12-381 built-ins are untouched.
 
@@ -214,10 +214,10 @@ Four of the six lines in the draft of BlockPQR's 2027/8 budget proposal fund Eul
 **Open decisions**
 
 - [ ] Does the Research team's VRF keep the key, output and proof shape? If not, the ledger gains new state and the plan needs rework.
-- [ ] Can PQ key hashes satisfy existing required signers and native-script `sig` conditions? If yes, constructor 7 and new voter kinds are unnecessary.
+- [ ] Do the co-authors accept credential hashes with scheme-tagged addresses in place of #1346's constructor?
 - [ ] Confirm each core engineering entity's PQ scope and funding.
 - [ ] Retire Ed25519 for all governance roles in one parameter change, or role by role?
-- [ ] Does Euler's PQ block-production variant include a PQ VRF? Decide at the end of June (#1371 flags VRF proof size as a 2027 risk).
+- [ ] Does Euler's PQ block-production variant include a PQ VRF, or use the classical-VRF fallback? Decide at the end of June.
 - [ ] At a governance retirement, do classical votes on pending actions still count, and how do paused participants affect thresholds?
 - [ ] Security argument for permanent cold-key rotation (consensus proof review).
 
