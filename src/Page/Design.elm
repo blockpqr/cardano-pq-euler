@@ -76,11 +76,15 @@ view data =
                             [ a [ href c.url ] [ text ("#" ++ String.fromInt c.pr ++ " " ++ c.title) ]
                             , span [ class ("pill status-" ++ c.planStatus) ]
                                 [ text
-                                    (if c.planStatus == "later-work" then
-                                        "Later work"
+                                    (case c.planStatus of
+                                        "later-work" ->
+                                            "Later work"
 
-                                     else
-                                        "In Euler, needs revising"
+                                        "baseline" ->
+                                            "Umbrella baseline"
+
+                                        _ ->
+                                            "In Euler, needs revising"
                                     )
                                 ]
                             ]

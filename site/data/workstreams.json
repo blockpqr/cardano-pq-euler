@@ -322,7 +322,7 @@
         "coverage": "partial"
       }
     ],
-    "cipNote": "Plutus scripts that verify Ed25519 themselves are not covered by #1346 and must migrate using the PQ built-ins."
+    "cipNote": "Plutus scripts that verify Ed25519 themselves are not covered by #1346 and must migrate using the PQ built-ins. #1371 shows hash-based signatures (SLH-DSA) already verify within one transaction's budget; a Falcon-512 verifier uses about 90% of it and ML-DSA-44 doesn't fit, so it asks for a SHAKE built-in and either lattice helper built-ins or complete verifiers."
   },
   {
     "id": "WS15",

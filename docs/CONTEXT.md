@@ -41,12 +41,12 @@ The Cardano 2030 Strategic Framework (https://product.cardano.intersectmbo.org/v
 
 - Code complete: credential framework → pool/DRep certificate and map work (Feb–Apr) → KES integration on placeholders (May–Jul) → protocol switch and block-production swap (Aug–Sep). Real KES/VRF drop in by mid-August, about one month of float.
 - Data services' chain (node queries → gRPC/Ogmios/Kupo → HTTP APIs) has no float before preprod.
-- The biggest open risk: if the Research team's VRF is not a key/output/proof VRF, the ledger gains new state and the plan needs rework.
+- The biggest open risk is the PQ VRF. The Research team's #1371 (16 December) says current constructions have large proofs and are a risk for 2027, and leader election may be redesigned. Decide at the end of June whether Euler's PQ block-production variant includes a PQ VRF; the VRF integration items are already deferrable. If the VRF isn't a key/output/proof VRF, the ledger also gains new state.
 - Other open questions are in `site/data/decisions.json`.
 
 ## CIP drafts
 
-#1346 (credential migration) stays in Euler but is being revised into PQ Readiness and PQ Enabled (decision 16), with SPO changes in CIP-0175 (decision 17). #1347 (retirement) takes on everything forced or permanent and, with #1348 (unclaimed property), is later work. New CIPs needed in Q1: an algorithm CIP and a consensus-layer CIP.
+#1346 (credential migration) stays in Euler but is being revised into PQ Readiness and PQ Enabled (decision 16), with SPO changes in CIP-0175 (decision 17). #1347 (retirement) takes on everything forced or permanent and, with #1348 (unclaimed property), is later work. New CIPs needed in Q1: an algorithm CIP and a consensus-layer CIP, as component CIPs under #1371, the Research team's umbrella baseline for PQ migration (opened 16 December 2026).
 
 **Read `docs/cip-revisions.md`** for the full set of proposed CIP changes, the comments on #1346 so far and the next steps. The short form is in `site/data/cips.json`.
 
@@ -65,5 +65,5 @@ BlockPQR's 2027/8 proposal: theme "Maintenance and Security", four parts and 13 
 - Earlier drafts of the plan assumed longer, serial durations (mainnet 2029). The user rejected those as padded; durations are now realistic engineering estimates. Treat the months as a plan to hold teams to, and recompute if team leads give better numbers.
 - Later in the same session: CIP-159 Part 2 added as WS25 (decision D15), the independent audit replaced by audit as we go (D16), other organisations named by team only, and the sources moved out of the repository.
 - Later on 15 December 2026: read the comments on #1346 and agreed the Readiness/Enabled split, moving deadlines and forced migration to #1347, and putting the SPO voting credential and a pool update certificate in CIP-0175. Details in `docs/cip-revisions.md`.
-- 16 December 2026: replaced the PQ protocol-version bump with parameters: authorized keys of any accepted algorithm, per-role retirement in `acceptedAlgorithms`, and one or two block-production variants per era swapped by a parameter (decisions 5, 9, 10, 16–18). The pool update certificate became a soft proposal. CIP-0175 signed off on taking the voting credential and the soft update certificate. Wallets and Hydra became teams of their own; BlockPQR carries Hydra. Added the Strategy 2030 mapping.
+- 16 December 2026: replaced the PQ protocol-version bump with parameters: authorized keys of any accepted algorithm, per-role retirement in `acceptedAlgorithms`, and one or two block-production variants per era swapped by a parameter (decisions 5, 9, 10, 16–18). The pool update certificate became a soft proposal. CIP-0175 signed off on taking the voting credential and the soft update certificate. Wallets and Hydra became teams of their own; BlockPQR carries Hydra. Added the Strategy 2030 mapping. Read #1371 and adopted its op cert reuse (D20); the PQ VRF risk, the address format and pending-vote handling are under discussion.
 - Source material (strategy, core picture, proposal, text extracted from the delivery plan, workbook, research programme deck and summary, and the DRep brief) is kept outside the repository; ask Samuel for copies rather than expecting them in a clone.

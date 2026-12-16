@@ -81,6 +81,27 @@ CIP-0175 (Ryan Wiley) is updated rather than #1346 defining pool changes.
 - **gitmachtl:** hardware wallets move slowly; check what vendors already support, what firmware can add, and what needs new hardware; align with a hardware vendor's published PQ roadmap. Reply: agree; Euler doesn't make wallet PQ support a precondition; algorithm choice (hybrid, hash-based) affects what devices can do; track vendor readiness under the ecosystem workstream.
 - **cardanobikes:** preprod data for open question 9. Plutus-script PQ stake and DRep credentials work today (LMS about 0.5 ADA per action, SLH-DSA-128s about 0.9, Falcon-512 about 0.96). State the envelope per transaction: two SLH-DSA-128s signatures leave 672 B of a 16 KB transaction and a 2-of-3 spend goes over. The size fee outweighs the in-script check. Pool certificates and SPO votes can't be scripts. Reply: thanks; supports question 9 as interim protection before Euler; the envelope and fee points feed the size-parameter change above.
 
+## #1371: the Research team's umbrella baseline (opened 2026-12-16)
+
+"Post-quantum migration: technical foundations and transition mechanisms", category Consensus, five Research team authors, answering CPS-0030. A strategic baseline: protection goals, signature candidates, measured capacity and diffusion costs, and migration paths per component. Component CIPs follow; no dates. #1346 is effectively its ledger credential component.
+
+**Adopted into the plan (uncontroversial):**
+
+- Op cert reuse (section 2.1.2, decision D20): the cold public key and signature travel only when an op cert is introduced (about 0.38% of headers); later headers carry the pool key hash. Settles our question about storing full PQ cold keys. The op cert gains a `kes_scheme` field (section 2.2.4).
+- Pending votes and thresholds (section 2.5.3): it warns that excluding unmigrated DReps' stake can concentrate authority and asks how pending classical votes are treated. Added as an open question; #1346 needs a rule.
+- Permanent cold-key rotation (section 2.1.4): it offers permanent rotation through re-registration as an alternative to a one-off binding window, and says its security needs analysis. Ours is permanent rotation; added to the consensus proof review.
+- Native minting policies (section 2.6.1): moving a policy to PQ creates new tokens unless the ledger can re-point a policy ID. Later work.
+- Plutus (section 2.6.2): a SHAKE built-in and either lattice helper built-ins or complete Falcon/ML-DSA verifiers. Added to the Plutus team's scope.
+- Urgency: NIST IR 8547 (deprecated after 2030, disallowed after 2035), NIST's December 2026 statement and the NSA's call to accelerate; "prepare for PQ cryptography to be needed as early as 2027". On the Strategy page.
+
+**Where it agrees with us:** a `kes_scheme` in the op cert with classical KES kept until a governance parameter makes PQ mandatory, no hard fork for that step; mixing VRF schemes across pools needs more analysis (supports the all-or-nothing swap); preserving pool IDs and DRep identities; CC through hot keys and Update Committee; governance before payments; hybrid EdDSA + PQ with both required; capacity numbers (ML-DSA-44 keeps 19% of transaction capacity, Falcon-512 36%) that back voluntary PQ and classical block production until needed; checkpoints anchored while classical signatures are trusted; Leios, Peras, Hydra and Mithril out of scope.
+
+**Under discussion:**
+
+1. **PQ VRF for 2027** (section 2.3.2): current constructions "pose a risk to a deployment target in 2027", and leader election may be redesigned. Our variant model can absorb it: if there's no practical VRF by the end of June, Euler's PQ variant is PQ cold keys and PQ KES with the classical VRF, and a later hard fork adds a variant with a PQ VRF. #1371 says cold keys and KES can migrate independently of the VRF.
+2. **Address format** (section 2.4.1, option B): keep 28-byte key hashes, computed as `Blake2b-224(domain_tag, scheme_id, vk)`, with the scheme only in the witness. No CIP-0019 change, native-script `sig` and required signers work unchanged; but addresses don't show their scheme. Conflicts with #1346's `[2, alg_ref, pq_keyhash]` constructor.
+3. Smaller CDDL detail: #1371 puts a `vrf_scheme` beside one `vrf_keyhash` in pool parameters; we register two VRF key hashes so the swap can be all at once.
+
 ## Next steps
 
 2. Post on #1346: one summary comment plus line comments on Stages, PQ authorization, Governance Cutover, Stake Cutover, Design envelope and Path to Active. Reply to gitmachtl and cardanobikes.

@@ -89,7 +89,7 @@ a.chip:hover { border-color: var(--accent) }
 .impact-critical { color: var(--crit) } .impact-high { color: var(--warn) }
 .coverage-covered { color: var(--good) } .coverage-partial { color: var(--warn) } .coverage-ecosystem { color: var(--muted); border-style: dashed }
 .pill.new { color: var(--network) } .pill.budget { color: var(--accent-ink) }
-.status-later-work { color: var(--warn); border-style: dashed } .status-in-euler-revise { color: var(--accent-ink) }
+.status-later-work { color: var(--warn); border-style: dashed } .status-in-euler-revise { color: var(--accent-ink) } .status-baseline { color: var(--good) }
 .mech-later-work { color: var(--crit); border-style: dashed } .mech-existing-cert-new-field, .mech-pool-update-cert { color: var(--accent-ink) } .mech-governance-action { color: var(--consensus) }
 
 .filters { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; position: sticky; top: 56px; z-index: 5 }

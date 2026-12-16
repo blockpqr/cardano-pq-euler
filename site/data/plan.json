@@ -321,7 +321,7 @@
     {
       "id": "VRF",
       "lane": "research",
-      "label": "PQ VRF research (in progress with the Research team)",
+      "label": "PQ VRF research (in progress with the Research team; #1371 flags proof size as a 2027 risk, decision point end of June)",
       "durationMonths": 6,
       "dependsOn": [],
       "refs": "PQ-003, 1.14, 4.02, research SE-6 (EC-free VRF design due 2027 Q2)",
@@ -991,7 +991,7 @@
     {
       "id": "PLUTUS",
       "lane": "plutus",
-      "label": "Plutus PQ built-ins and cost models",
+      "label": "Plutus PQ built-ins and cost models: SHAKE, lattice helpers or full verifiers",
       "durationMonths": 2,
       "dependsOn": [
         "PRIM",
@@ -1145,7 +1145,7 @@
     {
       "id": "KESINT",
       "lane": "consensus",
-      "label": "PQ KES headers and op certs via pool cold-key map (placeholder primitives)",
+      "label": "PQ KES headers and op certs via pool cold-key map, cold key and signature sent only when an op cert is introduced (placeholder primitives)",
       "durationMonths": 3,
       "dependsOn": [
         "IFACE",
@@ -1198,7 +1198,7 @@
     {
       "id": "VRFINT",
       "lane": "consensus",
-      "label": "PQ VRF integration (placeholder primitives)",
+      "label": "PQ VRF integration (placeholder primitives; at risk until the June VRF decision)",
       "durationMonths": 4,
       "dependsOn": [
         "IFACE",
@@ -1272,7 +1272,7 @@
     {
       "id": "PROOF",
       "lane": "formal-specs",
-      "label": "Consensus proof review (alongside the build)",
+      "label": "Consensus proof review (alongside the build), including permanent cold-key rotation",
       "durationMonths": 6,
       "dependsOn": [
         "CONSCIP"
@@ -1437,7 +1437,7 @@
     {
       "id": "SPECCONS",
       "lane": "formal-specs",
-      "label": "Consensus spec: PQ KES/VRF headers, op certs, variant swap",
+      "label": "Consensus spec: PQ KES/VRF headers, op cert reuse, variant swap",
       "durationMonths": 3,
       "dependsOn": [
         "CONSCIP",

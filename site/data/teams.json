@@ -29,7 +29,7 @@
     "name": "Plutus",
     "carriedBy": "Plutus team (to confirm)",
     "inBudget": false,
-    "scope": "Plutus: PQ verification built-ins, cost models, script migration guidance"
+    "scope": "Plutus: PQ verification built-ins (including SHAKE, and lattice helpers or full Falcon/ML-DSA verifiers), cost models, script migration guidance"
   },
   {
     "id": "research",

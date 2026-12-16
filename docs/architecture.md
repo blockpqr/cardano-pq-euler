@@ -22,6 +22,7 @@ Cardano becomes post-quantum ready through one new ledger era, Euler, entered by
 - Retiring Ed25519 for payments, recovery proofs and freezing legacy funds (CIP draft #1347).
 - Unclaimed property and sending native assets to the Treasury (CIP draft #1348), which also needs a multi-asset treasury.
 - PQ certificates for Peras/Leios (replacing consensus BLS) and Mithril PQ certification, in the later era that implements #1347.
+- Migrating native minting policies to PQ while keeping their policy IDs (#1371).
 - Deadlines for registering PQ keys, forced migration of payment and stake keys (a Stake Cutover), and blocking legacy addresses from receiving funds (#1347).
 
 Legacy keys keep working throughout. The plan secures the chain and gives every holder a way to secure their funds; it forces only operators, and only once governance retires Ed25519 for their roles or swaps block production.
@@ -111,8 +112,8 @@ The pool update certificate is proposed softly in CIP-0175, and nothing depends 
 Each era carries one or two block-production variants. Euler has two, classic and PQ, and a protocol parameter swaps every pool from one to the other at an epoch boundary. There's no protocol-version bump: hard forks are sequential, and the threat may arrive next year or in ten, so governance flips a parameter when it needs to, or never. The next hard fork after the swap drops the classic variant; if PQ is later found weak, a hard fork adds a replacement and the same parameter swaps again.
 
 - **Hard fork combinator (February):** Euler added to the Cardano block type, with the era transition from Dijkstra.
-- **KES (May–July):** hash-based KES signatures in Euler headers. Operational certificates are checked against the pool's current cold key through the pool ID → cold-key map. The issue counter stays keyed by pool ID across rotations, so old certificates can't be replayed. This step needs the ledger's cold-key map, which is why that map is on the critical path.
-- **VRF (April–July):** the PQ VRF in leader checks and nonce derivation, built against placeholders and dropped in once research reports.
+- **KES (May–July):** hash-based KES signatures in Euler headers. Operational certificates are checked against the pool's current cold key through the pool ID → cold-key map. The issue counter stays keyed by pool ID across rotations, so old certificates can't be replayed. This step needs the ledger's cold-key map, which is why that map is on the critical path. Following #1371, a header carries the cold public key and signature only when it introduces a new op cert (about 0.38% of mainnet headers); later headers carry the pool key hash, and nodes check the op cert against the one already verified on that chain. The op cert also gains a KES scheme identifier.
+- **VRF (April–July):** the PQ VRF in leader checks and nonce derivation, built against placeholders and dropped in once research reports. At risk: #1371 says current PQ VRF constructions have large proofs and are a risk for 2027, and leader election may be redesigned. The end of June is the decision point for whether Euler's PQ variant includes a PQ VRF.
 - **Protocol switch (August–September):** the Praos → Euler protocol switch, mixed-era chain selection and rollback tests, and the parameter that swaps the block-production variant.
 - **The swap:** headers must carry PQ KES op certs and leader checks use each pool's PQ VRF key; pools without one leave the leader schedule. Consensus BLS for Peras/Leios stays: 2027 only meets the aggregation research deadline (a candidate comparison by the end of June), and PQ certificates ship in the later era that implements #1347. Governance can swap quickly if an attack looks viable. Plutus BLS12-381 built-ins are untouched.
 
@@ -214,13 +215,16 @@ Four of the six lines in the draft of BlockPQR's 2027/8 budget proposal fund Eul
 
 - [ ] Does the Research team's VRF keep the key, output and proof shape? If not, the ledger gains new state and the plan needs rework.
 - [ ] Can PQ key hashes satisfy existing required signers and native-script `sig` conditions? If yes, constructor 7 and new voter kinds are unnecessary.
-- [ ] Should the cold-key map store full PQ cold keys to keep headers small?
 - [ ] Confirm each core engineering entity's PQ scope and funding.
 - [ ] Retire Ed25519 for all governance roles in one parameter change, or role by role?
+- [ ] Does Euler's PQ block-production variant include a PQ VRF? Decide at the end of June (#1371 flags VRF proof size as a 2027 risk).
+- [ ] At a governance retirement, do classical votes on pending actions still count, and how do paused participants affect thresholds?
+- [ ] Security argument for permanent cold-key rotation (consensus proof review).
 
 **CIP alignment**
 
 - **#1346:** split into PQ Readiness (the Dijkstra → Euler fork) and PQ Enabled (parameter changes: per-role retirement in `acceptedAlgorithms` and the block-production swap, with the pulser filter pausing pools and DReps without accepted keys); authorized keys replace the authorization certificate, through update-DRep and CIP-0175; drop payment authorization; describe the CC routes; move deadlines, forced migration and minimum notice to #1347; state the accepted risk. Full list in `docs/cip-revisions.md`.
 - **CIP-0175:** add the PQ-capable voting credential; propose the pool update certificate softly. Agreed with its author.
 - **#1347:** re-point at PQ Enabled and take on what #1346 drops. **#1347 and #1348:** add a status note that each is later work, not targeted at Euler.
-- **New in Q1:** an algorithm CIP (ML-DSA and SLH-DSA parameter sets) and a consensus-layer CIP (KES, VRF, operational certificates through the cold-key map, block-production variants and the swap parameter).
+- **#1371 (Research team):** the umbrella baseline for PQ migration. #1346 is effectively its ledger credential component; see `docs/cip-revisions.md` for where it agrees with the plan and what it changes.
+- **New in Q1:** an algorithm CIP (ML-DSA and SLH-DSA parameter sets) and a consensus-layer CIP (KES, VRF, operational certificates through the cold-key map with op cert reuse, block-production variants and the swap parameter), both as component CIPs under #1371.

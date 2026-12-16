@@ -5,6 +5,7 @@
   "why": [
     "The 2030 strategy asks Cardano to \"scale and harden the protocol: maintain 100% mainnet uptime, ship multi-client and post-quantum–ready infrastructure\". Post-quantum readiness is objective I.2: \"Migrate protocol-critical cryptography to PQ-resistant candidates.\" Euler is that work.",
     "It is also what the rest of the strategy stands on. Without post-quantum safety, no industry will take Cardano seriously or build on it. Institutions tokenising real-world assets, running payments or holding treasury on a chain have to answer what happens to signatures when a quantum computer arrives, and a chain without a credible answer doesn't get through their risk review. The strategy's headline targets ($3B TVL, 27M transactions a month, 1M monthly active users) depend on that trust.",
+    "The timing is no longer theoretical. NIST's IR 8547 deprecates classical signatures after 2030 and disallows them after 2035, and in December 2026 NIST urged organisations to speed up migration, with a more aggressive timeline to follow; the NSA called for immediate acceleration. The Research team's #1371 concludes that Cardano should prepare for PQ cryptography to be needed as early as 2027.",
     "Euler gives Cardano the answer in 2027: post-quantum credentials for anyone who wants them from the November fork, and governance switches that move voting and block production to post-quantum keys when the threat calls for it."
   ],
   "fitKey": [
