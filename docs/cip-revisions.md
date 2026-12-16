@@ -102,6 +102,40 @@ CIP-0175 (Ryan Wiley) is updated rather than #1346 defining pool changes.
 2. **Address format** (section 2.4.1, option B): keep 28-byte key hashes, computed as `Blake2b-224(domain_tag, scheme_id, vk)`, with the scheme only in the witness. No CIP-0019 change, native-script `sig` and required signers work unchanged; but addresses don't show their scheme. Conflicts with #1346's `[2, alg_ref, pq_keyhash]` constructor. Agreed: a mix (D22). Keep the 28-byte credential hash, but tag addresses with the algorithm ID so future eras can tell what has migrated. See the #1346 section above; to propose to the co-authors.
 3. VRF field: pool parameters carry a list of `(vrf_scheme, vrf_keyhash)`, at most one per variant in the era. That matches #1371's `vrf_scheme` and allows both keys to be registered before an all-at-once swap.
 
+## Proposing the changes to the CIP PRs
+
+Where the drafts live (all in cardano-foundation/CIPs, maintainers can modify):
+
+| PR | Branch | File |
+| --- | --- | --- |
+| #1346 Post-Quantum Credential Migration | `adamrusch/CIPs:post-quantum-credential-migration` | `CIP-post-quantum-migration/README.md` |
+| #1347 Legacy Signature Retirement | `adamrusch/CIPs:legacy-signature-retirement` | `CIP-legacy-signature-retirement/README.md` |
+| #1348 Unclaimed Property | `adamrusch/CIPs:unclaimed-property` | `CIP-unclaimed-property/README.md` |
+| #1371 PQ migration baseline (Research team) | `dkaidalov/CIPs:pq-migration-cip` | `CIP-????/README.md` |
+
+#1346–#1348 are Adam Rusch's PRs; Samuel is a co-author of all three. The versions analysed were #1346 as of 2026-12-15 and #1371 as of 2026-12-16; re-fetch and diff before editing, since the branches may have moved. Propose changes as a PR against Adam's branch (or commits on it if Samuel has push access), so the co-authors review a diff rather than a comment thread. Ask Samuel before pushing or opening anything: it's public.
+
+**Agreement status when proposed.** CIP-0175 changes: signed off by its author. The #1346 and #1347 shape was agreed with the co-authors before the PRs.
+
+**#1346 changes by section** (headings from the 2026-12-15 draft):
+
+- *Abstract, Scope:* two stages, PQ Readiness (the Euler hard fork) and PQ Enabled (governance parameter changes). Forced and permanent items move to #1347. Reference #1371 as the umbrella baseline and CIP-0175 for pools; say #1346 is the ledger credential component.
+- *Algorithm identifiers and the accepted-algorithm set:* keep 2-byte IDs; give `acceptedAlgorithms` a status per role (pool cold, pool voting, DRep, CC hot, CC cold) alongside the global status payment and stake keys use. A hard fork adds an algorithm, a parameter change retires it for a role. A hybrid gets its own algorithm ID (one DSIGN instance) rather than a `[classical, pq]` pair.
+- *Stages:* replace Availability / Governance Cutover / Stake Cutover with Readiness and Enabled; no `availabilityMinEpochs`.
+- *PQ authorization of existing credentials:* drop the standalone authorization certificate (index 19) and `pqAuthDeposit`. Governance and pool credentials become authorized keys of any accepted algorithm, rotated by the current key plus a new-key witness; no one-way rule. DReps through update-DRep; pools through CIP-0175 (voting credential; re-registration with new optional fields, or the pool update certificate if adopted); CC through the hot-key certificate, Update Committee, or script datums.
+- *Governance and operator credentials:* pools reference CIP-0175 and define no mechanism. Block production: one or two KES/VRF variants per era, swapped all at once by a parameter; details in the consensus-layer CIP. Pool parameters carry `(vrf_scheme, vrf_keyhash)` entries, at most one per variant.
+- *PQ payment and stake credentials:* replace the `[2, alg_ref, pq_keyhash]` constructor with 28-byte hashes `Blake2b-224(domain_tag, alg_id, vk)` and scheme-tagged addresses under a new CIP-0019 header type, checked at spend time (D22). Drop native-script constructor 7 and voter kinds 5 and 6. Payment keys need no authorization.
+- *Governance Cutover:* becomes PQ Enabled for governance: retiring Ed25519 per role; the pulser pauses pools and DReps without accepted keys (not removed); CC members without accepted credentials have no vote that counts; the 0.8 DRep threshold is a readiness check. Add the rule for classical votes on pending actions and how paused participants count towards thresholds (open; #1371 section 2.5.3).
+- *Stake Cutover:* move to #1347.
+- *Protocol parameters:* `acceptedAlgorithms` per role, the block-production variant parameter; remove `availabilityMinEpochs`, `pqAuthDeposit` and cutover epochs. Size limits stay parameters set from benchmarks; state the envelope per transaction with a multisig example (cardanobikes).
+- *Rationale:* rewrite "Why an authorization is one-way and has a deadline", "Why stake credentials have a deadline", "Why a late stake credential must move its funds" and "Why legacy addresses stop receiving at the governance cutover" (all move to #1347 or go). "What PQ authorization does not fix" states the accepted risk: until a retirement, a forger of a legacy pool or DRep key can rotate it first. Add why the switches are parameters (threat timing unknown, hard forks are sequential) and why addresses carry the scheme.
+- *Open Questions:* question 6 (CIP-0175) reworded as resolved by Ryan; add pending votes and the PQ VRF (D21, consensus CIP).
+- *Path to Active:* drop the three-wallets-and-two-exchanges precondition; Active when PQ Readiness is enacted on mainnet.
+
+**#1347:** re-point at PQ Enabled; take on registration deadlines and permanent loss, forced migration of payment and stake keys including the Stake Cutover, blocking payments to legacy addresses (possible because addresses are tagged), minimum notice periods; retire payment and stake algorithms through the same `acceptedAlgorithms` statuses; add a status note (later work, not Euler). **#1348:** status note (later work, needs a multi-asset treasury).
+
+**#1371:** comment, don't edit: point to Euler and #1346 as the ledger component, prefer permanent cold-key rotation, treat the PQ VRF as separable, agree who writes the consensus-layer and algorithm component CIPs.
+
 ## Next steps
 
 2. Post on #1346: one summary comment plus line comments on Stages, PQ authorization, Governance Cutover, Stake Cutover, Design envelope and Path to Active. Reply to gitmachtl and cardanobikes.

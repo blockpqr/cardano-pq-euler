@@ -10,7 +10,7 @@
 
 - [ ] Confirm each core engineering entity's PQ scope (`site/data/teams.json` marks them "to confirm").
 - [ ] Team leads review durations; recompute `plan.json` and task windows.
-- [ ] Agree the #1346 revisions and the CIP-0175 changes with the co-authors, then comment on the PRs (see `docs/cip-revisions.md`, Next steps).
+- [ ] Propose the #1346 and #1347 changes on Adam Rusch's branches and comment on #1371 (see `docs/cip-revisions.md`, "Proposing the changes to the CIP PRs"). CIP-0175 is signed off; D21 and D22 still need the co-authors.
 - [ ] **Scrub unpublished material before the first push or deploy.** Moving the sources out of the repository didn't remove what was already summarised from them into tracked files. Decide what is public, then remove or generalise the rest:
   - The research programme's internal plan: the codename and Feb–May 2027 dates in `docs/CONTEXT.md` (People and organisations), the `research SE-1`…`SE-6` refs in `site/data/plan.json`, the `ioWorkPackage` tags and `minPQ` flags in `site/data/workstreams.json` (shown as badges on workstream pages), and the work-package mentions in the WS19 and WS20 descriptions.
   - The delivery plan and programme workbook: the `PQ-xxx` and `0.01`…`5.11` task IDs, titles and evidence in `site/data/tasks.json`, plus `sourceOwner`. They make up most of the book of work; if those documents aren't public, reword the tasks as Euler-plan tasks and drop the source IDs.
