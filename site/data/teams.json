@@ -11,7 +11,7 @@
     "id": "consensus",
     "code": "C",
     "name": "Consensus",
-    "carriedBy": "Consensus team (to confirm)",
+    "carriedBy": "Serokell",
     "inBudget": false,
     "scope": "ouroboros-consensus and cardano-base crypto: KES, VRF, op certs, HFC, ChainDB, mempool"
   },
@@ -43,7 +43,7 @@
     "id": "plutus",
     "code": "P",
     "name": "Plutus",
-    "carriedBy": "Plutus team (to confirm)",
+    "carriedBy": "Midgard Labs",
     "inBudget": false,
     "scope": "Plutus: PQ verification built-ins (including SHAKE, and lattice helpers or full Falcon/ML-DSA verifiers), cost models, script migration guidance"
   },

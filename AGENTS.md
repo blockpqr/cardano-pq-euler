@@ -57,4 +57,4 @@ Before committing: `just validate`, `elm make src/Main.elm --output=/dev/null` a
 - Copy is plain and specific: dates, numbers, IDs. Planning data is a planning basis, not an official Cardano commitment; keep that caveat visible.
 - Don't add secrets, tokens or private documents (for example the engagement letter) to this repository. Unpublished material (proposal drafts, office documents, other teams' internal plans) stays out of the repository.
 - Before the first push or deploy, work through "Scrub unpublished material" in `docs/ROADMAP.md`. Don't push while it's open.
-- Name no company other than BlockPQR. Refer to other organisations by team (Consensus team, Network team, Research team, performance team, Mithril team, ecosystem partners). Never commit source documents or quote unpublished material from them into tracked files.
+- Name no company other than BlockPQR, Serokell (Consensus) and Midgard Labs (Plutus), who agreed to be named. Refer to other organisations by team (Network team, Research team, performance team, Mithril team, ecosystem partners). Never commit source documents or quote unpublished material from them into tracked files.

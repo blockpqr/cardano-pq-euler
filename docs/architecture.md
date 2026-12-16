@@ -29,7 +29,7 @@ Legacy keys keep working throughout. The plan secures the chain and gives every 
 
 ## Teams and ownership
 
-Thirteen teams own the work. Four of them sit in BlockPQR's funded scope: ledger, node and CLI, data services and formal specs. BlockPQR also carries Hydra, outside the proposal budget. The others are carried by other core engineering teams, the Research team, or the wider ecosystem.
+Thirteen teams own the work. Four of them sit in BlockPQR's funded scope: ledger, node and CLI, data services and formal specs. BlockPQR also carries Hydra, outside the proposal budget. Serokell carries Consensus and Midgard Labs carries Plutus. The others are carried by other core engineering teams, the Research team, or the wider ecosystem.
 
 | Team | Owns | Carried by | Heat-map workstreams |
 | --- | --- | --- | --- |
@@ -37,9 +37,9 @@ Thirteen teams own the work. Four of them sit in BlockPQR's funded scope: ledger
 | Node & CLI | cardano-node integration, cardano-api, cardano-cli, node queries, testnet release train | BlockPQR | WS24 |
 | Data services | db-sync, cardano-rpc (gRPC), Ogmios and Kupo, HTTP APIs, indexers, explorers, readiness dashboard | BlockPQR | WS22 |
 | Formal specs | Formal ledger spec, conformance tests, Euler CDDL, consensus and network specs, proof review | BlockPQR, with consensus and research | WS23 |
-| Consensus | KES and VRF integration, operational certificates, hard fork combinator, block-production swap | Consensus team | WS06, WS07, WS09, WS10, WS15 |
+| Consensus | KES and VRF integration, operational certificates, hard fork combinator, block-production swap | Serokell | WS06, WS07, WS09, WS10, WS15 |
 | Network | Mini-protocol versions and size limits, diffusion, benchmarks | Network team, with the performance team for benchmarking | WS08 |
-| Plutus | PQ verification built-ins, cost models, script migration guidance | Plutus team | WS14 |
+| Plutus | PQ verification built-ins, cost models, script migration guidance | Midgard Labs | WS14 |
 | Research | PQ signature choices, KES and VRF constructions, aggregation, threat model | Research team | WS01 |
 | Wallets | Leads wallet PQ migration with the ecosystem: key generation, recovery, hardware signing, migration UX, wallet APIs | Wallet vendors (migration lead to be confirmed) | WS03 |
 | Hydra | PQ participant and snapshot signatures, open heads and settlement | BlockPQR | WS17 |

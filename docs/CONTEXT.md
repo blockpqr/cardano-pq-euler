@@ -5,7 +5,7 @@ Everything a new contributor or a new Claude session needs to continue. Last upd
 ## People and organisations
 
 - **BlockPQR** carries Cardano core engineering for the ledger, API/CLI, formal specifications and verification. It also has a Hydra team. Founder: Leonard Hegarty. Samuel Leathers co-authors the post-quantum CIP drafts and leads this planning.
-- The other core engineering work is carried by separate teams: developer experience, SRE and performance, Plutus, networking, consensus and Mithril. This repo names them only by team; their PQ scope is assumed in `site/data/teams.json` and still needs confirming with each of them.
+- The other core engineering work is carried by separate teams: developer experience, SRE and performance, Plutus, networking, consensus and Mithril. Serokell (Consensus) and Midgard Labs (Plutus) agreed on 16 December 2026 to be named; the others are named only by team. Their PQ scope is assumed in `site/data/teams.json` and still needs confirming with each of them.
 - The **Research team** runs a parallel PQ programme (codename "Cascading Disruption"): exposure map and threat model (Feb 2027), emergency plan (Mar), decision (Apr), rehearsal (May); MinPQ design 2027 Q2 (EC-free VRF, PQ signatures for funds, PQ CC/DRep credentials), assessment Q3, activation Q4.
 
 ## The plan in one paragraph
