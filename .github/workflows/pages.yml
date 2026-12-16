@@ -1,0 +1,60 @@
+# Build the Elm site with Nix and publish it to GitHub Pages.
+# Pull requests build and validate only; pushes to master also deploy.
+# Repo setting needed once: Settings → Pages → Source: GitHub Actions.
+name: Pages
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Validate planning data
+        run: |
+          nix develop --command just validate
+          nix develop --command python3 scripts/schedule-plan.py --check
+
+      - name: Build site
+        run: nix build
+
+      # result/ is a read-only store symlink; Pages needs plain files.
+      - name: Stage site
+        run: |
+          cp -rL result _site
+          chmod -R u+w _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
