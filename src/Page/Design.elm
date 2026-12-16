@@ -80,8 +80,11 @@ view data =
                                         "later-work" ->
                                             "Later work"
 
-                                        "baseline" ->
-                                            "Umbrella baseline"
+                                        "companion" ->
+                                            "Companion CIP"
+
+                                        "in-euler-revised" ->
+                                            "In Euler, revised"
 
                                         _ ->
                                             "In Euler, needs revising"

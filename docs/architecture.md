@@ -80,7 +80,7 @@ Euler adds no PQ-specific certificate types. Pool, DRep and CC credentials becom
 **Credential framework (from January).** Built without waiting for the algorithm choice:
 
 - 2-byte algorithm IDs and an `acceptedAlgorithms` protocol parameter with a status per role (pool cold, pool voting, DRep, CC hot, CC cold). A hard fork adds an algorithm; a parameter change retires it for a role. Payment and stake keys aren't retired in Euler.
-- Credentials keep a 28-byte key hash: Blake2b-224 over a domain tag, the algorithm ID and the key. Native-script `sig`, required signers, Plutus signatories and governance credentials accept PQ keys unchanged. Addresses for new credentials carry the algorithm ID under a new CIP-0019 header type, checked against the witness at spend time, so later eras can find funds by scheme. This replaces #1346's `[2, alg_ref, pq_keyhash]` constructor, pending the co-authors.
+- Credentials keep a 28-byte key hash: Blake2b-224 over a domain tag, the algorithm ID and the key. Native-script `sig`, required signers, Plutus signatories and governance credentials accept PQ keys unchanged. Addresses for new credentials carry the algorithm ID under a new CIP-0019 header type, checked against the witness at spend time, so later eras can find funds by scheme. This replaced #1346's `[2, alg_ref, pq_keyhash]` constructor in the revision merged on 16 December 2026.
 - Witness-set key 9 for PQ witnesses, and the hybrid rule: both halves verify until the classical part is retired.
 
 **Certificates and state maps (February–April, about 3 months, on the critical path).**
@@ -214,7 +214,6 @@ Four of the six lines in the draft of BlockPQR's 2027/8 budget proposal fund Eul
 **Open decisions**
 
 - [ ] Does the Research team's VRF keep the key, output and proof shape? If not, the ledger gains new state and the plan needs rework.
-- [ ] Do the co-authors accept credential hashes with scheme-tagged addresses in place of #1346's constructor?
 - [ ] Confirm each core engineering entity's PQ scope and funding.
 - [ ] Retire Ed25519 for all governance roles in one parameter change, or role by role?
 - [ ] Does Euler's PQ block-production variant include a PQ VRF, or use the classical-VRF fallback? Decide at the end of June.
@@ -223,8 +222,8 @@ Four of the six lines in the draft of BlockPQR's 2027/8 budget proposal fund Eul
 
 **CIP alignment**
 
-- **#1346:** split into PQ Readiness (the Dijkstra → Euler fork) and PQ Enabled (parameter changes: per-role retirement in `acceptedAlgorithms` and the block-production swap, with the pulser filter pausing pools and DReps without accepted keys); authorized keys replace the authorization certificate, through update-DRep and CIP-0175; drop payment authorization; describe the CC routes; move deadlines, forced migration and minimum notice to #1347; state the accepted risk. Full list in `docs/cip-revisions.md`.
-- **CIP-0175:** add the PQ-capable voting credential; propose the pool update certificate softly. Agreed with its author.
-- **#1347:** re-point at PQ Enabled and take on what #1346 drops. **#1347 and #1348:** add a status note that each is later work, not targeted at Euler.
-- **#1371 (Research team):** the umbrella baseline for PQ migration. #1346 is effectively its ledger credential component; see `docs/cip-revisions.md` for where it agrees with the plan and what it changes.
-- **New in Q1:** an algorithm CIP (ML-DSA and SLH-DSA parameter sets) and a consensus-layer CIP (KES, VRF, operational certificates through the cold-key map with op cert reuse, block-production variants and the swap parameter), both as component CIPs under #1371.
+- **#1346 (revised 16 December 2026, adamrusch/CIPs#6):** split into PQ Readiness (the Dijkstra → Euler fork) and PQ Enabled (parameter changes: per-role retirement in `acceptedAlgorithms` and the block-production swap, with the pulser filter pausing pools and DReps without accepted keys); authorized keys replace the authorization certificate, through update-DRep and CIP-0175; drop payment authorization; describe the CC routes; move deadlines, forced migration and minimum notice to #1347; state the accepted risk; credential hashes with scheme-tagged addresses. Companion CIPs underneath it: #1371 and CIP-0175. Full list in `docs/cip-revisions.md`.
+- **CIP-0175 (PR #1373, open upstream):** hot credentials of any accepted algorithm, cold-credential rotation under the same Pool ID, and the pool update certificate as an optional extension; a companion CIP underneath #1346. Agreed in principle with its author; awaiting his review.
+- **#1347 (adamrusch/CIPs#7, open):** re-pointed at PQ Enabled, taking on the rotation deadline, the stake cutover, no new legacy outputs and the notice periods. **#1348 (adamrusch/CIPs#8, open):** status note, later work. Neither is targeted at Euler.
+- **#1371 (Research team):** a companion CIP underneath #1346, with the technical foundations of PQ migration; see `docs/cip-revisions.md` for where it agrees with the plan and what it changes.
+- **New in Q1:** an algorithm CIP (ML-DSA and SLH-DSA parameter sets) and a consensus-layer CIP (KES, VRF, operational certificates through the cold-key map with op cert reuse, block-production variants and the swap parameter), both as companion CIPs underneath #1346, alongside #1371.

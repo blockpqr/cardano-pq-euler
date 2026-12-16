@@ -1,11 +1,12 @@
-# CIP revisions: #1346, #1347 and CIP-0175
+# CIP revisions: #1346, #1347, #1348 and CIP-0175
 
 Working notes for the changes the Euler plan needs in the post-quantum CIP drafts and in CIP-0175. Last updated 2026-12-16. The short form is in `site/data/cips.json`; decisions D17 and D18 in `site/data/decisions.json` record the outcome.
 
 ## Status
 
 - 2026-12-16: CIP-0175 signed off: it takes the PQ-capable voting credential and the pool update certificate (proposed softly, with re-registration as the fallback).
-- Nothing posted on the PRs yet. Comment publicly only after the co-authors have agreed the shape.
+- 2026-12-16: all four changes pushed from Samuel's fork (`disassembler/CIPs`). #1346: merged into Adam's PR branch as adamrusch/CIPs#6. #1347: adamrusch/CIPs#7 (open). #1348: adamrusch/CIPs#8 (open). CIP-0175: cardano-foundation/CIPs#1373 against master (open; asks Ryan for sign-off).
+- Terminology: #1371 and CIP-0175 are **companion CIPs underneath #1346** (not "child" or "umbrella"). #1346 still says "child"; Adam will change it. CIP-0175 and #1347 already use the companion wording.
 
 ## Goal
 
@@ -81,9 +82,9 @@ CIP-0175 (Ryan Wiley) is updated rather than #1346 defining pool changes.
 - **gitmachtl:** hardware wallets move slowly; check what vendors already support, what firmware can add, and what needs new hardware; align with a hardware vendor's published PQ roadmap. Reply: agree; Euler doesn't make wallet PQ support a precondition; algorithm choice (hybrid, hash-based) affects what devices can do; track vendor readiness under the ecosystem workstream.
 - **cardanobikes:** preprod data for open question 9. Plutus-script PQ stake and DRep credentials work today (LMS about 0.5 ADA per action, SLH-DSA-128s about 0.9, Falcon-512 about 0.96). State the envelope per transaction: two SLH-DSA-128s signatures leave 672 B of a 16 KB transaction and a 2-of-3 spend goes over. The size fee outweighs the in-script check. Pool certificates and SPO votes can't be scripts. Reply: thanks; supports question 9 as interim protection before Euler; the envelope and fee points feed the size-parameter change above.
 
-## #1371: the Research team's umbrella baseline (opened 2026-12-16)
+## #1371: the Research team's technical foundations, a companion underneath #1346 (opened 2026-12-16)
 
-"Post-quantum migration: technical foundations and transition mechanisms", category Consensus, five Research team authors, answering CPS-0030. A strategic baseline: protection goals, signature candidates, measured capacity and diffusion costs, and migration paths per component. Component CIPs follow; no dates. #1346 is effectively its ledger credential component.
+"Post-quantum migration: technical foundations and transition mechanisms", category Consensus, five Research team authors, answering CPS-0030. Protection goals, signature candidates, measured capacity and diffusion costs, and migration paths per component; no dates. It sits underneath #1346 as a companion CIP with the technical detail.
 
 **Adopted into the plan (uncontroversial):**
 
@@ -102,24 +103,31 @@ CIP-0175 (Ryan Wiley) is updated rather than #1346 defining pool changes.
 2. **Address format** (section 2.4.1, option B): keep 28-byte key hashes, computed as `Blake2b-224(domain_tag, scheme_id, vk)`, with the scheme only in the witness. No CIP-0019 change, native-script `sig` and required signers work unchanged; but addresses don't show their scheme. Conflicts with #1346's `[2, alg_ref, pq_keyhash]` constructor. Agreed: a mix (D22). Keep the 28-byte credential hash, but tag addresses with the algorithm ID so future eras can tell what has migrated. See the #1346 section above; to propose to the co-authors.
 3. VRF field: pool parameters carry a list of `(vrf_scheme, vrf_keyhash)`, at most one per variant in the era. That matches #1371's `vrf_scheme` and allows both keys to be registered before an all-at-once swap.
 
-## Proposing the changes to the CIP PRs
+## The CIP PRs
 
-Where the drafts live (all in cardano-foundation/CIPs, maintainers can modify):
+Where the drafts live (all in cardano-foundation/CIPs, maintainers can modify).
 
 | PR | Branch | File |
 | --- | --- | --- |
 | #1346 Post-Quantum Credential Migration | `adamrusch/CIPs:post-quantum-credential-migration` | `CIP-post-quantum-migration/README.md` |
 | #1347 Legacy Signature Retirement | `adamrusch/CIPs:legacy-signature-retirement` | `CIP-legacy-signature-retirement/README.md` |
 | #1348 Unclaimed Property | `adamrusch/CIPs:unclaimed-property` | `CIP-unclaimed-property/README.md` |
-| #1371 PQ migration baseline (Research team) | `dkaidalov/CIPs:pq-migration-cip` | `CIP-????/README.md` |
+| #1371 PQ migration technical foundations (Research team; a companion underneath #1346) | `dkaidalov/CIPs:pq-migration-cip` | `CIP-????/README.md` |
 
-#1346–#1348 are Adam Rusch's PRs; Samuel is a co-author of all three. The versions analysed were #1346 as of 2026-12-15 and #1371 as of 2026-12-16; re-fetch and diff before editing, since the branches may have moved. Propose changes as a PR against Adam's branch (or commits on it if Samuel has push access), so the co-authors review a diff rather than a comment thread. Ask Samuel before pushing or opening anything: it's public.
+#1346–#1348 are Adam Rusch's PRs; Samuel is a co-author of all three. The versions analysed were #1346 as of 2026-12-15 and #1371 as of 2026-12-16; re-fetch and diff before editing, since the branches may have moved. Changes go as PRs from `disassembler/CIPs` against Adam's branches, so the co-authors review a diff; CIP-0175 is already merged upstream, so its change is a PR against cardano-foundation/CIPs master. Ask Samuel before pushing or opening anything: it's public.
+
+| Change | Local branch | PR | State (2026-12-16) |
+| --- | --- | --- | --- |
+| #1346 revision | `1346-pq-readiness` | adamrusch/CIPs#6 | Merged into Adam's branch |
+| #1347 revision | `1347-pq-enabled` | adamrusch/CIPs#7 | Open |
+| #1348 status note | `1348-status` | adamrusch/CIPs#8 | Open |
+| CIP-0175 PQ readiness | `cip-0175-pq` | cardano-foundation/CIPs#1373 | Open, awaiting Ryan |
 
 **Agreement status when proposed.** CIP-0175 changes: signed off by its author. The #1346 and #1347 shape was agreed with the co-authors before the PRs.
 
-**#1346 changes by section** (headings from the 2026-12-15 draft):
+**What the #1346 revision covered, by section** (headings from the 2026-12-15 draft; all made in adamrusch/CIPs#6):
 
-- *Abstract, Scope:* two stages, PQ Readiness (the Euler hard fork) and PQ Enabled (governance parameter changes). Forced and permanent items move to #1347. Reference #1371 as the umbrella baseline and CIP-0175 for pools; say #1346 is the ledger credential component.
+- *Abstract, Scope:* two stages, PQ Readiness (the Euler hard fork) and PQ Enabled (governance parameter changes). Forced and permanent items move to #1347. Reference #1371 and CIP-0175 as companion CIPs underneath #1346.
 - *Algorithm identifiers and the accepted-algorithm set:* keep 2-byte IDs; give `acceptedAlgorithms` a status per role (pool cold, pool voting, DRep, CC hot, CC cold) alongside the global status payment and stake keys use. A hard fork adds an algorithm, a parameter change retires it for a role. A hybrid gets its own algorithm ID (one DSIGN instance) rather than a `[classical, pq]` pair.
 - *Stages:* replace Availability / Governance Cutover / Stake Cutover with Readiness and Enabled; no `availabilityMinEpochs`.
 - *PQ authorization of existing credentials:* drop the standalone authorization certificate (index 19) and `pqAuthDeposit`. Governance and pool credentials become authorized keys of any accepted algorithm, rotated by the current key plus a new-key witness; no one-way rule. DReps through update-DRep; pools through CIP-0175 (voting credential; re-registration with new optional fields, or the pool update certificate if adopted); CC through the hot-key certificate, Update Committee, or script datums.
@@ -132,12 +140,14 @@ Where the drafts live (all in cardano-foundation/CIPs, maintainers can modify):
 - *Open Questions:* question 6 (CIP-0175) reworded as resolved by Ryan; add pending votes and the PQ VRF (D21, consensus CIP).
 - *Path to Active:* drop the three-wallets-and-two-exchanges precondition; Active when PQ Readiness is enacted on mainnet.
 
-**#1347:** re-point at PQ Enabled; take on registration deadlines and permanent loss, forced migration of payment and stake keys including the Stake Cutover, blocking payments to legacy addresses (possible because addresses are tagged), minimum notice periods; retire payment and stake algorithms through the same `acceptedAlgorithms` statuses; add a status note (later work, not Euler). **#1348:** status note (later work, needs a multi-asset treasury).
+**#1347 (adamrusch/CIPs#7):** re-point at PQ Enabled; take on registration deadlines and permanent loss, forced migration of payment and stake keys including the Stake Cutover, blocking payments to legacy addresses (possible because addresses are tagged), minimum notice periods; retire payment and stake algorithms through the same `acceptedAlgorithms` statuses; add a status note (later work, not Euler). Also adds `governanceRotationDeadline` (18 epochs' notice) for late governance identities and records stake credential algorithms at registration. **#1348 (adamrusch/CIPs#8):** status note (later work, needs a multi-asset treasury).
 
-**#1371:** comment, don't edit: point to Euler and #1346 as the ledger component, prefer permanent cold-key rotation, treat the PQ VRF as separable, agree who writes the consensus-layer and algorithm component CIPs.
+**#1371:** comment, don't edit: say it sits underneath #1346 as a companion, prefer permanent cold-key rotation, treat the PQ VRF as separable, agree who writes the consensus-layer and algorithm component CIPs.
 
 ## Next steps
 
-2. Post on #1346: one summary comment plus line comments on Stages, PQ authorization, Governance Cutover, Stake Cutover, Design envelope and Path to Active. Reply to gitmachtl and cardanobikes.
-3. Draft the revised #1346 README for the co-authors, and the CIP-0175 changes for Ryan.
-4. Re-point #1347 once #1346's shape is agreed.
+1. Comment on #1371 (points under the #1371 entry above).
+2. Follow adamrusch/CIPs#7 and #8 and cardano-foundation/CIPs#1373 through review; Ryan's sign-off is needed on #1373.
+3. Adam switches #1346 from "child" to companion wording.
+4. Reply on #1346 to gitmachtl and cardanobikes, pointing at the revision.
+5. Open questions still to settle in #1346: readiness conditions, pending votes at retirement, all roles at once or one at a time.
