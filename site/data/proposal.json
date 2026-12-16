@@ -214,10 +214,6 @@
     {
       "title": "Maintenance",
       "note": "Maintenance and Security is the theme of the whole proposal, not a separate line item. There is no separate maintenance line item or book of work: the line items above, and the Euler work mapped to them, are the proposal."
-    },
-    {
-      "title": "CIP-159 Part 2 multi-asset accounts",
-      "note": "Placeholder: may be dropped. Line item 4 of the draft proposal (multi-asset accounts and Treasury) isn't in the final one. CIP-159 Part 2 stays in the plan for now as a deferrable follow-up that finishes the CIP-159 work (WS25: E.20, F.13, D.11, on testnet in R4). The multi-asset treasury (CPS-23) is delayed."
     }
   ]
 }

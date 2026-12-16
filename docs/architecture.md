@@ -181,14 +181,14 @@ R8 (retirement and recovery) is later work. Gates: network readiness after R6, t
 
 ## Budget mapping
 
-Four of the six lines in the draft of BlockPQR's 2027/8 budget proposal fund Euler PQ work, and a fifth funds the CIP-159 Part 2 follow-up in Euler (a placeholder that may be dropped). The proposal gives no ADA per line, so amounts can't be allocated until the team-level cost breakdown exists.
+Four of the six lines in the draft of BlockPQR's 2027/8 budget proposal fund Euler PQ work. The fifth, multi-asset accounts, is out of the plan for now. The proposal gives no ADA per line, so amounts can't be allocated until the team-level cost breakdown exists.
 
 | # | Budget line | Euler work it funds | Teams | Workstreams | Tasks |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Security Positioning | PQ at ledger level: Euler era, credential framework, PQ witness rules, pulser filter; security proofs; carrying protocol changes through to a node release | Ledger, Formal specs, Node & CLI | WS02, WS04, WS05, WS21, WS23, WS24 | E.02–E.03, E.17, PQ-008–PQ-011, PQ-017–PQ-024, F.01–F.09, I.01 |
 | 2 | SPO Simplification and Revenue build | CIP-175 voting credential and pool cold-key replacement become the pool ID → {cold, vote} map; re-registration (or the pool update certificate, if adopted) sets it; SPO CLI and air-gapped flows | Ledger, Node & CLI | WS10, WS13, WS21, WS24 | E.15, PQ-041, PQ-043, PQ-044, 4.05 |
 | 3 | Unwanted Token Removal | None | — | — | — |
-| 4 | Multi-asset accounts and Treasury | Placeholder, may be dropped: CIP-159 Part 2 multi-asset accounts in Euler, a non-PQ follow-up that finishes the CIP-159 work. The multi-asset treasury (CPS-23) is delayed; it is also a prerequisite for unclaimed property (#1348), which is later work | Ledger, Formal specs, Node & CLI, Data services | WS25; WS20 (later) | E.20, F.13, D.11; PQ-069 (later) |
+| 4 | Multi-asset accounts and Treasury | Out of the plan for now: neither CIP-159 Part 2 multi-asset accounts nor the multi-asset treasury (CPS-23). The treasury is also a prerequisite for unclaimed property (#1348), which is later work | — | WS20 (later) | PQ-069 (later) |
 | 5 | Canonical ledger-state and conformance | Conformance harness for the Euler spec; versioned snapshots, historical replay and bootstrap trust | Formal specs, Ledger | WS06, WS23 | F.06, PQ-027, PQ-028, 1.09 |
 | 6 | Data Services at Leios scale | db-sync Euler support, cardano-rpc (gRPC) for Euler, APIs, explorers, readiness dashboard; one-command local networks for testnet work | Data services, Node & CLI | WS22, WS24 | D.01–D.09, PQ-029, PQ-067, 2.13 |
 

@@ -18,7 +18,7 @@
     "Unclaimed property and native assets to the Treasury (CIP #1348); needs a multi-asset treasury",
     "PQ certificates for Peras/Leios (replacing consensus BLS) and Mithril, in the later era that implements #1347",
     "Migrating native minting policies to PQ while keeping their policy IDs (#1371)",
-    "Multi-asset treasury (CPS-23): delayed; CIP-159 Part 2 accounts ship in Euler without it",
+    "Multi-asset treasury (CPS-23) and CIP-159 Part 2 multi-asset accounts: out of the plan for now",
     "Deadlines for registering PQ keys, forced migration of payment and stake keys (Stake Cutover), blocking legacy addresses from receiving funds (CIP #1347)"
   ]
 }

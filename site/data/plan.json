@@ -1060,29 +1060,6 @@
       "critical": false
     },
     {
-      "id": "ACCT",
-      "lane": "ledger",
-      "label": "CIP-159 Part 2: multi-asset accounts (whitelisted assets, dynamic deposits)",
-      "durationMonths": 2,
-      "dependsOn": [
-        "EULER",
-        "CDDL"
-      ],
-      "refs": "E.20 · follow-up, not PQ",
-      "tasks": [
-        "E.20"
-      ],
-      "workstreams": [
-        "WS25"
-      ],
-      "deferrable": true,
-      "laterWork": false,
-      "startMonth": 1.5,
-      "endMonth": 3.5,
-      "floatMonths": 4.0,
-      "critical": false
-    },
-    {
       "id": "RECCIP",
       "lane": "programme",
       "label": "Recovery-proof CIP (later work)",
@@ -1415,9 +1392,7 @@
         "SPECPULSE",
         "AUTH",
         "WIT",
-        "PULSER",
-        "SPECACCT",
-        "ACCT"
+        "PULSER"
       ],
       "refs": "F.06, F.14",
       "tasks": [
@@ -1478,28 +1453,6 @@
       "startMonth": 6,
       "endMonth": 7,
       "floatMonths": 4.0,
-      "critical": false
-    },
-    {
-      "id": "SPECACCT",
-      "lane": "formal-specs",
-      "label": "Spec: CIP-159 Part 2 multi-asset accounts",
-      "durationMonths": 1,
-      "dependsOn": [
-        "SPECERA"
-      ],
-      "refs": "F.13",
-      "tasks": [
-        "F.13"
-      ],
-      "workstreams": [
-        "WS25"
-      ],
-      "deferrable": true,
-      "laterWork": false,
-      "startMonth": 1,
-      "endMonth": 2,
-      "floatMonths": 5.5,
       "critical": false
     },
     {
@@ -1896,29 +1849,6 @@
       "critical": false
     },
     {
-      "id": "ACCTTOOLS",
-      "lane": "node-cli",
-      "label": "cardano-api, cardano-cli and db-sync for multi-asset accounts",
-      "durationMonths": 1,
-      "dependsOn": [
-        "ACCT",
-        "CLI"
-      ],
-      "refs": "D.11",
-      "tasks": [
-        "D.11"
-      ],
-      "workstreams": [
-        "WS25"
-      ],
-      "deferrable": true,
-      "laterWork": false,
-      "startMonth": 3.5,
-      "endMonth": 4.5,
-      "floatMonths": 5.0,
-      "critical": false
-    },
-    {
       "id": "SPOREADY",
       "lane": "ecosystem",
       "label": "SPOs register PQ VRF keys and KES op certs (before the swap)",
@@ -2142,8 +2072,7 @@
       "durationMonths": 0.5,
       "dependsOn": [
         "T3",
-        "FEES",
-        "ACCTTOOLS"
+        "FEES"
       ],
       "refs": "PQ-030–033",
       "tasks": [
@@ -2302,9 +2231,7 @@
         "PROTO",
         "PROTOV",
         "CLI",
-        "CLIPQ",
-        "ACCT",
-        "ACCTTOOLS"
+        "CLIPQ"
       ],
       "refs": "Target: end of September 2027",
       "tasks": [],

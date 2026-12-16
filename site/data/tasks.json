@@ -2155,36 +2155,6 @@
     "cips": []
   },
   {
-    "id": "E.20",
-    "workstream": "WS25",
-    "window": 0,
-    "title": "CIP-159 Part 2 in the Euler ledger: accounts accept whitelisted native assets, with dynamic deposits; CDDL and state translation",
-    "evidence": "Ledger rule and property tests; on public testnet in R4",
-    "source": "euler-plan",
-    "sourceOwner": null,
-    "cips": []
-  },
-  {
-    "id": "F.13",
-    "workstream": "WS25",
-    "window": 0,
-    "title": "Specify CIP-159 Part 2 multi-asset accounts in the formal ledger spec and add them to the conformance tests",
-    "evidence": "Spec merged; conformance tests pass against cardano-ledger",
-    "source": "euler-plan",
-    "sourceOwner": null,
-    "cips": []
-  },
-  {
-    "id": "D.11",
-    "workstream": "WS25",
-    "window": 1,
-    "title": "cardano-api, cardano-cli and db-sync support for CIP-159 Part 2 multi-asset accounts",
-    "evidence": "CLI suite and db-sync schema tests",
-    "source": "euler-plan",
-    "sourceOwner": null,
-    "cips": []
-  },
-  {
     "id": "F.14",
     "workstream": "WS23",
     "window": 1,

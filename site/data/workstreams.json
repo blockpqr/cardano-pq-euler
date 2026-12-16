@@ -523,23 +523,5 @@
       }
     ],
     "cipNote": "#1346 is being revised into PQ Readiness (the Dijkstra → Euler fork) and PQ Enabled (governance parameter changes inside Euler). #1347's retirement rules are later work. #1346 leaves KES, VRF and op certs to a consensus-layer CIP, which Euler now needs before mainnet."
-  },
-  {
-    "id": "WS25",
-    "name": "Multi-asset accounts (CIP-159 Part 2)",
-    "summary": "Accounts accept whitelisted native assets with dynamic deposits",
-    "impact": "High",
-    "owners": {
-      "ledger": "primary",
-      "formal-specs": "contributes",
-      "node-cli": "contributes",
-      "data-services": "contributes"
-    },
-    "ioWorkPackage": null,
-    "minPQ": false,
-    "addedInEulerPlan": true,
-    "description": "Placeholder, may be dropped. CIP-159 Part 2 ships in Euler as a follow-up that finishes the CIP-159 work: accounts accept whitelisted native assets, with deposits that scale with what the account holds. It is not a post-quantum change and is deferrable; it must not displace the PQ critical path. The multi-asset treasury (CPS-23) is delayed and is not part of this workstream. The ledger rules and CDDL land with the rest of the Euler era, the formal spec and conformance tests cover them, and cardano-api, cardano-cli and db-sync support them before R4.",
-    "cips": [],
-    "cipNote": "CIP-159 Part 2. The multi-asset treasury (CPS-23) is delayed, so #1348 still waits on it."
   }
 ]

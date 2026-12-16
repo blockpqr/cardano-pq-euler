@@ -161,9 +161,9 @@
       "title": "Multi-asset treasury",
       "aim": "Allow treasury and proposals to include assets other than ADA.",
       "fit": "later",
-      "euler": "CIP-159 Part 2 multi-asset accounts are a placeholder in Euler and may be dropped. The multi-asset treasury (CPS-23) is delayed; unclaimed property (#1348) waits on it.",
-      "workstreams": ["WS25"],
-      "planItems": ["ACCT"],
+      "euler": "Out of the plan for now: neither CIP-159 Part 2 multi-asset accounts nor the multi-asset treasury (CPS-23) is in Euler. Unclaimed property (#1348) waits on the treasury.",
+      "workstreams": [],
+      "planItems": [],
       "lineItems": []
     }
   ],

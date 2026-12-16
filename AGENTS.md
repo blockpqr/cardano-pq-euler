@@ -45,7 +45,7 @@ Before committing: `just validate`, `elm make src/Main.elm --output=/dev/null` a
 ## Editing data
 
 - Change the JSON in `site/data/`, not the original HTML pages it was imported from.
-- IDs are stable and referenced across files: workstreams `WS01`–`WS25`, tasks (`PQ-001`, `1.11`, `E.15`, `D.02`, `F.06`, `I.01`, `A.01`), teams (`ledger`, `consensus`, `network`, `research`, `plutus`, `node-cli`, `data-services`, `formal-specs`, `wallets`, `hydra`, `ecosystem`), releases `R1`–`R9`, plan items (`KESINT`, `CODE`, …).
+- IDs are stable and referenced across files: workstreams `WS01`–`WS24`, tasks (`PQ-001`, `1.11`, `E.15`, `D.02`, `F.06`, `I.01`, `A.01`), teams (`ledger`, `consensus`, `network`, `research`, `plutus`, `node-cli`, `data-services`, `formal-specs`, `wallets`, `hydra`, `ecosystem`), releases `R1`–`R9`, plan items (`KESINT`, `CODE`, …).
 - Task `window` is 0–4 (Q1–Q4 2027, then 2028+). Plan months are offsets from 1 January 2027 (9 = end of September).
 - `plan.json` start and end months are computed from durations and dependencies. If you change durations or dependencies, run `python3 scripts/schedule-plan.py` and update the `window` of affected tasks.
 - See `docs/data-model.md` for every file's fields.
