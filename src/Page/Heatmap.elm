@@ -51,7 +51,7 @@ teamCard data t =
             List.filter (\ws -> Data.primaryOwner ws == Just t.id) data.workstreams
 
         taskCount =
-            List.sum (List.map (\ws -> List.length (Data.tasksForWorkstream data ws.id)) led)
+            List.length (Data.tasksForTeam data t.id)
     in
     a [ class ("team-card team-" ++ t.id), Route.href (Route.Team t.id) ]
         [ span [ class "name" ] [ span [ class "dot" ] [], text t.name ]

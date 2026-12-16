@@ -5,10 +5,10 @@ All files live in `site/data/`. The Elm types are in `src/Data.elm`. `just valid
 | File | Holds | Key fields |
 | --- | --- | --- |
 | `meta.json` | Headline text and milestones for the overview | `summary`, `milestones[{label, month, key}]`, `later[]` |
-| `teams.json` | The eleven owning teams | `id`, `name`, `carriedBy`, `inBudget`, `scope` |
+| `teams.json` | The thirteen owning teams | `id`, `name`, `carriedBy`, `inBudget`, `scope` |
 | `windows.json` | Plan windows | `id` 0–4 (Q1–Q4 2027, 2028+), `label`, `range`, `summary` |
 | `workstreams.json` | WS01–WS24 | `owners{teamId: "primary"\|"contributes"}`, `impact`, `ioWorkPackage`, `minPQ`, `addedInEulerPlan`, `description`, `cips[{pr, coverage}]`, `cipNote` |
-| `tasks.json` | The book of work (212 tasks) | `id`, `workstream`, `window`, `title`, `evidence`, `source` (workbook, delivery-plan, euler-plan), `sourceOwner`, `cips[]` |
+| `tasks.json` | The book of work (209 tasks) | `id`, `workstream`, `window`, `title`, `evidence`, `source` (workbook, delivery-plan, euler-plan), `sourceOwner`, `team` (optional: owning team when it isn't the workstream's primary owner), `cips[]` |
 | `plan.json` | Dependency plan: lanes and items | `items[{id, lane, label, durationMonths, dependsOn[], refs, tasks[], workstreams[], deferrable, laterWork, startMonth, endMonth, floatMonths, critical}]`, `codeCompleteTargetMonth` |
 | `releases.json` | Testnet release train R1–R9 | `dueMonth`, `teams[]`, `tasks[]`, `status` (planned, later) |
 | `keys.json` | How each key moves to PQ | `rows[{key, mechanism, how, state, atPqBump, release, tasks[]}]`, `stateMaps[]` |

@@ -47,8 +47,20 @@
     {
       "id": "network",
       "name": "Network",
-      "summary": "ouroboros-network, benchmarks",
+      "summary": "ouroboros-network: diffusion, mini-protocol versions",
       "team": "network"
+    },
+    {
+      "id": "performance",
+      "name": "Performance & Tracing",
+      "summary": "Baseline, benchmark profiles, benchmark runs",
+      "team": "performance"
+    },
+    {
+      "id": "red-team",
+      "name": "Red team",
+      "summary": "Adversarial and partition tests per release",
+      "team": "red-team"
     },
     {
       "id": "node-cli",
@@ -148,7 +160,7 @@
       "dependsOn": [
         "G0"
       ],
-      "refs": "PQ-001, 1.01–1.10, research SE-1",
+      "refs": "PQ-001, 1.01–1.06, 1.08–1.10, research SE-1",
       "tasks": [
         "PQ-001",
         "1.01",
@@ -157,7 +169,6 @@
         "1.04",
         "1.05",
         "1.06",
-        "1.07",
         "1.08",
         "1.09",
         "1.10"
@@ -507,7 +518,7 @@
     },
     {
       "id": "BASE",
-      "lane": "network",
+      "lane": "performance",
       "label": "Performance baseline",
       "durationMonths": 1,
       "dependsOn": [],
@@ -547,7 +558,7 @@
     },
     {
       "id": "ADVERSARIAL",
-      "lane": "network",
+      "lane": "red-team",
       "label": "Adversarial network and partition tests on every testnet release, R1 to code complete",
       "durationMonths": 6,
       "dependsOn": [
@@ -570,7 +581,7 @@
     },
     {
       "id": "BENCHPROF",
-      "lane": "network",
+      "lane": "performance",
       "label": "Benchmark profiles and targets",
       "durationMonths": 1,
       "dependsOn": [
@@ -595,29 +606,6 @@
       "startMonth": 3,
       "endMonth": 4,
       "floatMonths": 2.5,
-      "critical": false
-    },
-    {
-      "id": "TRANSPORT",
-      "lane": "network",
-      "label": "Transport and peer-auth review",
-      "durationMonths": 3,
-      "dependsOn": [
-        "THREAT"
-      ],
-      "refs": "PQ-035, 1.07",
-      "tasks": [
-        "PQ-035",
-        "1.07"
-      ],
-      "workstreams": [
-        "WS08"
-      ],
-      "deferrable": false,
-      "laterWork": false,
-      "startMonth": 2,
-      "endMonth": 5,
-      "floatMonths": 6.0,
       "critical": false
     },
     {
@@ -1504,7 +1492,7 @@
     },
     {
       "id": "BENCH",
-      "lane": "network",
+      "lane": "performance",
       "label": "Run benchmarks: storage, mempool, diffusion",
       "durationMonths": 1,
       "dependsOn": [

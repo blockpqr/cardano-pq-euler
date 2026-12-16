@@ -7,7 +7,7 @@ Read this first, then `docs/CONTEXT.md` (what Euler is and every decision so far
 A static Elm web app that ties together Cardano's **Euler** era work (about 95% post-quantum):
 
 - **Book of work:** every task, by workstream, team and 2027 window.
-- **Heat map:** workstreams × windows × eleven owning teams, with click-through to teams and workstreams.
+- **Heat map:** workstreams × windows × thirteen owning teams, with click-through to teams and workstreams.
 - **Proposal mapping:** each line item in BlockPQR's 2027/8 proposal tied to the work that delivers it.
 - **Plan and design:** the 2027 timeline, testnet release train, key-migration design, decisions and CIPs.
 - **Strategy 2030:** each relevant objective and KPI in the Cardano 2030 Strategic Framework mapped to the workstreams, plan items and proposal line items behind it.

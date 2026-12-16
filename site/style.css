@@ -3,7 +3,7 @@
   --bg: #f5f7f9; --surface: #ffffff; --fg: #16202a; --muted: #5a6575; --line: #dce2e9; --grid: #edf0f4; --tint: #eaf1fb;
   --accent: #2f6fd0; --accent-ink: #1f4f99; --crit: #c2381f; --warn: #b8760f; --good: #1c8a6b;
   --h0: #eef1f4; --h1: #fbe3b8; --h2: #f6b26b; --h3: #e0703a; --h4: #b8361e; --h5: #7d1d12; --h-light: #16202a; --h-dark: #fff6ee;
-  --ledger: #2f6fd0; --consensus: #8a4bc9; --network: #1c9a78; --research: #b4740f; --node-cli: #8a5a2b; --data-services: #a8457a; --formal-specs: #4f6b2a; --plutus: #c23b4a; --wallets: #c9561f; --hydra: #0a8ea0; --ecosystem: #7b8594;
+  --ledger: #2f6fd0; --consensus: #8a4bc9; --network: #1c9a78; --performance: #4a55b5; --red-team: #9e2a2b; --research: #b4740f; --node-cli: #8a5a2b; --data-services: #a8457a; --formal-specs: #4f6b2a; --plutus: #c23b4a; --wallets: #c9561f; --hydra: #0a8ea0; --ecosystem: #7b8594;
   --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
   --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -14,7 +14,7 @@
     --bg: #10151c; --surface: #171e27; --fg: #e6ebf1; --muted: #95a1b1; --line: #2a3441; --grid: #1c242e; --tint: #1b2a40;
     --accent: #6aa1f2; --accent-ink: #9cc1f7; --crit: #ff7a5c; --warn: #e6b04a; --good: #45c9a2;
     --h0: #1d252f; --h1: #4a3a1f; --h2: #8a5420; --h3: #c0602c; --h4: #e0703a; --h5: #ffa66b; --h-light: #e6ebf1; --h-dark: #10151c;
-    --ledger: #6aa1f2; --consensus: #b98af0; --network: #45c9a2; --research: #e0a443; --node-cli: #d9a774; --data-services: #e48bbb; --formal-specs: #a9c97a; --plutus: #f07a86; --wallets: #f0915f; --hydra: #4cc8d8; --ecosystem: #8e98a7;
+    --ledger: #6aa1f2; --consensus: #b98af0; --network: #45c9a2; --performance: #9aa4f2; --red-team: #f28b82; --research: #e0a443; --node-cli: #d9a774; --data-services: #e48bbb; --formal-specs: #a9c97a; --plutus: #f07a86; --wallets: #f0915f; --hydra: #4cc8d8; --ecosystem: #8e98a7;
     color-scheme: dark;
   }
 }
@@ -81,7 +81,7 @@ a.stat:hover { border-color: var(--accent) }
 .chip { display: inline-flex; gap: 6px; align-items: center; font-size: .8rem; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 2px 10px; text-decoration: none }
 a.chip:hover { border-color: var(--accent) }
 .chip .dot, .team-card .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--muted)) }
-.team-ledger { --c: var(--ledger) } .team-consensus { --c: var(--consensus) } .team-network { --c: var(--network) } .team-research { --c: var(--research) }
+.team-ledger { --c: var(--ledger) } .team-consensus { --c: var(--consensus) } .team-network { --c: var(--network) } .team-performance { --c: var(--performance) } .team-red-team { --c: var(--red-team) } .team-research { --c: var(--research) }
 .team-node-cli { --c: var(--node-cli) } .team-data-services { --c: var(--data-services) } .team-formal-specs { --c: var(--formal-specs) } .team-plutus { --c: var(--plutus) } .team-wallets { --c: var(--wallets) } .team-hydra { --c: var(--hydra) } .team-ecosystem { --c: var(--ecosystem) }
 .owner-entry { display: inline-flex; gap: 4px; align-items: center }
 

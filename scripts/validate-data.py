@@ -22,6 +22,7 @@ for w in ws.values():
 for t in tasks.values():
     if t["workstream"] not in ws: err(f"task {t['id']}: unknown workstream {t['workstream']}")
     if t["window"] not in windows: err(f"task {t['id']}: unknown window {t['window']}")
+    if t.get("team") is not None and t["team"] not in teams: err(f"task {t['id']}: unknown team {t['team']}")
 for i in plan["items"]:
     if i["lane"] not in lanes: err(f"plan item {i['id']}: unknown lane {i['lane']}")
     for dep in i["dependsOn"]:

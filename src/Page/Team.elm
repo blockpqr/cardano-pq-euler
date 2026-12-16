@@ -27,8 +27,8 @@ viewTeam data team =
         contributes =
             List.filter (\ws -> Data.teamRole team.id ws == Just Contributes) data.workstreams
 
-        ledTasks =
-            List.concatMap (\ws -> Data.tasksForWorkstream data ws.id) led
+        ownedTasks =
+            Data.tasksForTeam data team.id
 
         laneIds =
             data.plan.lanes |> List.filter (\l -> l.team == Just team.id) |> List.map .id
@@ -59,7 +59,7 @@ viewTeam data team =
         , div [ class "stats" ]
             [ statBox (String.fromInt (List.length led)) "workstreams led"
             , statBox (String.fromInt (List.length contributes)) "workstreams contributed to"
-            , statBox (String.fromInt (List.length ledTasks)) "tasks in led workstreams"
+            , statBox (String.fromInt (List.length ownedTasks)) "tasks owned"
             , statBox (String.fromInt (List.length lineItems)) "proposal line items"
             ]
         , View.section "Tasks by window"
@@ -68,7 +68,7 @@ viewTeam data team =
                     (\w ->
                         let
                             n =
-                                List.length (List.filter (\t -> t.window == w.id) ledTasks)
+                                List.length (List.filter (\t -> t.window == w.id) ownedTasks)
                         in
                         div [ class ("window-cell " ++ View.heatClass n) ] [ span [ class "mono" ] [ text (String.fromInt n) ], span [] [ text w.label ] ]
                     )
@@ -115,7 +115,7 @@ viewTeam data team =
                     )
                 ]
             )
-        , View.section "Tasks in workstreams this team leads" [ View.taskTable data True ledTasks ]
+        , View.section "Tasks this team owns" [ View.taskTable data True ownedTasks ]
         ]
 
 

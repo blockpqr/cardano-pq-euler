@@ -288,6 +288,7 @@
     "evidence": "Storage benchmark",
     "source": "workbook",
     "sourceOwner": "Node",
+    "team": "performance",
     "cips": []
   },
   {
@@ -338,6 +339,7 @@
     "evidence": "Adversarial load test",
     "source": "workbook",
     "sourceOwner": "Node",
+    "team": "performance",
     "cips": []
   },
   {
@@ -358,6 +360,7 @@
     "evidence": "Latency distribution",
     "source": "workbook",
     "sourceOwner": "Networking",
+    "team": "performance",
     "cips": []
   },
   {
@@ -366,16 +369,6 @@
     "window": 0,
     "title": "Review mini-protocol limits and versioning",
     "evidence": "Mixed-node tests",
-    "source": "workbook",
-    "sourceOwner": "Networking",
-    "cips": []
-  },
-  {
-    "id": "PQ-035",
-    "workstream": "WS08",
-    "window": 1,
-    "title": "Audit transport and peer authentication assumptions",
-    "evidence": "Network security review",
     "source": "workbook",
     "sourceOwner": "Networking",
     "cips": []
@@ -947,16 +940,6 @@
     "cips": []
   },
   {
-    "id": "1.07",
-    "workstream": "WS08",
-    "window": 0,
-    "title": "Review transport cryptography",
-    "evidence": "Transport security assessment",
-    "source": "delivery-plan",
-    "sourceOwner": null,
-    "cips": []
-  },
-  {
     "id": "1.08",
     "workstream": "WS14",
     "window": 0,
@@ -1106,6 +1089,7 @@
     "evidence": "Benchmark suite",
     "source": "delivery-plan",
     "sourceOwner": null,
+    "team": "performance",
     "cips": []
   },
   {
@@ -1556,6 +1540,7 @@
     "evidence": "Resilience report",
     "source": "delivery-plan",
     "sourceOwner": null,
+    "team": "red-team",
     "cips": []
   },
   {
@@ -1576,6 +1561,7 @@
     "evidence": "Per-release resilience report",
     "source": "euler-plan",
     "sourceOwner": null,
+    "team": "red-team",
     "cips": []
   },
   {

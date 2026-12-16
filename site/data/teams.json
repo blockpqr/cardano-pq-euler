@@ -19,9 +19,25 @@
     "id": "network",
     "code": "N",
     "name": "Network",
-    "carriedBy": "Network team, with the performance team for benchmarking (to confirm)",
+    "carriedBy": "Network team (to confirm)",
     "inBudget": false,
-    "scope": "ouroboros-network: diffusion, mini-protocol versions and size limits, benchmarks"
+    "scope": "ouroboros-network: diffusion, mini-protocol versions and size limits, io-sim network simulation"
+  },
+  {
+    "id": "performance",
+    "code": "T",
+    "name": "Performance & Tracing",
+    "carriedBy": "Performance & Tracing team (to confirm)",
+    "inBudget": false,
+    "scope": "Benchmarks: node performance baseline, benchmark profiles and targets, storage, mempool and diffusion runs that set fee and size parameters"
+  },
+  {
+    "id": "red-team",
+    "code": "X",
+    "name": "Red team",
+    "carriedBy": "Red team (to confirm)",
+    "inBudget": false,
+    "scope": "Adversarial network and partition tests against each testnet release, R1 to code complete"
   },
   {
     "id": "plutus",

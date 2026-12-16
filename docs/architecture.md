@@ -29,7 +29,7 @@ Legacy keys keep working throughout. The plan secures the chain and gives every 
 
 ## Teams and ownership
 
-Eleven teams own the work. Four of them sit in BlockPQR's funded scope: ledger, node and CLI, data services and formal specs. BlockPQR also carries Hydra, outside the proposal budget. The others are carried by other core engineering teams, the Research team, or the wider ecosystem.
+Thirteen teams own the work. Four of them sit in BlockPQR's funded scope: ledger, node and CLI, data services and formal specs. BlockPQR also carries Hydra, outside the proposal budget. The others are carried by other core engineering teams, the Research team, or the wider ecosystem.
 
 | Team | Owns | Carried by | Heat-map workstreams |
 | --- | --- | --- | --- |

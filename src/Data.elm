@@ -30,6 +30,8 @@ module Data exposing
     , proposalItems
     , releaseById
     , taskById
+    , taskTeam
+    , tasksForTeam
     , tasksForWorkstream
     , teamById
     , teamRole
@@ -130,6 +132,7 @@ type alias WorkTask =
     , evidence : String
     , source : String
     , sourceOwner : Maybe String
+    , team : Maybe String
     , cips : List Int
     }
 
@@ -464,6 +467,7 @@ taskDecoder =
         |> req "evidence" D.string
         |> req "source" D.string
         |> opt "sourceOwner" D.string
+        |> opt "team" D.string
         |> req "cips" (D.list D.int)
 
 
@@ -678,6 +682,23 @@ releaseById data id =
 tasksForWorkstream : Data -> String -> List WorkTask
 tasksForWorkstream data wsId =
     List.filter (\t -> t.workstream == wsId) data.tasks
+
+
+{-| The team that owns a task: its own `team` if set, otherwise its workstream's primary owner.
+-}
+taskTeam : Data -> WorkTask -> Maybe String
+taskTeam data t =
+    case t.team of
+        Just team ->
+            Just team
+
+        Nothing ->
+            workstreamById data t.workstream |> Maybe.andThen primaryOwner
+
+
+tasksForTeam : Data -> String -> List WorkTask
+tasksForTeam data teamId =
+    List.filter (\t -> taskTeam data t == Just teamId) data.tasks
 
 
 primaryOwner : Workstream -> Maybe String
