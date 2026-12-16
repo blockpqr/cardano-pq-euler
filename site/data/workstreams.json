@@ -1,0 +1,545 @@
+[
+  {
+    "id": "WS01",
+    "name": "Cryptographic primitives",
+    "summary": "PQ signatures, VRF, KES, hashes",
+    "impact": "Critical",
+    "owners": {
+      "research": "primary",
+      "consensus": "contributes",
+      "ledger": "contributes",
+      "formal-specs": "contributes",
+      "ecosystem": "contributes"
+    },
+    "ioWorkPackage": "WP3 PN",
+    "minPQ": true,
+    "addedInEulerPlan": false,
+    "description": "Signature choice feeds the ledger, but the open research is VRF and KES, which only consensus uses. The workbook owner is Research.",
+    "cips": [
+      {
+        "pr": 1346,
+        "coverage": "partial"
+      }
+    ],
+    "cipNote": "#1346 adds the acceptedAlgorithms registry (the plan gives it a status per governance role) with 2-byte algorithm IDs and a size envelope (key ≤ 2,592 B, signature ≤ 7,856 B), and requires at least two quantum-resistant algorithms from different hardness families. The algorithm choice itself is left to a separate algorithm CIP that hasn't been written."
+  },
+  {
+    "id": "WS02",
+    "name": "Schema & serialisation",
+    "summary": "CBOR, CDDL, addresses, witnesses",
+    "impact": "Critical",
+    "owners": {
+      "ledger": "primary",
+      "consensus": "contributes",
+      "network": "contributes",
+      "node-cli": "contributes",
+      "data-services": "contributes",
+      "formal-specs": "contributes"
+    },
+    "ioWorkPackage": "WP3 PN",
+    "minPQ": true,
+    "addedInEulerPlan": false,
+    "description": "Algorithm-tagged credentials and versioned witnesses are ledger CDDL. Header and op-cert encodings touch consensus, and wire versions touch network.",
+    "cips": [
+      {
+        "pr": 1346,
+        "coverage": "full"
+      },
+      {
+        "pr": 1347,
+        "coverage": "full"
+      }
+    ],
+    "cipNote": "#1346 adds credential constructor [2, alg_ref, pq_keyhash] and witness-set key 9. Its native-script constructor 7 and voter kinds 5/6 may be unnecessary in the plan: PQ key hashes are 28 bytes, so existing fields can carry them, and voters stay identified by pool ID and DRep ID. KES and VRF fields are algorithm-tagged byte strings with generous bounds; exact sizes arrive in June."
+  },
+  {
+    "id": "WS03",
+    "name": "Wallets & custody",
+    "summary": "Key generation, recovery, migration",
+    "impact": "Critical",
+    "owners": {
+      "wallets": "primary",
+      "ecosystem": "contributes",
+      "ledger": "contributes",
+      "node-cli": "contributes",
+      "data-services": "contributes"
+    },
+    "ioWorkPackage": "WP5 WU",
+    "minPQ": false,
+    "addedInEulerPlan": false,
+    "description": "Wallets live outside the node but depend on the ledger's credential design. The migration is coordinated with wallet vendors, who carry their own implementations.",
+    "cips": [
+      {
+        "pr": 1346,
+        "coverage": "partial"
+      },
+      {
+        "pr": 1347,
+        "coverage": "partial"
+      }
+    ],
+    "cipNote": "#1346 derives PQ keys from the existing seed under a new CIP-1852 purpose. #1347 notes hardware wallets can't produce recovery proofs, so their owners must migrate before retirement."
+  },
+  {
+    "id": "WS04",
+    "name": "Transactions",
+    "summary": "Validation, fees, transaction size",
+    "impact": "Critical",
+    "owners": {
+      "ledger": "primary",
+      "network": "contributes",
+      "node-cli": "contributes"
+    },
+    "ioWorkPackage": "WP3 PN",
+    "minPQ": true,
+    "addedInEulerPlan": false,
+    "description": "Witness validation and fee rules are ledger rules. Transaction size drives network propagation.",
+    "cips": [
+      {
+        "pr": 1346,
+        "coverage": "full"
+      }
+    ],
+    "cipNote": "#1346 requires both halves of a hybrid witness to verify, and counts witness bytes toward fees as usual (about 0.23 ada extra per ML-DSA-65 signature). Changes to maxTxSize and maxBlockBodySize are left to the algorithm CIP."
+  },
+  {
+    "id": "WS05",
+    "name": "Ledger",
+    "summary": "UTxO, certificates, state transition",
+    "impact": "Critical",
+    "owners": {
+      "ledger": "primary",
+      "formal-specs": "contributes"
+    },
+    "ioWorkPackage": "WP3 PN",
+    "minPQ": true,
+    "addedInEulerPlan": false,
+    "description": "New credential types, UTxO migration and hard-fork state translation are core ledger work. Native scripts and required signers are ledger rules too: PQ witnesses must satisfy their key-hash conditions.",
+    "cips": [
+      {
+        "pr": 1346,
+        "coverage": "full"
+      },
+      {
+        "pr": 1347,
+        "coverage": "full"
+      },
+      {
+        "pr": 1348,
+        "coverage": "full"
+      }
+    ],
+    "cipNote": "#1346 proposed a separate PQ authorization certificate (index 19, pqAuthDeposit). The plan replaces it with authorized keys set through update-DRep and pool re-registration (or the CIP-0175 pool update certificate, if adopted) and two ledger maps. Native-script key conditions may accept PQ key hashes in the existing sig constructor, if the ledger matches the witness hash. #1347 and #1348 are later work."
+  },
+  {
+    "id": "WS06",
+    "name": "Ledger storage",
+    "summary": "ChainDB, snapshots, indexing",
+    "impact": "High",
+    "owners": {
+      "consensus": "primary",
+      "ledger": "contributes",
+      "data-services": "contributes"
+    },
+    "ioWorkPackage": "WP3 PN",
+    "minPQ": false,
+    "addedInEulerPlan": false,
+    "description": "ChainDB and LedgerDB live in ouroboros-consensus. Snapshot formats follow the ledger. db-sync and indexers are in WS22 (data services). The workbook owner is Node.",
+    "cips": [],
+    "cipNote": null
+  },
+  {
+    "id": "WS07",
+    "name": "Mempool",
+    "summary": "Capacity, verification, DoS",
+    "impact": "High",
+    "owners": {
+      "consensus": "primary",
+      "network": "contributes",
+      "ledger": "contributes"
+    },
+    "ioWorkPackage": "WP3 PN",
+    "minPQ": false,
+    "addedInEulerPlan": false,
+    "description": "The mempool lives in ouroboros-consensus and tx-submission in network. Validation cost comes from the ledger. The workbook owner is Node.",
+    "cips": [],
+    "cipNote": null
+  },
+  {
+    "id": "WS08",
+    "name": "Networking",
+    "summary": "Diffusion, bandwidth, latency",
+    "impact": "Critical",
+    "owners": {
+      "network": "primary",
+      "consensus": "contributes",
+      "formal-specs": "contributes"
+    },
+    "ioWorkPackage": "WP3 PN",
+    "minPQ": false,
+    "addedInEulerPlan": false,
+    "description": "Diffusion and mini-protocol limits belong to network. The Δ bound is a consensus security assumption.",
+    "cips": [],
+    "cipNote": null
+  },
+  {
+    "id": "WS09",
+    "name": "Consensus",
+    "summary": "Leader election, forging, proofs",
+    "impact": "Critical",
+    "owners": {
+      "consensus": "primary",
+      "research": "contributes",
+      "formal-specs": "contributes"
+    },
+    "ioWorkPackage": "WP3 PN",
+    "minPQ": true,
+    "addedInEulerPlan": false,
+    "description": "PQ VRF or a replacement for leader election, KES header validation, and re-proving safety and liveness. This is the critical path, and it ships in the Euler era.",
+    "cips": [],
+    "cipNote": null
+  },
+  {
+    "id": "WS10",
+    "name": "Stake pools",
+    "summary": "Cold keys, KES, VRF, certificates",
+    "impact": "Critical",
+    "owners": {
+      "consensus": "primary",
+      "ledger": "contributes",
+      "node-cli": "contributes",
+      "ecosystem": "contributes"
+    },
+    "ioWorkPackage": "WP4 GS",
+    "minPQ": true,
+    "addedInEulerPlan": false,
+    "description": "Op certs, KES and VRF keys are consensus. Pool registration certificates are ledger, and CLI and air-gapped tooling are off-node. The new key formats ship in the Euler era.",
+    "cips": [
+      {
+        "pr": 1346,
+        "coverage": "partial"
+      }
+    ],
+    "cipNote": "In the plan, pool re-registration (or the CIP-0175 pool update certificate, if adopted) sets a current cold credential (rotation, pool ID unchanged), a voting credential and a VRF key per block-production variant. Op certs are checked through the pool-ID → cold-key map. A parameter swaps every pool from classic to PQ KES/VRF at once; pools without a PQ VRF key leave the leader schedule until they register one. #1346 left KES, VRF and op certs to a consensus-layer CIP, which the plan drafts in Q1."
+  },
+  {
+    "id": "WS11",
+    "name": "Delegation",
+    "summary": "Credentials, stake continuity",
+    "impact": "Critical",
+    "owners": {
+      "ledger": "primary",
+      "consensus": "contributes"
+    },
+    "ioWorkPackage": "WP4 GS",
+    "minPQ": false,
+    "addedInEulerPlan": false,
+    "description": "Stake credential mapping is ledger work. Stake snapshots feed the consensus leader schedule.",
+    "cips": [
+      {
+        "pr": 1346,
+        "coverage": "full"
+      },
+      {
+        "pr": 1347,
+        "coverage": "partial"
+      }
+    ],
+    "cipNote": "#1346's Stake Cutover for delegator stake keys moves to #1347, with forced migration of payment keys. In Euler, the pulser filter applies to pools and DReps only."
+  },
+  {
+    "id": "WS12",
+    "name": "Rewards",
+    "summary": "Accounts, withdrawals, accounting",
+    "impact": "Critical",
+    "owners": {
+      "ledger": "primary"
+    },
+    "ioWorkPackage": "WP4 GS",
+    "minPQ": false,
+    "addedInEulerPlan": false,
+    "description": "Reward accounts and withdrawal authorisation are ledger state.",
+    "cips": [
+      {
+        "pr": 1346,
+        "coverage": "full"
+      },
+      {
+        "pr": 1348,
+        "coverage": "partial"
+      }
+    ],
+    "cipNote": "#1346 keeps legacy reward accounts withdrawable at full value; rewards to pools with a legacy reward account stay in reserves. #1348 applies rent to legacy reward balances."
+  },
+  {
+    "id": "WS13",
+    "name": "Governance",
+    "summary": "DReps, committee, hard forks",
+    "impact": "Critical",
+    "owners": {
+      "ledger": "primary",
+      "node-cli": "contributes",
+      "data-services": "contributes",
+      "ecosystem": "contributes"
+    },
+    "ioWorkPackage": "WP4 GS",
+    "minPQ": true,
+    "addedInEulerPlan": false,
+    "description": "Conway governance credentials are ledger state. Ratification and policy sit with the CC and DReps.",
+    "cips": [
+      {
+        "pr": 1346,
+        "coverage": "full"
+      },
+      {
+        "pr": 1347,
+        "coverage": "partial"
+      },
+      {
+        "pr": 1348,
+        "coverage": "partial"
+      }
+    ],
+    "cipNote": "#1346's Governance Cutover becomes part of its PQ Enabled stage, a parameter change retiring Ed25519 for governance roles: the pulser filters DReps and pools without accepted keys out of voting stake, CC members move to PQ by script update or Update Committee action, and the 0.8 DRep threshold becomes a readiness check. Pools and DReps without accepted keys are paused, not removed; registration deadlines and permanent loss move to #1347. #1347 and #1348 are later work."
+  },
+  {
+    "id": "WS14",
+    "name": "Plutus",
+    "summary": "Built-ins, costs, script context, contract migration",
+    "impact": "High",
+    "owners": {
+      "plutus": "primary",
+      "ledger": "contributes",
+      "ecosystem": "contributes"
+    },
+    "ioWorkPackage": "WP6 SA",
+    "minPQ": false,
+    "addedInEulerPlan": false,
+    "description": "The Plutus team owns the PQ verification built-ins and cost models. The ledger integrates them and extends the Plutus script context with Euler's PQ credentials, witnesses and certificate changes. Migrating immutable contracts falls to dApp teams.",
+    "cips": [
+      {
+        "pr": 1346,
+        "coverage": "partial"
+      }
+    ],
+    "cipNote": "Plutus scripts that verify Ed25519 themselves are not covered by #1346 and must migrate using the PQ built-ins."
+  },
+  {
+    "id": "WS15",
+    "name": "Leios & Peras",
+    "summary": "Voting, certificate aggregation",
+    "impact": "Critical",
+    "owners": {
+      "consensus": "primary",
+      "research": "contributes",
+      "network": "contributes"
+    },
+    "ioWorkPackage": "WP3 PN",
+    "minPQ": false,
+    "addedInEulerPlan": false,
+    "description": "Certificate aggregation and voting are consensus designs. Voting traffic loads the network. Euler keeps consensus BLS. 2027 meets the aggregation research deadline (a candidate comparison by the end of June); the certificate redesign and security proof take longer, so PQ certificates ship in the later era that implements #1347.",
+    "cips": [],
+    "cipNote": null
+  },
+  {
+    "id": "WS16",
+    "name": "Mithril",
+    "summary": "Aggregate signatures, snapshots",
+    "impact": "High",
+    "owners": {
+      "ecosystem": "primary",
+      "research": "contributes",
+      "consensus": "contributes"
+    },
+    "ioWorkPackage": "WP7 MI",
+    "minPQ": false,
+    "addedInEulerPlan": false,
+    "description": "Mithril is a separate stack. Its snapshots underpin bootstrap trust for consensus. Its PQ certification builds on the aggregation research and is later work, alongside the PQ certificates for Peras/Leios.",
+    "cips": [],
+    "cipNote": null
+  },
+  {
+    "id": "WS17",
+    "name": "Hydra",
+    "summary": "Participants, snapshots, settlement",
+    "impact": "High",
+    "owners": {
+      "hydra": "primary",
+      "ledger": "contributes"
+    },
+    "ioWorkPackage": "WP6 SA",
+    "minPQ": false,
+    "addedInEulerPlan": false,
+    "description": "Hydra is a layer 2, carried by BlockPQR's Hydra team. Settlement uses ledger scripts.",
+    "cips": [],
+    "cipNote": null
+  },
+  {
+    "id": "WS18",
+    "name": "Interoperability",
+    "summary": "Bridges, partner chains, signers",
+    "impact": "High",
+    "owners": {
+      "ecosystem": "primary",
+      "ledger": "contributes"
+    },
+    "ioWorkPackage": null,
+    "minPQ": false,
+    "addedInEulerPlan": false,
+    "description": "Bridges and partner chains sit outside the node. The research programme's eight work packages don't name them.",
+    "cips": [],
+    "cipNote": null
+  },
+  {
+    "id": "WS19",
+    "name": "Ecosystem adoption",
+    "summary": "Exchanges, custodians, dApps, communications",
+    "impact": "High",
+    "owners": {
+      "ecosystem": "primary",
+      "data-services": "contributes"
+    },
+    "ioWorkPackage": "WP5 WU",
+    "minPQ": false,
+    "addedInEulerPlan": false,
+    "description": "Exchanges, custodians and dApps adopting PQ after the fork, plus ecosystem communications. Data services, APIs, CLI and SDKs are in WS22.",
+    "cips": [
+      {
+        "pr": 1346,
+        "coverage": "partial"
+      }
+    ],
+    "cipNote": "#1346's path to Active requires at least three widely used wallets and two major exchanges to support PQ credentials."
+  },
+  {
+    "id": "WS20",
+    "name": "Migration & assurance",
+    "summary": "Hard forks, adoption, retirement",
+    "impact": "Critical",
+    "owners": {
+      "ecosystem": "primary",
+      "research": "contributes",
+      "ledger": "contributes",
+      "consensus": "contributes",
+      "network": "contributes",
+      "formal-specs": "contributes"
+    },
+    "ioWorkPackage": "WP1/2/8",
+    "minPQ": false,
+    "addedInEulerPlan": false,
+    "description": "Programme and security work that cuts across every component. It maps to the research programme's PD, SE and LR work packages.",
+    "cips": [
+      {
+        "pr": 1347,
+        "coverage": "full"
+      },
+      {
+        "pr": 1348,
+        "coverage": "full"
+      }
+    ],
+    "cipNote": "#1347 (retirement of legacy signatures) and #1348 (dormant and lost-key policy, PQ-069) are later work, outside the 2027 plan. #1348 also needs a multi-asset treasury."
+  },
+  {
+    "id": "WS22",
+    "name": "Data services",
+    "summary": "db-sync, gRPC, Ogmios/Kupo, HTTP APIs, indexers, explorers to the user",
+    "impact": "Critical",
+    "owners": {
+      "data-services": "primary",
+      "node-cli": "contributes",
+      "ledger": "contributes",
+      "network": "contributes"
+    },
+    "ioWorkPackage": "WP5 WU",
+    "minPQ": false,
+    "addedInEulerPlan": true,
+    "description": "Everything that carries chain data from the node to users: db-sync, gRPC (UTxO RPC), Ogmios and Kupo, Koios and other HTTP API providers, indexers, explorers and the serialisation libraries behind wallets. Euler-era support gates the fork because these must parse Euler blocks on day one; PQ features can follow. They also run the PQ readiness dashboard the PQ bump depends on.",
+    "cips": [],
+    "cipNote": null
+  },
+  {
+    "id": "WS24",
+    "name": "Node & CLI integration",
+    "summary": "cardano-node, cardano-api, cardano-cli, node queries, testnet releases",
+    "impact": "Critical",
+    "owners": {
+      "node-cli": "primary",
+      "ledger": "contributes",
+      "consensus": "contributes",
+      "network": "contributes"
+    },
+    "ioWorkPackage": "WP3 PN",
+    "minPQ": false,
+    "addedInEulerPlan": true,
+    "description": "Integrating Euler into cardano-node and its tooling: node configuration, genesis and tracing, node-to-client queries for the new state, cardano-api types and transaction builders, cardano-cli flows for PQ keys, cold-key rotation, voting credentials and air-gapped SPO workflows, and the node release train that puts each Euler feature on public testnet.",
+    "cips": [],
+    "cipNote": null
+  },
+  {
+    "id": "WS23",
+    "name": "Formal specs",
+    "summary": "Ledger spec, conformance, CDDL, consensus and network specs, proofs",
+    "impact": "Critical",
+    "owners": {
+      "formal-specs": "primary",
+      "research": "contributes",
+      "ledger": "contributes",
+      "consensus": "contributes",
+      "network": "contributes"
+    },
+    "ioWorkPackage": "WP2 SE",
+    "minPQ": false,
+    "addedInEulerPlan": true,
+    "description": "The specification side of Euler: the formal ledger specification (Agda) for the new era, certificate fields, state maps, PQ witness rules and the pulser filter; conformance tests generated from the spec and run against cardano-ledger; the published Euler CDDL with encoding vectors; the consensus spec for PQ KES/VRF header rules, op certs through the cold-key map and the block-production swap; network mini-protocol specs; and the consensus proof review. Spec work runs alongside implementation and is how Euler is audited: conformance tests run on every node release from R2, a spec/implementation mismatch blocks the release, and a spec/implementation sign-off closes it out before the preprod go/no-go. There is no standalone independent audit.",
+    "cips": [],
+    "cipNote": null
+  },
+  {
+    "id": "WS21",
+    "name": "Euler era & hard fork",
+    "summary": "Ledger + consensus PQ, Dijkstra → Euler transition",
+    "impact": "Critical",
+    "owners": {
+      "ledger": "primary",
+      "consensus": "primary",
+      "network": "contributes",
+      "node-cli": "contributes",
+      "data-services": "contributes",
+      "formal-specs": "contributes"
+    },
+    "ioWorkPackage": "WP3 PN",
+    "minPQ": true,
+    "addedInEulerPlan": true,
+    "description": "Euler is the era that carries all the PQ changes, and the Dijkstra → Euler hard fork is how they reach the chain. Ledger and consensus co-own it. Scaffolding starts in January 2027 and R1 forks public testnet into Euler by the end of March. The pool, DRep and CC certificate changes (cold-key map, rotation, voting credential) run February–April. Consensus integrates PQ KES, the VRF replacement and a protocol parameter that makes PQ block production mandatory after SPOs register PQ keys. Code is complete by the end of September and the mainnet fork is planned for November 2027.",
+    "cips": [
+      {
+        "pr": 1346,
+        "coverage": "full"
+      },
+      {
+        "pr": 1347,
+        "coverage": "partial"
+      }
+    ],
+    "cipNote": "#1346 is being revised into PQ Readiness (the Dijkstra → Euler fork) and PQ Enabled (governance parameter changes inside Euler). #1347's retirement rules are later work. #1346 leaves KES, VRF and op certs to a consensus-layer CIP, which Euler now needs before mainnet."
+  },
+  {
+    "id": "WS25",
+    "name": "Multi-asset accounts (CIP-159 Part 2)",
+    "summary": "Accounts accept whitelisted native assets with dynamic deposits",
+    "impact": "High",
+    "owners": {
+      "ledger": "primary",
+      "formal-specs": "contributes",
+      "node-cli": "contributes",
+      "data-services": "contributes"
+    },
+    "ioWorkPackage": null,
+    "minPQ": false,
+    "addedInEulerPlan": true,
+    "description": "Placeholder, may be dropped. CIP-159 Part 2 ships in Euler as a follow-up that finishes the CIP-159 work: accounts accept whitelisted native assets, with deposits that scale with what the account holds. It is not a post-quantum change and is deferrable; it must not displace the PQ critical path. The multi-asset treasury (CPS-23) is delayed and is not part of this workstream. The ledger rules and CDDL land with the rest of the Euler era, the formal spec and conformance tests cover them, and cardano-api, cardano-cli and db-sync support them before R4.",
+    "cips": [],
+    "cipNote": "CIP-159 Part 2. The multi-asset treasury (CPS-23) is delayed, so #1348 still waits on it."
+  }
+]

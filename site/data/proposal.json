@@ -1,0 +1,223 @@
+{
+  "source": "BlockPQR 2027/8 DRep proposal (final draft)",
+  "title": "BlockPQR — Cardano 2027/8 Budget Proposal",
+  "theme": "Maintenance and Security",
+  "coverageKey": {
+    "covered": "BlockPQR-scope work in the Euler plan delivers this line item.",
+    "partial": "The plan delivers part of it; the rest is later work or depends on other teams.",
+    "ecosystem": "Mostly delivered by ecosystem partners; BlockPQR provides the tooling, formats and specs they build on."
+  },
+  "parts": [
+    {
+      "id": "P1",
+      "title": "The Ledger",
+      "subtitle": "Cardano's record of who owns what",
+      "summary": "The whole network moves to new, quantum-safe keys without anyone losing funds or ownership, including funds held by smart contracts.",
+      "lineItems": [
+        {
+          "id": "P1.1",
+          "title": "New quantum-safe keys",
+          "whatHasToHappen": "Give every kind of account an upgraded, quantum-resistant key.",
+          "success": "Every account type works; nothing breaks in testing.",
+          "coverage": "covered",
+          "howEulerDeliversIt": "Algorithm-tagged PQ credentials and addresses from January; pool cold-key and voting credentials and DRep PQ credentials through existing certificates; CC keys through existing certificates and governance actions; cardano-base ML-DSA and SLH-DSA primitives in April; CLI support for every key type.",
+          "notes": "Payment keys move with an ordinary transaction. Delegator stake keys have no continuity mechanism in Euler: holders register a new PQ stake key and redelegate.",
+          "teams": ["research", "ledger", "node-cli", "consensus"],
+          "workstreams": ["WS01", "WS02", "WS05", "WS10", "WS13", "WS21", "WS24"],
+          "tasks": ["PQ-002", "PQ-008", "PQ-009", "PQ-021", "PQ-041", "PQ-052", "PQ-053", "2.01", "2.02", "2.05", "E.15", "D.10"],
+          "releases": ["R2", "R3"]
+        },
+        {
+          "id": "P1.2",
+          "title": "Moving funds across safely",
+          "whatHasToHappen": "Migrate all balances, including smart-contract-held funds, to the new keys.",
+          "success": "Not a single ada lost or left stranded.",
+          "coverage": "partial",
+          "howEulerDeliversIt": "Holders move funds voluntarily with ordinary transactions to PQ addresses; Dijkstra → Euler state-translation and asset-conservation proofs; an inventory of vulnerable Plutus scripts and migration paths for contract authors.",
+          "notes": "The plan does not force migration: legacy keys keep working. Retiring legacy signatures and handling unmoved funds is later work (CIP #1347, #1348). Script-locked funds depend on each contract's authors. Wallet migration flows ship after the fork.",
+          "teams": ["ledger", "plutus", "formal-specs", "ecosystem"],
+          "workstreams": ["WS05", "WS14", "WS23", "WS03"],
+          "tasks": ["PQ-022", "PQ-023", "PQ-024", "3.04", "PQ-057", "3.10", "PQ-015", "3.12"],
+          "releases": ["R2"]
+        },
+        {
+          "id": "P1.3",
+          "title": "A clean, planned upgrade",
+          "whatHasToHappen": "Switch the whole network at a scheduled hard fork.",
+          "success": "The before and after match exactly, proven in advance.",
+          "coverage": "covered",
+          "howEulerDeliversIt": "The Euler era and the Dijkstra → Euler hard fork: era scaffold in January, hard fork combinator in February, R1 on public testnet by the end of March, mixed-era chain selection tests, a preprod rehearsal in October and the mainnet fork in November 2027. PQ Enabled is a later governance parameter change, not another fork: retiring Ed25519 for governance roles and swapping block production to PQ, when the threat calls for it.",
+          "notes": "The mainnet fork needs ratification by the CC, DReps and SPOs.",
+          "teams": ["ledger", "consensus", "node-cli", "formal-specs"],
+          "workstreams": ["WS21", "WS24", "WS05", "WS09", "WS20"],
+          "tasks": ["E.01", "E.02", "E.03", "E.04", "E.07", "E.09", "E.10", "E.14", "E.16", "PQ-024", "PQ-040", "PQ-071", "F.01", "I.01"],
+          "releases": ["R1", "R7", "R9"]
+        },
+        {
+          "id": "P1.4",
+          "title": "Keeping history trustworthy",
+          "whatHasToHappen": "Preserve the full, checkable history of the chain.",
+          "success": "Anyone can still re-verify the chain from the start.",
+          "coverage": "partial",
+          "howEulerDeliversIt": "Euler keeps validating historical blocks under the rules in force when they were made. Versioned snapshots, historical replay and bootstrap-trust checks; long-range attack defences in the consensus spec; PQ checkpoint attestations of chain history.",
+          "notes": "Mithril's PQ certification is ecosystem work (the Mithril team) and is not in the 2027 critical path.",
+          "teams": ["consensus", "ledger", "research", "ecosystem"],
+          "workstreams": ["WS06", "WS09", "WS20", "WS16"],
+          "tasks": ["PQ-027", "PQ-028", "PQ-039", "1.09", "A.01", "PQ-061", "PQ-062"],
+          "releases": ["R9"]
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Blockchain Transactions",
+      "subtitle": "Sending and settling payments",
+      "summary": "Every payment carries a signature proving it's authorised. Quantum-safe signatures are much larger, so fewer payments fit in each block unless that is planned for.",
+      "lineItems": [
+        {
+          "id": "P2.1",
+          "title": "Checking the new signatures",
+          "whatHasToHappen": "Make sure payments using the new signatures verify correctly.",
+          "success": "Passes a full battery of test payments.",
+          "coverage": "covered",
+          "howEulerDeliversIt": "Verification lives in cardano-base with the primitives (April). The Euler rules decode key-9 witnesses, match them to key hashes, check acceptedAlgorithms for the role and call cardano-base (May). Conformance vectors and the formal witness-rule spec; first PQ spend on testnet in June.",
+          "notes": "",
+          "teams": ["consensus", "ledger", "formal-specs"],
+          "workstreams": ["WS01", "WS04", "WS23"],
+          "tasks": ["2.01", "2.02", "PQ-017", "PQ-019", "2.06", "F.03", "F.06"],
+          "releases": ["R2"]
+        },
+        {
+          "id": "P2.2",
+          "title": "Keeping fees & capacity sensible",
+          "whatHasToHappen": "Re-set fees and block limits for the larger signatures.",
+          "success": "Costs stay reasonable; capacity planned (a block holds roughly 25× fewer such payments today).",
+          "coverage": "covered",
+          "howEulerDeliversIt": "Benchmark profiles in April, run against real code in June; fee and size parameters (maxTxSize, maxBlockBodySize, maxBlockHeaderSize, minFeeA) set from the results; Plutus PQ cost models; a public load test on testnet (R4).",
+          "notes": "At today's 90 KB block body, ML-DSA witnesses cut capacity from about 203 to 8–11 transactions per block. Network benchmarking is carried by the network and performance teams.",
+          "teams": ["ledger", "plutus", "network"],
+          "workstreams": ["WS04", "WS05", "WS07", "WS08", "WS14"],
+          "tasks": ["PQ-018", "PQ-025", "2.07", "2.08", "PQ-026", "PQ-030", "PQ-031", "PQ-032", "PQ-033", "PQ-056"],
+          "releases": ["R4"]
+        },
+        {
+          "id": "P2.3",
+          "title": "No \"downgrade\" tricks",
+          "whatHasToHappen": "Stop anyone forcing payments back to the weaker, old method.",
+          "success": "Zero forged or downgraded payments accepted in testing.",
+          "coverage": "covered",
+          "howEulerDeliversIt": "Hybrid authorisation rules (both halves verify until the classical part is retired), per-role acceptedAlgorithms status checks for pool, DRep and CC keys, and negative tests.",
+          "notes": "",
+          "teams": ["ledger", "formal-specs"],
+          "workstreams": ["WS02", "WS04", "WS23"],
+          "tasks": ["PQ-011", "PQ-020", "2.03"],
+          "releases": ["R2", "R3"]
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Wallets, apps & tools",
+      "subtitle": "What people actually use",
+      "summary": "Holders, DReps, exchanges and builders reach Cardano through wallets, apps, explorers and developer kits. These must keep working throughout the switch.",
+      "lineItems": [
+        {
+          "id": "P3.1",
+          "title": "Wallets keep working",
+          "whatHasToHappen": "Update wallets to create and use quantum-safe keys.",
+          "success": "Works across the popular wallets.",
+          "coverage": "ecosystem",
+          "howEulerDeliversIt": "Wallets need Euler-era support at the fork; PQ key features can follow. BlockPQR provides cardano-api, the Euler CDDL with encoding vectors, and serialisation support for wallet backends.",
+          "notes": "Wallet vendors carry their own implementations and hardware-wallet work, mostly after the fork. Who leads the migration with them is to be confirmed.",
+          "teams": ["wallets", "ecosystem", "node-cli", "data-services", "formal-specs"],
+          "workstreams": ["WS03", "WS22", "WS23", "WS24"],
+          "tasks": ["D.08", "D.09", "D.10", "F.05", "PQ-012", "PQ-013", "PQ-014", "PQ-016"],
+          "releases": ["R9"]
+        },
+        {
+          "id": "P3.2",
+          "title": "Exchanges, explorers & apps",
+          "whatHasToHappen": "Update the shared tools builders and services rely on.",
+          "success": "Nothing breaks for existing users during the transition.",
+          "coverage": "covered",
+          "howEulerDeliversIt": "Data services: db-sync Euler support, cardano-rpc (gRPC), Ogmios and Kupo, Koios and other HTTP API providers with capacity guidance, explorers showing PQ credentials and rotations, and a public PQ readiness dashboard. All Euler-ready on preprod before the fork.",
+          "notes": "Exchange and custodian qualification is ecosystem work after the fork.",
+          "teams": ["data-services", "node-cli", "ecosystem"],
+          "workstreams": ["WS22", "WS19"],
+          "tasks": ["D.01", "D.03", "D.04", "D.05", "D.06", "D.07", "D.08", "PQ-029", "PQ-067", "2.13", "PQ-068"],
+          "releases": ["R9"]
+        },
+        {
+          "id": "P3.3",
+          "title": "Stake-pool operator tools",
+          "whatHasToHappen": "Update the behind-the-scenes tools that pool operators use.",
+          "success": "Operators confirm the new process works safely.",
+          "coverage": "covered",
+          "howEulerDeliversIt": "cardano-cli flows for PQ keys, cold-key rotation under the same pool ID, a dedicated pool voting key and air-gapped workflows; node queries for PQ readiness; testnet drills for rotation (R3), PQ block production (R5) and the retirement and swap rehearsal (R7).",
+          "notes": "After governance swaps block production to PQ, pools without a PQ VRF key are filtered out of the leader schedule until they register one.",
+          "teams": ["node-cli", "ledger", "consensus"],
+          "workstreams": ["WS24", "WS10", "WS21"],
+          "tasks": ["PQ-044", "E.06", "E.15", "D.02", "PQ-042", "PQ-045", "4.16"],
+          "releases": ["R3", "R5", "R7"]
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "title": "Proof it's safe",
+      "subtitle": "Cardano's hallmark",
+      "summary": "Cardano proves its system is secure with maths before shipping. Those proofs must be redone for the new cryptography and checked by independent outside experts.",
+      "lineItems": [
+        {
+          "id": "P4.1",
+          "title": "Re-prove the core is sound",
+          "whatHasToHappen": "Redo the security proofs for the new building blocks.",
+          "success": "Independent reviewers accept the proofs.",
+          "coverage": "covered",
+          "howEulerDeliversIt": "Security proofs for the PQ KES and VRF from research; the consensus specification for PQ headers and the block-production swap; re-proving safety, liveness and randomness; an independent consensus proof review finishing in September.",
+          "notes": "Consensus proof work is shared with the consensus team and research.",
+          "teams": ["formal-specs", "research", "consensus"],
+          "workstreams": ["WS23", "WS01", "WS09"],
+          "tasks": ["PQ-003", "PQ-004", "PQ-038", "PQ-039", "4.17", "F.07"],
+          "releases": ["R6"]
+        },
+        {
+          "id": "P4.2",
+          "title": "Prove nothing is lost in the switch",
+          "whatHasToHappen": "Show mathematically that funds and records carry over exactly.",
+          "success": "Proven before the switch happens, not after.",
+          "coverage": "covered",
+          "howEulerDeliversIt": "The Euler era in the formal ledger specification, state-equivalence and asset-conservation proofs for the Dijkstra → Euler translation, and conformance tests generated from the spec and run against cardano-ledger (July), then on every node release. Conformance gates the spec/implementation sign-off.",
+          "notes": "",
+          "teams": ["formal-specs", "ledger"],
+          "workstreams": ["WS23", "WS05"],
+          "tasks": ["F.01", "F.02", "F.04", "F.06", "PQ-022", "PQ-024"],
+          "releases": ["R9"]
+        },
+        {
+          "id": "P4.3",
+          "title": "Independent audit",
+          "whatHasToHappen": "Have outside experts review the design and the code.",
+          "success": "Audit passes with no serious issues left open.",
+          "coverage": "partial",
+          "howEulerDeliversIt": "Audit as we go rather than one independent audit at the end. Each change is specified in the formal spec alongside the implementation, the conformance tests generated from the spec run on every node release from R2, and a spec/implementation mismatch blocks the release. cardano-base primitives are checked against the FIPS 204/205 known-answer vectors and the Euler CDDL encoding vectors. Spec/implementation sign-off closes it out before preprod.",
+          "notes": "The plan has no standalone independent audit; it doesn't make sense for this work. Success becomes: conformance passing on every release, with no open spec/implementation mismatches at sign-off.",
+          "teams": ["formal-specs", "ledger"],
+          "workstreams": ["WS23"],
+          "tasks": ["F.06", "F.14", "F.15", "F.09"],
+          "releases": ["R2", "R9"]
+        }
+      ]
+    }
+  ],
+  "notMapped": [
+    {
+      "title": "Maintenance",
+      "note": "Maintenance and Security is the theme of the whole proposal, not a separate line item. There is no separate maintenance line item or book of work: the line items above, and the Euler work mapped to them, are the proposal."
+    },
+    {
+      "title": "CIP-159 Part 2 multi-asset accounts",
+      "note": "Placeholder: may be dropped. Line item 4 of the draft proposal (multi-asset accounts and Treasury) isn't in the final one. CIP-159 Part 2 stays in the plan for now as a deferrable follow-up that finishes the CIP-159 work (WS25: E.20, F.13, D.11, on testnet in R4). The multi-asset treasury (CPS-23) is delayed."
+    }
+  ]
+}

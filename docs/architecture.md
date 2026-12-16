@@ -1,0 +1,226 @@
+# Euler PQ architecture
+
+Dec 15, 2026 · Sam Leathers
+
+Live copy (with diagrams and comments): https://claude.ai/artifact/SNj8egBX6i7XhGiSdC96zW
+
+## Overview
+
+Cardano becomes post-quantum ready through one new ledger era, Euler, entered by a hard fork from Dijkstra in November 2027. Code is complete by the end of September 2027, and every node release in between ships the next feature to public testnet.
+
+**Why it matters.** The Cardano 2030 strategy (approved by DReps on 19 January 2026) asks for "post-quantum–ready infrastructure" and names post-quantum readiness as objective I.2. It is also the precondition for the rest: without post-quantum safety, no industry will take Cardano seriously or build on it, and the strategy's TVL, transaction and active-user targets rest on institutions and enterprises doing exactly that. The full mapping is on the site's Strategy 2030 page (`site/data/strategy.json`).
+
+**What Euler delivers**
+
+- PQ credentials and addresses, so anyone who wants to can move funds to post-quantum protection with an ordinary transaction.
+- Authorized keys for pools, DReps and the Constitutional Committee: algorithm-tagged credentials of any algorithm accepted for their role, set through existing certificates (pool re-registration, or a pool update certificate if CIP-0175 takes it) and two small ledger-state maps. Pools also gain cold-key rotation and a dedicated voting key.
+- Two block-production variants: classic and PQ (hash-based KES and a post-quantum VRF). Pools register a VRF key for each; a protocol parameter swaps every pool to PQ at once.
+- PQ Enabled by parameter change, not a protocol-version bump: governance can retire Ed25519 for governance roles in `acceptedAlgorithms`, and swap block production to PQ, separately or never. The pulser pauses pools and DReps without accepted keys.
+
+**What is later work**
+
+- Retiring Ed25519 for payments, recovery proofs and freezing legacy funds (CIP draft #1347).
+- Unclaimed property and sending native assets to the Treasury (CIP draft #1348), which also needs a multi-asset treasury.
+- PQ certificates for Peras/Leios (replacing consensus BLS) and Mithril PQ certification, in the later era that implements #1347.
+- Deadlines for registering PQ keys, forced migration of payment and stake keys (a Stake Cutover), and blocking legacy addresses from receiving funds (#1347).
+
+Legacy keys keep working throughout. The plan secures the chain and gives every holder a way to secure their funds; it forces only operators, and only once governance retires Ed25519 for their roles or swaps block production.
+
+## Teams and ownership
+
+Eleven teams own the work. Four of them sit in BlockPQR's funded scope: ledger, node and CLI, data services and formal specs. BlockPQR also carries Hydra, outside the proposal budget. The others are carried by other core engineering teams, the Research team, or the wider ecosystem.
+
+| Team | Owns | Carried by | Heat-map workstreams |
+| --- | --- | --- | --- |
+| Ledger | Euler era rules, credential framework, certificate fields and state maps, PQ witness rules, pulser filter, fees, Plutus script context | BlockPQR | WS02, WS04, WS05, WS11–WS13, WS21 |
+| Node & CLI | cardano-node integration, cardano-api, cardano-cli, node queries, testnet release train | BlockPQR | WS24 |
+| Data services | db-sync, cardano-rpc (gRPC), Ogmios and Kupo, HTTP APIs, indexers, explorers, readiness dashboard | BlockPQR | WS22 |
+| Formal specs | Formal ledger spec, conformance tests, Euler CDDL, consensus and network specs, proof review | BlockPQR, with consensus and research | WS23 |
+| Consensus | KES and VRF integration, operational certificates, hard fork combinator, block-production swap | Consensus team | WS06, WS07, WS09, WS10, WS15 |
+| Network | Mini-protocol versions and size limits, diffusion, benchmarks | Network team, with the performance team for benchmarking | WS08 |
+| Plutus | PQ verification built-ins, cost models, script migration guidance | Plutus team | WS14 |
+| Research | PQ signature choices, KES and VRF constructions, aggregation, threat model | Research team | WS01 |
+| Wallets | Leads wallet PQ migration with the ecosystem: key generation, recovery, hardware signing, migration UX, wallet APIs | Wallet vendors (migration lead to be confirmed) | WS03 |
+| Hydra | PQ participant and snapshot signatures, open heads and settlement | BlockPQR | WS17 |
+| Ecosystem | Wallet vendors' implementations, exchanges, Mithril, bridges, programme assurance | Ecosystem partners | WS16, WS18–WS20 |
+
+Teams outside BlockPQR are named by role only. Confirm each one's PQ scope with them before this goes to the community.
+
+## Architecture
+
+*Diagram (see live copy): Each layer builds on the one below; BlockPQR funds four of them.*
+
+Layers, top to bottom: Users and ecosystem → Data services (BlockPQR) → Node and CLI (BlockPQR) → Network → Ledger (BlockPQR) and Consensus → cardano-base. Formal specs (BlockPQR) specifies ledger, consensus and network alongside the code. Research feeds KES and VRF into cardano-base by the end of June.
+
+## cardano-base: primitives and verification
+
+All post-quantum cryptography lives in cardano-base, behind the existing DSIGN, KES and VRF classes. Ledger and consensus only call it.
+
+- **Signatures, April 2027:** ML-DSA and SLH-DSA as DSIGN instances, plus a hybrid instance that pairs Ed25519 with a PQ scheme and verifies both halves. Wraps vetted constant-time implementations rather than new code. Parameter sets are a Q1 decision, recorded in the algorithm CIP.
+- **Verification:** `verifySigDSIGN` for each scheme lives here too. The ledger never verifies signatures itself.
+- **KES and VRF, July 2027:** a hash-based KES and the PQ VRF, after research completes at the end of June. Integration builds against placeholder instances from April.
+- **Sizes:** each scheme's exact key, signature and proof sizes live in its type. Decoding checks length against the algorithm tag, so new sizes in June change only this layer.
+
+| Use | Today | PQ candidate |
+| --- | --- | --- |
+| Transaction signature | Ed25519: 64 B sig, 32 B key | ML-DSA-44: 2,420 B sig, 1,312 B key · ML-DSA-65: 3,309 B, 1,952 B · SLH-DSA-128s: 7,856 B sig, 32 B key |
+| KES signature in header | Sum6KES: 448 B | Hash-based: roughly 1–5 KB |
+| VRF proof in header | about 80 B | Known at the end of June |
+| Cold-key signature on the operational certificate | 64 B | 2.4–7.9 KB |
+
+PQ sizes are from FIPS 204 and 205; the KES range is an estimate until research reports.
+
+## Ledger: the Euler era
+
+Euler adds no PQ-specific certificate types. Pool, DRep and CC credentials become authorized keys of any algorithm accepted for their role. Update-DRep and pool re-registration gain fields (or pools use the CIP-0175 update certificate, if adopted), ledger state gains two small maps, and the pulser gains one filter.
+
+**Euler era scaffold (January).** A new era in cardano-ledger with a Dijkstra → Euler state translation. R1 forks public testnet into this empty era by the end of March.
+
+**Credential framework (from January).** Built without waiting for the algorithm choice:
+
+- 2-byte algorithm IDs and an `acceptedAlgorithms` protocol parameter with a status per role (pool cold, pool voting, DRep, CC hot, CC cold). A hard fork adds an algorithm; a parameter change retires it for a role. Payment and stake keys aren't retired in Euler.
+- Credential constructor `[2, alg_ref, pq_keyhash]`; the PQ key hash is Blake2b-224, still 28 bytes.
+- Witness-set key 9 for PQ witnesses, and the hybrid rule: both halves verify until the classical part is retired.
+
+**Certificates and state maps (February–April, about 3 months, on the critical path).**
+
+| Key | Mechanism | Ledger state |
+| --- | --- | --- |
+| Pool cold key | Re-registration with a new optional `cold_credential` field (or the pool update certificate, if adopted) sets an authorized key of any accepted algorithm. Signed by the current cold credential plus the new key. Immediate; pool ID unchanged; lost keys stay lost. | Pool ID → current cold credential |
+| Pool voting key | A `vote_credential` (key or script hash), set the same way, only by the cold credential | Pool ID → {cold, vote} |
+| Pool VRF key | One VRF key hash per block-production variant (classic, PQ), so pools register the PQ one before the swap | Pool parameters |
+| DRep | Update-DRep sets the DRep's authorized key, any accepted algorithm; new DReps can register PQ directly | DRep ID → authorized credential |
+| CC hot | Existing hot-key authorization certificate pointing at a credential of any accepted algorithm | Committee state (existing) |
+| CC cold, key hash | Update Committee action replaces the credential | Committee state (existing) |
+| Payment key | Ordinary transaction to a PQ address | None |
+
+Rotation is signed by the current key plus a witness from the new key; there is no one-way rule, because security comes from governance retiring the old algorithm for the role. Until then, a compromised key is first-to-rotate-wins.
+
+The pool update certificate is proposed softly in CIP-0175, and nothing depends on it. It carries only the fields being changed. Key fields (cold credential, voting credential, VRF keys, relays, metadata) need only the cold credential; pledge, cost, margin, reward account and owners also need the owners. Key changes take effect immediately, economic ones at the next epoch boundary. Without it, re-registration carries the new fields.
+
+**PQ witnesses (May).** The Euler rules decode key-9 witnesses, match them to key hashes, check `acceptedAlgorithms` for the role and call cardano-base. PQ key hashes may also satisfy the existing required-signer field and native-script `sig` constructor, to confirm with the Plutus team.
+
+**Pulser filter (May).** At each stake snapshot, a pool or DRep is dropped from a distribution when it lacks an accepted key for it: a retired cold-key algorithm drops a pool from everything, a retired voting-key algorithm from SPO voting stake, no VRF key for the active variant from the leader schedule, and a retired DRep algorithm from DRep voting stake. It counts again from the first snapshot after it registers an accepted key.
+
+**Plutus script context (May–mid-June).** Euler's PQ credentials, witnesses and certificate changes in the script context, through a new ledger API version.
+
+**Fees, sizes and Plutus (June–August).** Fee and size parameters from the benchmarks, the state-translation proofs for the fork, and integrating the Plutus team's PQ built-ins and cost models.
+
+## Consensus: PQ block production
+
+Each era carries one or two block-production variants. Euler has two, classic and PQ, and a protocol parameter swaps every pool from one to the other at an epoch boundary. There's no protocol-version bump: hard forks are sequential, and the threat may arrive next year or in ten, so governance flips a parameter when it needs to, or never. The next hard fork after the swap drops the classic variant; if PQ is later found weak, a hard fork adds a replacement and the same parameter swaps again.
+
+- **Hard fork combinator (February):** Euler added to the Cardano block type, with the era transition from Dijkstra.
+- **KES (May–July):** hash-based KES signatures in Euler headers. Operational certificates are checked against the pool's current cold key through the pool ID → cold-key map. The issue counter stays keyed by pool ID across rotations, so old certificates can't be replayed. This step needs the ledger's cold-key map, which is why that map is on the critical path.
+- **VRF (April–July):** the PQ VRF in leader checks and nonce derivation, built against placeholders and dropped in once research reports.
+- **Protocol switch (August–September):** the Praos → Euler protocol switch, mixed-era chain selection and rollback tests, and the parameter that swaps the block-production variant.
+- **The swap:** headers must carry PQ KES op certs and leader checks use each pool's PQ VRF key; pools without one leave the leader schedule. Consensus BLS for Peras/Leios stays: 2027 only meets the aggregation research deadline (a candidate comparison by the end of June), and PQ certificates ship in the later era that implements #1347. Governance can swap quickly if an attack looks viable. Plutus BLS12-381 built-ins are untouched.
+
+The consensus-layer CIP covering all of this is drafted alongside the research in Q1. The consensus proof review runs alongside the build and finishes in September.
+
+## CDDL, sizes and protocol parameters
+
+Hashes stay the same size; fields that carry full keys, signatures or proofs grow. The CDDL is written once, in January–February, so it doesn't change when exact sizes arrive in June.
+
+- **Unchanged (hashes):** addresses' 28-byte payload, payment and stake credentials, key hashes in scripts and required signers, pool and DRep IDs, CC credentials, VRF key hashes, script hashes, transaction and block IDs.
+- **Larger (full keys, signatures, proofs):** the key-9 witness entry, and in the block header the KES signature, VRF key and proof, and the operational certificate's KES key and cold-key signature.
+- **How Euler encodes them:** algorithm-tagged byte strings with generous bounds. Exact sizes live in cardano-base per algorithm.
+- **Limits as parameters:** `maxTxSize`, `maxBlockBodySize` and `maxBlockHeaderSize` are set from the June benchmarks. Headers grow from under 1 KB to an estimated 6–12 KB, so `maxBlockHeaderSize` needs roughly a tenfold rise.
+- **Throughput:** at today's 90 KB block body, PQ witnesses cut capacity from about 203 to 8–11 transactions per block. The benchmarks decide whether to raise limits and how to reprice fees.
+- **Smaller headers:** the pool ID → cold-key map could store the full PQ cold key, so headers carry only the pool ID. That adds about 6 MB of ledger state for 3,000 pools.
+
+## Node & CLI, data services and formal specs
+
+These three teams carry Euler from the protocol to users, and keep the specification in step with the code.
+
+**Node & CLI**
+
+- cardano-node Euler integration: configuration, genesis, tracing and release packaging (Q1).
+- cardano-api and cardano-cli Euler era support by March; PQ keys, signing, cold-key rotation, voting credentials and DRep PQ credentials by May.
+- Node-to-client queries for the new state maps and per-pool and per-DRep PQ readiness (June).
+- SPO tooling: key rotation and air-gapped workflows.
+- The testnet release train: each node release puts the next Euler feature on public testnet.
+
+**Data services**
+
+- db-sync Euler support, with schema changes for algorithm-tagged witnesses and the new state (June).
+- cardano-rpc (gRPC), Ogmios and Kupo (August); Koios and other HTTP API providers with storage and re-sync capacity (October).
+- Explorers showing PQ credentials, cold-key rotations and voting keys (August).
+- The PQ readiness dashboard (July), which a retirement or the swap waits on.
+- Euler-era support gates the fork; PQ features in SDKs and wallet backends can follow it.
+
+**Formal specs**
+
+- Euler in the formal ledger spec (January), then the certificate fields and maps, witness rules and pulser filter, each specified alongside the implementation.
+- The published Euler CDDL with encoding vectors (March).
+- Conformance tests generated from the spec and run against cardano-ledger (July), then on every node release; a spec/implementation mismatch blocks the release. This is the audit: there is no standalone independent audit.
+- cardano-base primitives checked against the FIPS 204/205 known-answer vectors and the Euler CDDL encoding vectors (May).
+- Spec/implementation sign-off after code complete, before preprod.
+- Consensus spec for PQ KES/VRF headers and the block-production swap (June), which gates network readiness; network spec for protocol versions and size limits (July).
+- The consensus proof review (September).
+
+## Delivery
+
+*Chart (see live copy): Euler is code complete at the end of September and forks mainnet in November — 2027 plan by team.*
+
+The critical path runs through the ledger's certificate and map work (February–April), KES integration (May–July) and the protocol switch (August–September). Data services' chain from node queries to the HTTP APIs has no float before preprod.
+
+| Release | On public testnet by | Shows |
+| --- | --- | --- |
+| R1 | end of March | Testnet forks into an empty Euler era |
+| R2 | end of June | First PQ spend |
+| R3 | end of June | Pool cold-key rotation, PQ voting keys, PQ governance votes |
+| R4 | end of August | Load test with PQ witnesses; fee and size parameters |
+| R5 | end of August | PQ block production with hash-based KES |
+| R6 | end of October | PQ leader election |
+| R7 | end of November | PQ Enabled rehearsed: Ed25519 retired for governance roles, block production swapped to PQ and back, with the pulser filter |
+| R9 | end of October | Release candidate on preprod |
+
+R8 (retirement and recovery) is later work. Gates: network readiness after R6, then spec/implementation sign-off and ratification of the mainnet fork in November.
+
+## Budget mapping
+
+Four of the six lines in the draft of BlockPQR's 2027/8 budget proposal fund Euler PQ work, and a fifth funds the CIP-159 Part 2 follow-up in Euler (a placeholder that may be dropped). The proposal gives no ADA per line, so amounts can't be allocated until the team-level cost breakdown exists.
+
+| # | Budget line | Euler work it funds | Teams | Workstreams | Tasks |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Security Positioning | PQ at ledger level: Euler era, credential framework, PQ witness rules, pulser filter; security proofs; carrying protocol changes through to a node release | Ledger, Formal specs, Node & CLI | WS02, WS04, WS05, WS21, WS23, WS24 | E.02–E.03, E.17, PQ-008–PQ-011, PQ-017–PQ-024, F.01–F.09, I.01 |
+| 2 | SPO Simplification and Revenue build | CIP-175 voting credential and pool cold-key replacement become the pool ID → {cold, vote} map; re-registration (or the pool update certificate, if adopted) sets it; SPO CLI and air-gapped flows | Ledger, Node & CLI | WS10, WS13, WS21, WS24 | E.15, PQ-041, PQ-043, PQ-044, 4.05 |
+| 3 | Unwanted Token Removal | None | — | — | — |
+| 4 | Multi-asset accounts and Treasury | Placeholder, may be dropped: CIP-159 Part 2 multi-asset accounts in Euler, a non-PQ follow-up that finishes the CIP-159 work. The multi-asset treasury (CPS-23) is delayed; it is also a prerequisite for unclaimed property (#1348), which is later work | Ledger, Formal specs, Node & CLI, Data services | WS25; WS20 (later) | E.20, F.13, D.11; PQ-069 (later) |
+| 5 | Canonical ledger-state and conformance | Conformance harness for the Euler spec; versioned snapshots, historical replay and bootstrap trust | Formal specs, Ledger | WS06, WS23 | F.06, PQ-027, PQ-028, 1.09 |
+| 6 | Data Services at Leios scale | db-sync Euler support, cardano-rpc (gRPC) for Euler, APIs, explorers, readiness dashboard; one-command local networks for testnet work | Data services, Node & CLI | WS22, WS24 | D.01–D.09, PQ-029, PQ-067, 2.13 |
+
+**Euler PQ work outside the budget.** These are carried by other entities and need their own funding:
+
+- KES and VRF integration, operational certificates and the block-production swap (consensus team).
+- Mini-protocol size limits, diffusion and benchmarks (network team; benchmarking, performance team).
+- KES and VRF research (Research team).
+- Plutus PQ built-ins and cost models (Plutus team).
+- Wallets, exchanges, Mithril, Hydra and bridges (ecosystem).
+
+**Recommended change to the proposal.** Line 1 covers PQ in one sentence. A PQ sub-line naming the four BlockPQR teams and their Euler deliverables would let DReps see what the budget buys.
+
+## Later work, open decisions and CIP alignment
+
+**Later work, outside 2027**
+
+- Retirement of legacy signatures, recovery proofs and freezing legacy funds (#1347).
+- Unclaimed property and native assets to the Treasury (#1348); needs a multi-asset treasury.
+- Registration deadlines and permanent loss for pools and DReps that miss them; forced migration of payment and stake keys (Stake Cutover); blocking legacy addresses from receiving funds; minimum notice periods (#1347).
+- PQ certificates for Peras/Leios (replacing consensus BLS) and Mithril PQ certification, in the later era that implements #1347.
+
+**Open decisions**
+
+- [ ] Does the Research team's VRF keep the key, output and proof shape? If not, the ledger gains new state and the plan needs rework.
+- [ ] Can PQ key hashes satisfy existing required signers and native-script `sig` conditions? If yes, constructor 7 and new voter kinds are unnecessary.
+- [ ] Should the cold-key map store full PQ cold keys to keep headers small?
+- [ ] Confirm each core engineering entity's PQ scope and funding.
+- [ ] Retire Ed25519 for all governance roles in one parameter change, or role by role?
+
+**CIP alignment**
+
+- **#1346:** split into PQ Readiness (the Dijkstra → Euler fork) and PQ Enabled (parameter changes: per-role retirement in `acceptedAlgorithms` and the block-production swap, with the pulser filter pausing pools and DReps without accepted keys); authorized keys replace the authorization certificate, through update-DRep and CIP-0175; drop payment authorization; describe the CC routes; move deadlines, forced migration and minimum notice to #1347; state the accepted risk. Full list in `docs/cip-revisions.md`.
+- **CIP-0175:** add the PQ-capable voting credential; propose the pool update certificate softly. Agreed with its author.
+- **#1347:** re-point at PQ Enabled and take on what #1346 drops. **#1347 and #1348:** add a status note that each is later work, not targeted at Euler.
+- **New in Q1:** an algorithm CIP (ML-DSA and SLH-DSA parameter sets) and a consensus-layer CIP (KES, VRF, operational certificates through the cold-key map, block-production variants and the swap parameter).

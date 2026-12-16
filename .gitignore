@@ -1,0 +1,8 @@
+elm-stuff
+dist
+result
+.direnv
+.claude/settings.local.json
+site/main.js
+# Unpublished source material: proposal drafts, office extracts, session notes
+.private/

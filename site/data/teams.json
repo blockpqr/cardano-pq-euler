@@ -1,0 +1,90 @@
+[
+  {
+    "id": "ledger",
+    "code": "L",
+    "name": "Ledger",
+    "carriedBy": "BlockPQR",
+    "inBudget": true,
+    "scope": "cardano-ledger: Euler era rules, credentials, certificates and maps, witnesses, fees, pulser, Plutus script context"
+  },
+  {
+    "id": "consensus",
+    "code": "C",
+    "name": "Consensus",
+    "carriedBy": "Consensus team (to confirm)",
+    "inBudget": false,
+    "scope": "ouroboros-consensus and cardano-base crypto: KES, VRF, op certs, HFC, ChainDB, mempool"
+  },
+  {
+    "id": "network",
+    "code": "N",
+    "name": "Network",
+    "carriedBy": "Network team, with the performance team for benchmarking (to confirm)",
+    "inBudget": false,
+    "scope": "ouroboros-network: diffusion, mini-protocol versions and size limits, benchmarks"
+  },
+  {
+    "id": "plutus",
+    "code": "P",
+    "name": "Plutus",
+    "carriedBy": "Plutus team (to confirm)",
+    "inBudget": false,
+    "scope": "Plutus: PQ verification built-ins, cost models, script migration guidance"
+  },
+  {
+    "id": "research",
+    "code": "R",
+    "name": "Research",
+    "carriedBy": "Research team (to confirm)",
+    "inBudget": false,
+    "scope": "Cryptography and protocol research: KES, VRF, aggregation, threat model, signature choices"
+  },
+  {
+    "id": "node-cli",
+    "code": "I",
+    "name": "Node & CLI",
+    "carriedBy": "BlockPQR",
+    "inBudget": true,
+    "scope": "cardano-node integration, cardano-api, cardano-cli, node queries, testnet releases"
+  },
+  {
+    "id": "data-services",
+    "code": "D",
+    "name": "Data services",
+    "carriedBy": "BlockPQR",
+    "inBudget": true,
+    "scope": "db-sync, gRPC (UTxO RPC), Ogmios, Kupo, HTTP APIs, indexers, explorers, SDK serialisation"
+  },
+  {
+    "id": "formal-specs",
+    "code": "F",
+    "name": "Formal specs",
+    "carriedBy": "BlockPQR, with consensus and research",
+    "inBudget": true,
+    "scope": "Formal ledger spec, conformance tests, CDDL, consensus and network specs, proofs"
+  },
+  {
+    "id": "wallets",
+    "code": "W",
+    "name": "Wallets",
+    "carriedBy": "Wallet vendors (migration lead to be confirmed)",
+    "inBudget": false,
+    "scope": "Leads wallet PQ migration with the ecosystem: key generation and derivation, recovery, hardware signing, migration UX and wallet APIs"
+  },
+  {
+    "id": "hydra",
+    "code": "H",
+    "name": "Hydra",
+    "carriedBy": "BlockPQR",
+    "inBudget": false,
+    "scope": "Hydra: PQ participant and snapshot signatures, migrating open heads and settlement"
+  },
+  {
+    "id": "ecosystem",
+    "code": "O",
+    "name": "Ecosystem",
+    "carriedBy": "Ecosystem partners (wallet vendors, exchanges, Mithril, bridges)",
+    "inBudget": false,
+    "scope": "Wallet vendors' implementations, exchanges, Mithril, bridges, programme assurance"
+  }
+]

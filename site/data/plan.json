@@ -1,0 +1,2441 @@
+{
+  "note": "Months are offsets from 1 January 2027 (0 = start of January, 9 = end of September). Computed for the default scenario: all PQ in Euler, research done by end of March except KES/VRF (end of June). Durations are estimates; recompute when they change.",
+  "codeCompleteTargetMonth": 9,
+  "lanes": [
+    {
+      "id": "programme",
+      "name": "Programme & governance",
+      "summary": "Gates, CIPs, ratification",
+      "team": null
+    },
+    {
+      "id": "research",
+      "name": "Research",
+      "summary": "Cryptography, proofs, threat model",
+      "team": "research"
+    },
+    {
+      "id": "cardano-base",
+      "name": "cardano-base",
+      "summary": "PQ primitives and verification",
+      "team": "consensus"
+    },
+    {
+      "id": "ledger",
+      "name": "Ledger",
+      "summary": "cardano-ledger: Euler era rules",
+      "team": "ledger"
+    },
+    {
+      "id": "plutus",
+      "name": "Plutus",
+      "summary": "Plutus built-ins and cost models",
+      "team": "plutus"
+    },
+    {
+      "id": "consensus",
+      "name": "Consensus",
+      "summary": "ouroboros-consensus: HFC, KES, VRF",
+      "team": "consensus"
+    },
+    {
+      "id": "formal-specs",
+      "name": "Formal specs",
+      "summary": "Ledger spec, conformance, CDDL, proofs",
+      "team": "formal-specs"
+    },
+    {
+      "id": "network",
+      "name": "Network",
+      "summary": "ouroboros-network, benchmarks",
+      "team": "network"
+    },
+    {
+      "id": "node-cli",
+      "name": "Node & CLI",
+      "summary": "cardano-node, cardano-api, cardano-cli, queries",
+      "team": "node-cli"
+    },
+    {
+      "id": "data-services",
+      "name": "Data services",
+      "summary": "db-sync, gRPC, Ogmios/Kupo, APIs, indexers",
+      "team": "data-services"
+    },
+    {
+      "id": "wallets",
+      "name": "Wallets",
+      "summary": "Wallet PQ keys, recovery, migration UX (BlockPQR lead with wallet vendors)",
+      "team": "wallets"
+    },
+    {
+      "id": "hydra",
+      "name": "Hydra",
+      "summary": "Hydra participants, snapshots, settlement",
+      "team": "hydra"
+    },
+    {
+      "id": "ecosystem",
+      "name": "Ecosystem",
+      "summary": "Exchanges, bridges, SPO readiness",
+      "team": "ecosystem"
+    },
+    {
+      "id": "testnet",
+      "name": "Public testnet",
+      "summary": "Node release train R1–R9",
+      "team": "node-cli"
+    }
+  ],
+  "items": [
+    {
+      "id": "MOB",
+      "lane": "programme",
+      "label": "Mobilise programme: governance, funding, owners",
+      "durationMonths": 3,
+      "dependsOn": [],
+      "refs": "0.01–0.10",
+      "tasks": [
+        "0.01",
+        "0.02",
+        "0.03",
+        "0.04",
+        "0.05",
+        "0.06",
+        "0.07",
+        "0.08",
+        "0.09",
+        "0.10"
+      ],
+      "workstreams": [
+        "WS01",
+        "WS15",
+        "WS19",
+        "WS20"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 3,
+      "floatMonths": 8.0,
+      "critical": false
+    },
+    {
+      "id": "G0",
+      "lane": "programme",
+      "label": "G0 programme authorised",
+      "durationMonths": 0,
+      "dependsOn": [
+        "MOB"
+      ],
+      "refs": "Gate G0",
+      "tasks": [],
+      "workstreams": [
+        "WS20"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 3,
+      "endMonth": 3,
+      "floatMonths": 8.0,
+      "critical": false
+    },
+    {
+      "id": "CBOM",
+      "lane": "research",
+      "label": "Crypto inventory and exposure map",
+      "durationMonths": 3,
+      "dependsOn": [
+        "G0"
+      ],
+      "refs": "PQ-001, 1.01–1.10, research SE-1",
+      "tasks": [
+        "PQ-001",
+        "1.01",
+        "1.02",
+        "1.03",
+        "1.04",
+        "1.05",
+        "1.06",
+        "1.07",
+        "1.08",
+        "1.09",
+        "1.10"
+      ],
+      "workstreams": [
+        "WS01",
+        "WS03",
+        "WS05",
+        "WS06",
+        "WS08",
+        "WS09",
+        "WS14",
+        "WS16"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 3,
+      "floatMonths": 2.0,
+      "critical": false
+    },
+    {
+      "id": "THREAT",
+      "lane": "research",
+      "label": "Threat model",
+      "durationMonths": 2,
+      "dependsOn": [
+        "CBOM"
+      ],
+      "refs": "1.23, research SE-2",
+      "tasks": [
+        "1.23"
+      ],
+      "workstreams": [
+        "WS20"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 2,
+      "floatMonths": 5.0,
+      "critical": false
+    },
+    {
+      "id": "CKPT",
+      "lane": "research",
+      "label": "PQ checkpoint attestations (then ongoing)",
+      "durationMonths": 3,
+      "dependsOn": [
+        "G0"
+      ],
+      "refs": "A.01 · Strategy §9 #2",
+      "tasks": [
+        "A.01"
+      ],
+      "workstreams": [
+        "WS20"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 3,
+      "floatMonths": 8.0,
+      "critical": false
+    },
+    {
+      "id": "CANARY",
+      "lane": "research",
+      "label": "Canary network and break detection",
+      "durationMonths": 1,
+      "dependsOn": [
+        "G0"
+      ],
+      "refs": "A.02 · Strategy §9 #4",
+      "tasks": [
+        "A.02"
+      ],
+      "workstreams": [
+        "WS20"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 1,
+      "floatMonths": 10.0,
+      "critical": false
+    },
+    {
+      "id": "EPLAN",
+      "lane": "programme",
+      "label": "Emergency plan and rehearsal",
+      "durationMonths": 4,
+      "dependsOn": [
+        "THREAT"
+      ],
+      "refs": "PQ-074, research SE-3/SE-4",
+      "tasks": [
+        "PQ-074"
+      ],
+      "workstreams": [
+        "WS20"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 2,
+      "endMonth": 6,
+      "floatMonths": 5.0,
+      "critical": false
+    },
+    {
+      "id": "SIG",
+      "lane": "research",
+      "label": "Select signature parameter sets (decision, not research)",
+      "durationMonths": 3,
+      "dependsOn": [
+        "THREAT"
+      ],
+      "refs": "PQ-002, 1.11–1.13, 1.17, 1.20",
+      "tasks": [
+        "PQ-002",
+        "1.11",
+        "1.12",
+        "1.13",
+        "1.17",
+        "1.20"
+      ],
+      "workstreams": [
+        "WS01",
+        "WS02"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 3,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "HASH",
+      "lane": "research",
+      "label": "Hash and domain-separation review",
+      "durationMonths": 2,
+      "dependsOn": [
+        "THREAT"
+      ],
+      "refs": "PQ-005, 1.05",
+      "tasks": [
+        "PQ-005",
+        "1.05"
+      ],
+      "workstreams": [
+        "WS01"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 2,
+      "floatMonths": 1,
+      "critical": false
+    },
+    {
+      "id": "VRF",
+      "lane": "research",
+      "label": "PQ VRF research (in progress with the Research team)",
+      "durationMonths": 6,
+      "dependsOn": [],
+      "refs": "PQ-003, 1.14, 4.02, research SE-6 (EC-free VRF design due 2027 Q2)",
+      "tasks": [
+        "PQ-003",
+        "1.14",
+        "4.02"
+      ],
+      "workstreams": [
+        "WS01",
+        "WS09"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 6,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "KES",
+      "lane": "research",
+      "label": "PQ KES design (hash-based)",
+      "durationMonths": 9,
+      "dependsOn": [
+        "THREAT"
+      ],
+      "refs": "PQ-004, 1.15, 4.03 · completes end of June",
+      "tasks": [
+        "PQ-004",
+        "1.15",
+        "4.03"
+      ],
+      "workstreams": [
+        "WS01",
+        "WS09"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 6,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "IFACE",
+      "lane": "research",
+      "label": "KES/VRF field shapes agreed (exact sizes follow in June)",
+      "durationMonths": 3,
+      "dependsOn": [],
+      "refs": "E.18 · algorithm-tagged fields with generous bounds, so integration starts before research completes",
+      "tasks": [
+        "E.18"
+      ],
+      "workstreams": [
+        "WS01"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 3,
+      "floatMonths": 1,
+      "critical": false
+    },
+    {
+      "id": "AGG",
+      "lane": "research",
+      "label": "PQ aggregation and threshold signing: candidate comparison (research deadline, end of June)",
+      "durationMonths": 12,
+      "dependsOn": [
+        "THREAT"
+      ],
+      "refs": "PQ-006, 1.16",
+      "tasks": [
+        "PQ-006",
+        "1.16"
+      ],
+      "workstreams": [
+        "WS01",
+        "WS15"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 6,
+      "floatMonths": 5.0,
+      "critical": false
+    },
+    {
+      "id": "DERIV",
+      "lane": "research",
+      "label": "Key derivation and entropy audit",
+      "durationMonths": 3,
+      "dependsOn": [
+        "SIG"
+      ],
+      "refs": "PQ-007, 1.06",
+      "tasks": [
+        "PQ-007",
+        "1.06"
+      ],
+      "workstreams": [
+        "WS01",
+        "WS03"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 3,
+      "floatMonths": 0,
+      "critical": false
+    },
+    {
+      "id": "ZK",
+      "lane": "research",
+      "label": "Recovery-proof system (later work)",
+      "durationMonths": 12,
+      "dependsOn": [
+        "SIG",
+        "DERIV"
+      ],
+      "refs": "1.18, #1347 · retirement deferred",
+      "tasks": [
+        "1.18"
+      ],
+      "workstreams": [
+        "WS05"
+      ],
+      "deferrable": false,
+      "laterWork": true,
+      "startMonth": null,
+      "endMonth": null,
+      "floatMonths": null,
+      "critical": false
+    },
+    {
+      "id": "PRIM",
+      "lane": "cardano-base",
+      "label": "Signature primitives and verification in cardano-base (ML-DSA, SLH-DSA, hybrid)",
+      "durationMonths": 1,
+      "dependsOn": [
+        "SIG",
+        "HASH"
+      ],
+      "refs": "2.01, 2.02 · April",
+      "tasks": [
+        "2.01",
+        "2.02"
+      ],
+      "workstreams": [
+        "WS01"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 3,
+      "endMonth": 4,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "PRIMC",
+      "lane": "cardano-base",
+      "label": "KES and VRF primitives in cardano-base",
+      "durationMonths": 1,
+      "dependsOn": [
+        "KES",
+        "VRF"
+      ],
+      "refs": "2.01, 2.02 · after KES/VRF research",
+      "tasks": [
+        "2.01",
+        "2.02"
+      ],
+      "workstreams": [
+        "WS01"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 6,
+      "endMonth": 7,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "BASE",
+      "lane": "network",
+      "label": "Performance baseline",
+      "durationMonths": 1,
+      "dependsOn": [],
+      "refs": "1.22",
+      "tasks": [
+        "1.22"
+      ],
+      "workstreams": [
+        "WS04"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 1,
+      "floatMonths": 5.5,
+      "critical": false
+    },
+    {
+      "id": "NETSIM",
+      "lane": "network",
+      "label": "Early network simulation (io-sim): PQ verification cost and propagation times",
+      "durationMonths": 2,
+      "dependsOn": [],
+      "refs": "N.01 · candidate ML-DSA and SLH-DSA sizes, before real code",
+      "tasks": [
+        "N.01"
+      ],
+      "workstreams": [
+        "WS08"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 2,
+      "floatMonths": 3.5,
+      "critical": false
+    },
+    {
+      "id": "ADVERSARIAL",
+      "lane": "network",
+      "label": "Adversarial network and partition tests on every testnet release, R1 to code complete",
+      "durationMonths": 6,
+      "dependsOn": [
+        "T1"
+      ],
+      "refs": "4.14, N.02",
+      "tasks": [
+        "4.14",
+        "N.02"
+      ],
+      "workstreams": [
+        "WS08"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 3.0,
+      "endMonth": 9.0,
+      "floatMonths": 0.5,
+      "critical": false
+    },
+    {
+      "id": "BENCHPROF",
+      "lane": "network",
+      "label": "Benchmark profiles and targets",
+      "durationMonths": 1,
+      "dependsOn": [
+        "SIG",
+        "NETSIM"
+      ],
+      "refs": "PQ-026, PQ-030–033 · April",
+      "tasks": [
+        "PQ-026",
+        "PQ-030",
+        "PQ-031",
+        "PQ-032",
+        "PQ-033"
+      ],
+      "workstreams": [
+        "WS06",
+        "WS07",
+        "WS08"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 3,
+      "endMonth": 4,
+      "floatMonths": 2.5,
+      "critical": false
+    },
+    {
+      "id": "TRANSPORT",
+      "lane": "network",
+      "label": "Transport and peer-auth review",
+      "durationMonths": 3,
+      "dependsOn": [
+        "THREAT"
+      ],
+      "refs": "PQ-035, 1.07",
+      "tasks": [
+        "PQ-035",
+        "1.07"
+      ],
+      "workstreams": [
+        "WS08"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 2,
+      "endMonth": 5,
+      "floatMonths": 6.0,
+      "critical": false
+    },
+    {
+      "id": "G1",
+      "lane": "programme",
+      "label": "G1 architecture approved",
+      "durationMonths": 0,
+      "dependsOn": [
+        "SIG",
+        "HASH",
+        "BASE",
+        "THREAT"
+      ],
+      "refs": "Gate G1",
+      "tasks": [],
+      "workstreams": [
+        "WS20"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 3,
+      "endMonth": 3,
+      "floatMonths": 7.5,
+      "critical": false
+    },
+    {
+      "id": "SCOPE",
+      "lane": "programme",
+      "label": "Euler PQ feature scope decision",
+      "durationMonths": 0.5,
+      "dependsOn": [
+        "G1"
+      ],
+      "refs": "E.01",
+      "tasks": [
+        "E.01"
+      ],
+      "workstreams": [
+        "WS21"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 3,
+      "endMonth": 3.5,
+      "floatMonths": 7.5,
+      "critical": false
+    },
+    {
+      "id": "POLICY",
+      "lane": "programme",
+      "label": "Dormant and lost-key policy (#1348, later work)",
+      "durationMonths": 12,
+      "dependsOn": [
+        "G0"
+      ],
+      "refs": "PQ-069, 5.04 · needs a multi-asset treasury",
+      "tasks": [
+        "PQ-069",
+        "5.04"
+      ],
+      "workstreams": [
+        "WS13",
+        "WS20"
+      ],
+      "deferrable": false,
+      "laterWork": true,
+      "startMonth": null,
+      "endMonth": null,
+      "floatMonths": null,
+      "critical": false
+    },
+    {
+      "id": "ALGCIP",
+      "lane": "programme",
+      "label": "Algorithm CIP (2+ hardness families)",
+      "durationMonths": 1.5,
+      "dependsOn": [
+        "SIG"
+      ],
+      "refs": "F.10 · #1346 dependency",
+      "tasks": [
+        "F.10"
+      ],
+      "workstreams": [
+        "WS23"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 3,
+      "endMonth": 4.5,
+      "floatMonths": 0.5,
+      "critical": false
+    },
+    {
+      "id": "CIPMIG",
+      "lane": "programme",
+      "label": "#1346 credential migration CIP accepted",
+      "durationMonths": 6,
+      "dependsOn": [
+        "ALGCIP"
+      ],
+      "refs": "F.12 · #1346",
+      "tasks": [
+        "F.12"
+      ],
+      "workstreams": [
+        "WS23"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 4.5,
+      "endMonth": 10.5,
+      "floatMonths": 0.5,
+      "critical": false
+    },
+    {
+      "id": "CRED",
+      "lane": "ledger",
+      "label": "Algorithm-tagged credentials and addresses (algorithm-agnostic)",
+      "durationMonths": 1,
+      "dependsOn": [],
+      "refs": "PQ-009, 1.21, 2.05, CIP-0019 · from January",
+      "tasks": [
+        "PQ-009",
+        "1.21",
+        "2.05"
+      ],
+      "workstreams": [
+        "WS02",
+        "WS05"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 1,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "CDDL",
+      "lane": "ledger",
+      "label": "Versioned CBOR/CDDL witnesses",
+      "durationMonths": 0.5,
+      "dependsOn": [
+        "CRED"
+      ],
+      "refs": "PQ-008, 2.04",
+      "tasks": [
+        "PQ-008",
+        "2.04"
+      ],
+      "workstreams": [
+        "WS02"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 1,
+      "endMonth": 1.5,
+      "floatMonths": 2,
+      "critical": false
+    },
+    {
+      "id": "HYB",
+      "lane": "ledger",
+      "label": "Hybrid semantics and downgrade resistance",
+      "durationMonths": 1,
+      "dependsOn": [
+        "CRED"
+      ],
+      "refs": "PQ-011, PQ-020, 2.03",
+      "tasks": [
+        "PQ-011",
+        "PQ-020",
+        "2.03"
+      ],
+      "workstreams": [
+        "WS02",
+        "WS04",
+        "WS23"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 1,
+      "endMonth": 2,
+      "floatMonths": 2,
+      "critical": false
+    },
+    {
+      "id": "EULER",
+      "lane": "ledger",
+      "label": "Euler era scaffold and Dijkstra → Euler translation",
+      "durationMonths": 1,
+      "dependsOn": [],
+      "refs": "E.02, E.03 · starts January 2027",
+      "tasks": [
+        "E.02",
+        "E.03"
+      ],
+      "workstreams": [
+        "WS21"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 1,
+      "floatMonths": 0.5,
+      "critical": false
+    },
+    {
+      "id": "WIT",
+      "lane": "ledger",
+      "label": "Wire PQ witnesses into Euler rules: spends, votes, native scripts, required signers",
+      "durationMonths": 1,
+      "dependsOn": [
+        "PRIM",
+        "CDDL",
+        "HYB"
+      ],
+      "refs": "PQ-017, PQ-019, PQ-058, 2.06, 3.08 · calls cardano-base",
+      "tasks": [
+        "PQ-017",
+        "PQ-019",
+        "PQ-058",
+        "2.06",
+        "3.08"
+      ],
+      "workstreams": [
+        "WS04",
+        "WS05",
+        "WS13"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 4,
+      "endMonth": 5,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "AUTH",
+      "lane": "ledger",
+      "label": "Pool, DRep and CC authorized keys: cold-key map, rotation, voting credential, VRF per variant (pool update certificate optional)",
+      "durationMonths": 3,
+      "dependsOn": [
+        "CRED"
+      ],
+      "refs": "PQ-041, PQ-043, PQ-052, PQ-053, CIP-0175 · algorithm-agnostic, so it starts before the primitives",
+      "tasks": [
+        "PQ-041",
+        "PQ-043",
+        "PQ-052",
+        "PQ-053"
+      ],
+      "workstreams": [
+        "WS10",
+        "WS13"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 1,
+      "endMonth": 4,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "FEES",
+      "lane": "ledger",
+      "label": "Fee and size recalibration",
+      "durationMonths": 1,
+      "dependsOn": [
+        "BENCH"
+      ],
+      "refs": "PQ-018, PQ-025, 2.07, 2.08",
+      "tasks": [
+        "PQ-018",
+        "PQ-025",
+        "2.07",
+        "2.08"
+      ],
+      "workstreams": [
+        "WS04",
+        "WS05"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 6,
+      "endMonth": 7,
+      "floatMonths": 2.5,
+      "critical": false
+    },
+    {
+      "id": "LMIG",
+      "lane": "ledger",
+      "label": "Dijkstra → Euler state-translation proofs, voluntary migration support",
+      "durationMonths": 3,
+      "dependsOn": [
+        "WIT"
+      ],
+      "refs": "PQ-022, PQ-023, PQ-024, 3.04",
+      "tasks": [
+        "PQ-022",
+        "PQ-023",
+        "PQ-024",
+        "3.04"
+      ],
+      "workstreams": [
+        "WS05"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 5,
+      "endMonth": 8,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "STAKE",
+      "lane": "ledger",
+      "label": "Stake Cutover for delegator stake keys (later work)",
+      "durationMonths": 2,
+      "dependsOn": [
+        "WIT"
+      ],
+      "refs": "PQ-046, PQ-047, PQ-049, 3.05, 3.06",
+      "tasks": [
+        "PQ-046",
+        "PQ-047",
+        "PQ-049",
+        "3.05",
+        "3.06"
+      ],
+      "workstreams": [
+        "WS11",
+        "WS12"
+      ],
+      "deferrable": false,
+      "laterWork": true,
+      "startMonth": null,
+      "endMonth": null,
+      "floatMonths": null,
+      "critical": false
+    },
+    {
+      "id": "PULSER",
+      "lane": "ledger",
+      "label": "Pulser filter: drop non-PQ pools and DReps from stake distributions",
+      "durationMonths": 1,
+      "dependsOn": [
+        "AUTH"
+      ],
+      "refs": "E.17, PQ-048, PQ-050, PQ-051, 3.07",
+      "tasks": [
+        "E.17",
+        "PQ-048",
+        "PQ-050",
+        "PQ-051",
+        "3.07"
+      ],
+      "workstreams": [
+        "WS11",
+        "WS12",
+        "WS21"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 4,
+      "endMonth": 5,
+      "floatMonths": 2.5,
+      "critical": false
+    },
+    {
+      "id": "PLUTUS",
+      "lane": "plutus",
+      "label": "Plutus PQ built-ins and cost models",
+      "durationMonths": 2,
+      "dependsOn": [
+        "PRIM",
+        "BENCH"
+      ],
+      "refs": "PQ-055, PQ-056, 2.09",
+      "tasks": [
+        "PQ-055",
+        "PQ-056",
+        "2.09"
+      ],
+      "workstreams": [
+        "WS14"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 6,
+      "endMonth": 8,
+      "floatMonths": 1.5,
+      "critical": false
+    },
+    {
+      "id": "PLUTUSCTX",
+      "lane": "ledger",
+      "label": "Plutus script context for Euler: PQ credentials, witnesses and certificate changes in TxInfo",
+      "durationMonths": 1.5,
+      "dependsOn": [
+        "WIT",
+        "AUTH"
+      ],
+      "refs": "E.21",
+      "tasks": [
+        "E.21"
+      ],
+      "workstreams": [
+        "WS14"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 5,
+      "endMonth": 6.5,
+      "floatMonths": 3.0,
+      "critical": false
+    },
+    {
+      "id": "RETIRE",
+      "lane": "ledger",
+      "label": "Retirement and rekey rules (#1347, later work)",
+      "durationMonths": 2,
+      "dependsOn": [
+        "WIT",
+        "RECCIP"
+      ],
+      "refs": "PQ-073, #1347",
+      "tasks": [
+        "PQ-073"
+      ],
+      "workstreams": [
+        "WS20"
+      ],
+      "deferrable": false,
+      "laterWork": true,
+      "startMonth": null,
+      "endMonth": null,
+      "floatMonths": null,
+      "critical": false
+    },
+    {
+      "id": "ACCT",
+      "lane": "ledger",
+      "label": "CIP-159 Part 2: multi-asset accounts (whitelisted assets, dynamic deposits)",
+      "durationMonths": 2,
+      "dependsOn": [
+        "EULER",
+        "CDDL"
+      ],
+      "refs": "E.20 · follow-up, not PQ",
+      "tasks": [
+        "E.20"
+      ],
+      "workstreams": [
+        "WS25"
+      ],
+      "deferrable": true,
+      "laterWork": false,
+      "startMonth": 1.5,
+      "endMonth": 3.5,
+      "floatMonths": 4.0,
+      "critical": false
+    },
+    {
+      "id": "RECCIP",
+      "lane": "programme",
+      "label": "Recovery-proof CIP (later work)",
+      "durationMonths": 3,
+      "dependsOn": [],
+      "refs": "#1347 dependency · retirement deferred",
+      "tasks": [],
+      "workstreams": [
+        "WS20"
+      ],
+      "deferrable": false,
+      "laterWork": true,
+      "startMonth": null,
+      "endMonth": null,
+      "floatMonths": null,
+      "critical": false
+    },
+    {
+      "id": "HFC",
+      "lane": "consensus",
+      "label": "Add Euler to the hard fork combinator",
+      "durationMonths": 1,
+      "dependsOn": [
+        "EULER"
+      ],
+      "refs": "E.04",
+      "tasks": [
+        "E.04"
+      ],
+      "workstreams": [
+        "WS21"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 1,
+      "endMonth": 2,
+      "floatMonths": 1.0,
+      "critical": false
+    },
+    {
+      "id": "CONSCIP",
+      "lane": "programme",
+      "label": "Consensus-layer CIP, drafted alongside research",
+      "durationMonths": 3,
+      "dependsOn": [],
+      "refs": "F.11 · #1346 dependency · KES, VRF, op certs, pool cold-key map",
+      "tasks": [
+        "F.11"
+      ],
+      "workstreams": [
+        "WS23"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 3,
+      "floatMonths": 0.5,
+      "critical": false
+    },
+    {
+      "id": "KESINT",
+      "lane": "consensus",
+      "label": "PQ KES headers and op certs via pool cold-key map (placeholder primitives)",
+      "durationMonths": 3,
+      "dependsOn": [
+        "IFACE",
+        "CONSCIP",
+        "HFC",
+        "AUTH"
+      ],
+      "refs": "PQ-037, PQ-043, E.11, E.12",
+      "tasks": [
+        "PQ-037",
+        "PQ-043",
+        "E.11",
+        "E.12"
+      ],
+      "workstreams": [
+        "WS09",
+        "WS10",
+        "WS21"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 4,
+      "endMonth": 7,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "KESDROP",
+      "lane": "consensus",
+      "label": "Drop in real KES primitives and exact sizes",
+      "durationMonths": 0.5,
+      "dependsOn": [
+        "PRIMC",
+        "KESINT"
+      ],
+      "refs": "E.19",
+      "tasks": [
+        "E.19"
+      ],
+      "workstreams": [
+        "WS21"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 7,
+      "endMonth": 7.5,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "VRFINT",
+      "lane": "consensus",
+      "label": "PQ VRF integration (placeholder primitives)",
+      "durationMonths": 4,
+      "dependsOn": [
+        "IFACE",
+        "CONSCIP"
+      ],
+      "refs": "PQ-036, E.13",
+      "tasks": [
+        "PQ-036",
+        "E.13"
+      ],
+      "workstreams": [
+        "WS09",
+        "WS21"
+      ],
+      "deferrable": true,
+      "laterWork": false,
+      "startMonth": 3,
+      "endMonth": 7,
+      "floatMonths": 1.5,
+      "critical": false
+    },
+    {
+      "id": "VRFDROP",
+      "lane": "consensus",
+      "label": "Drop in real VRF primitives and exact sizes",
+      "durationMonths": 0.5,
+      "dependsOn": [
+        "PRIMC",
+        "VRFINT"
+      ],
+      "refs": "E.19",
+      "tasks": [
+        "E.19"
+      ],
+      "workstreams": [
+        "WS21"
+      ],
+      "deferrable": true,
+      "laterWork": false,
+      "startMonth": 7,
+      "endMonth": 7.5,
+      "floatMonths": 1.5,
+      "critical": false
+    },
+    {
+      "id": "PROTO",
+      "lane": "consensus",
+      "label": "Euler protocol switch and block-production swap: classic or PQ KES/VRF chosen by parameter",
+      "durationMonths": 2,
+      "dependsOn": [
+        "KESINT",
+        "HFC"
+      ],
+      "refs": "PQ-040, E.14, E.16 · runs alongside VRF integration",
+      "tasks": [
+        "PQ-040",
+        "E.14",
+        "E.16"
+      ],
+      "workstreams": [
+        "WS09",
+        "WS21"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 7,
+      "endMonth": 9,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "PROOF",
+      "lane": "formal-specs",
+      "label": "Consensus proof review (alongside the build)",
+      "durationMonths": 6,
+      "dependsOn": [
+        "CONSCIP"
+      ],
+      "refs": "PQ-038, PQ-039, 4.17",
+      "tasks": [
+        "PQ-038",
+        "PQ-039",
+        "4.17"
+      ],
+      "workstreams": [
+        "WS23"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 3,
+      "endMonth": 9,
+      "floatMonths": 0.5,
+      "critical": false
+    },
+    {
+      "id": "SPECERA",
+      "lane": "formal-specs",
+      "label": "Euler era in the formal ledger spec, Dijkstra → Euler translation",
+      "durationMonths": 1,
+      "dependsOn": [],
+      "refs": "F.01",
+      "tasks": [
+        "F.01"
+      ],
+      "workstreams": [
+        "WS23"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 1,
+      "floatMonths": 3.5,
+      "critical": false
+    },
+    {
+      "id": "SPECCERT",
+      "lane": "formal-specs",
+      "label": "Spec: certificate fields, state maps, rotation rules",
+      "durationMonths": 2,
+      "dependsOn": [
+        "SPECERA",
+        "CRED"
+      ],
+      "refs": "F.02",
+      "tasks": [
+        "F.02"
+      ],
+      "workstreams": [
+        "WS23"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 1,
+      "endMonth": 3,
+      "floatMonths": 3.5,
+      "critical": false
+    },
+    {
+      "id": "SPECWIT",
+      "lane": "formal-specs",
+      "label": "Spec: PQ witness rules, acceptedAlgorithms per role, hybrid rule",
+      "durationMonths": 1.5,
+      "dependsOn": [
+        "SPECERA",
+        "HYB"
+      ],
+      "refs": "F.03, 2.03",
+      "tasks": [
+        "F.03",
+        "2.03"
+      ],
+      "workstreams": [
+        "WS23"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 2,
+      "endMonth": 3.5,
+      "floatMonths": 4.0,
+      "critical": false
+    },
+    {
+      "id": "SPECPULSE",
+      "lane": "formal-specs",
+      "label": "Spec: pulser filter (PQ eligibility per snapshot)",
+      "durationMonths": 1,
+      "dependsOn": [
+        "SPECCERT"
+      ],
+      "refs": "F.04",
+      "tasks": [
+        "F.04"
+      ],
+      "workstreams": [
+        "WS23"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 3,
+      "endMonth": 4,
+      "floatMonths": 3.5,
+      "critical": false
+    },
+    {
+      "id": "CDDLSPEC",
+      "lane": "formal-specs",
+      "label": "Euler CDDL and encoding vectors published",
+      "durationMonths": 1,
+      "dependsOn": [
+        "CDDL"
+      ],
+      "refs": "F.05",
+      "tasks": [
+        "F.05"
+      ],
+      "workstreams": [
+        "WS23"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 1.5,
+      "endMonth": 2.5,
+      "floatMonths": 6.0,
+      "critical": false
+    },
+    {
+      "id": "CONF",
+      "lane": "formal-specs",
+      "label": "Conformance tests from the spec against cardano-ledger, then run on every release",
+      "durationMonths": 2,
+      "dependsOn": [
+        "SPECCERT",
+        "SPECWIT",
+        "SPECPULSE",
+        "AUTH",
+        "WIT",
+        "PULSER",
+        "SPECACCT",
+        "ACCT"
+      ],
+      "refs": "F.06, F.14",
+      "tasks": [
+        "F.06",
+        "F.14"
+      ],
+      "workstreams": [
+        "WS23"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 5,
+      "endMonth": 7,
+      "floatMonths": 2.5,
+      "critical": false
+    },
+    {
+      "id": "SPECCONS",
+      "lane": "formal-specs",
+      "label": "Consensus spec: PQ KES/VRF headers, op certs, variant swap",
+      "durationMonths": 3,
+      "dependsOn": [
+        "CONSCIP",
+        "IFACE"
+      ],
+      "refs": "F.07",
+      "tasks": [
+        "F.07"
+      ],
+      "workstreams": [
+        "WS23"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 3,
+      "endMonth": 6,
+      "floatMonths": 3.5,
+      "critical": false
+    },
+    {
+      "id": "SPECNET",
+      "lane": "formal-specs",
+      "label": "Network spec: mini-protocol versions and size limits",
+      "durationMonths": 1,
+      "dependsOn": [
+        "PROTOV",
+        "BENCH"
+      ],
+      "refs": "F.08",
+      "tasks": [
+        "F.08"
+      ],
+      "workstreams": [
+        "WS23"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 6,
+      "endMonth": 7,
+      "floatMonths": 4.0,
+      "critical": false
+    },
+    {
+      "id": "SPECACCT",
+      "lane": "formal-specs",
+      "label": "Spec: CIP-159 Part 2 multi-asset accounts",
+      "durationMonths": 1,
+      "dependsOn": [
+        "SPECERA"
+      ],
+      "refs": "F.13",
+      "tasks": [
+        "F.13"
+      ],
+      "workstreams": [
+        "WS25"
+      ],
+      "deferrable": true,
+      "laterWork": false,
+      "startMonth": 1,
+      "endMonth": 2,
+      "floatMonths": 5.5,
+      "critical": false
+    },
+    {
+      "id": "LEIOS",
+      "lane": "consensus",
+      "label": "Leios/Peras PQ certificates, replacing consensus BLS (later work: the era that implements #1347)",
+      "durationMonths": 12,
+      "dependsOn": [
+        "AGG"
+      ],
+      "refs": "PQ-059, PQ-060",
+      "tasks": [
+        "PQ-059",
+        "PQ-060"
+      ],
+      "workstreams": [
+        "WS15"
+      ],
+      "deferrable": true,
+      "laterWork": true,
+      "startMonth": null,
+      "endMonth": null,
+      "floatMonths": null,
+      "critical": false
+    },
+    {
+      "id": "PROTOV",
+      "lane": "network",
+      "label": "Mini-protocol versioning for Euler",
+      "durationMonths": 0.5,
+      "dependsOn": [
+        "EULER"
+      ],
+      "refs": "E.05, PQ-034",
+      "tasks": [
+        "E.05",
+        "PQ-034"
+      ],
+      "workstreams": [
+        "WS08",
+        "WS21"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 1,
+      "endMonth": 1.5,
+      "floatMonths": 1.5,
+      "critical": false
+    },
+    {
+      "id": "BENCH",
+      "lane": "network",
+      "label": "Run benchmarks: storage, mempool, diffusion",
+      "durationMonths": 1,
+      "dependsOn": [
+        "WIT",
+        "BENCHPROF",
+        "BASE"
+      ],
+      "refs": "PQ-026, PQ-030–033",
+      "tasks": [
+        "PQ-026",
+        "PQ-030",
+        "PQ-031",
+        "PQ-032",
+        "PQ-033"
+      ],
+      "workstreams": [
+        "WS06",
+        "WS07",
+        "WS08"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 5,
+      "endMonth": 6,
+      "floatMonths": 1.5,
+      "critical": false
+    },
+    {
+      "id": "CLI",
+      "lane": "node-cli",
+      "label": "cardano-api and cardano-cli Euler era support",
+      "durationMonths": 1.5,
+      "dependsOn": [
+        "EULER"
+      ],
+      "refs": "E.06 (PQ signing follows with R2)",
+      "tasks": [
+        "E.06"
+      ],
+      "workstreams": [
+        "WS24"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 1,
+      "endMonth": 2.5,
+      "floatMonths": 0.5,
+      "critical": false
+    },
+    {
+      "id": "CLIPQ",
+      "lane": "node-cli",
+      "label": "CLI PQ keys, signing, cold-key rotation and voting-key flows",
+      "durationMonths": 1,
+      "dependsOn": [
+        "PRIM",
+        "CLI"
+      ],
+      "refs": "E.06, PQ-044",
+      "tasks": [
+        "E.06",
+        "PQ-044"
+      ],
+      "workstreams": [
+        "WS24"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 4,
+      "endMonth": 5,
+      "floatMonths": 2.5,
+      "critical": false
+    },
+    {
+      "id": "WALLET",
+      "lane": "wallets",
+      "label": "Wallet PQ keygen, recovery, hardware signing (after the fork)",
+      "durationMonths": 9,
+      "dependsOn": [
+        "DERIV",
+        "CRED"
+      ],
+      "refs": "PQ-012–014, 3.01–3.03",
+      "tasks": [
+        "PQ-012",
+        "PQ-013",
+        "PQ-014",
+        "3.01",
+        "3.02",
+        "3.03"
+      ],
+      "workstreams": [
+        "WS03"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 3,
+      "endMonth": 12,
+      "floatMonths": 0,
+      "critical": false
+    },
+    {
+      "id": "INDEX",
+      "lane": "data-services",
+      "label": "db-sync Euler era support (CDDL, witnesses, schema)",
+      "durationMonths": 4,
+      "dependsOn": [
+        "CDDL"
+      ],
+      "refs": "D.01, PQ-029",
+      "tasks": [
+        "D.01",
+        "PQ-029"
+      ],
+      "workstreams": [
+        "WS22"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 1.5,
+      "endMonth": 5.5,
+      "floatMonths": 2,
+      "critical": false
+    },
+    {
+      "id": "LSQ",
+      "lane": "node-cli",
+      "label": "Node-to-client queries for new state, chain-sync with larger headers",
+      "durationMonths": 1.5,
+      "dependsOn": [
+        "AUTH",
+        "PROTOV"
+      ],
+      "refs": "D.02",
+      "tasks": [
+        "D.02"
+      ],
+      "workstreams": [
+        "WS24"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 4,
+      "endMonth": 5.5,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "GRPC",
+      "lane": "data-services",
+      "label": "gRPC (UTxO RPC), Ogmios and Kupo for Euler",
+      "durationMonths": 2,
+      "dependsOn": [
+        "LSQ",
+        "CDDL"
+      ],
+      "refs": "D.03, PQ-067, 2.13",
+      "tasks": [
+        "D.03",
+        "PQ-067",
+        "2.13"
+      ],
+      "workstreams": [
+        "WS22"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 5.5,
+      "endMonth": 7.5,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "APIS",
+      "lane": "data-services",
+      "label": "Koios and other HTTP API providers; storage and re-sync capacity",
+      "durationMonths": 2,
+      "dependsOn": [
+        "INDEX",
+        "GRPC",
+        "BENCH"
+      ],
+      "refs": "D.04, D.05",
+      "tasks": [
+        "D.04",
+        "D.05"
+      ],
+      "workstreams": [
+        "WS22"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 7.5,
+      "endMonth": 9.5,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "READY",
+      "lane": "data-services",
+      "label": "PQ readiness dashboard (pools, DReps, stake-weighted)",
+      "durationMonths": 1,
+      "dependsOn": [
+        "LSQ",
+        "INDEX",
+        "PULSER"
+      ],
+      "refs": "D.06 · needed before a retirement or the swap is proposed",
+      "tasks": [
+        "D.06"
+      ],
+      "workstreams": [
+        "WS22"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 5.5,
+      "endMonth": 6.5,
+      "floatMonths": 4.5,
+      "critical": false
+    },
+    {
+      "id": "EXPL",
+      "lane": "data-services",
+      "label": "Explorers show PQ credentials, rotations, voting keys",
+      "durationMonths": 2,
+      "dependsOn": [
+        "INDEX",
+        "AUTH"
+      ],
+      "refs": "D.07",
+      "tasks": [
+        "D.07"
+      ],
+      "workstreams": [
+        "WS22"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 5.5,
+      "endMonth": 7.5,
+      "floatMonths": 2,
+      "critical": false
+    },
+    {
+      "id": "SCRIPTS",
+      "lane": "ecosystem",
+      "label": "Vulnerable script inventory and contract migration",
+      "durationMonths": 6,
+      "dependsOn": [
+        "CBOM"
+      ],
+      "refs": "PQ-057, 1.08, 3.10",
+      "tasks": [
+        "PQ-057",
+        "1.08",
+        "3.10"
+      ],
+      "workstreams": [
+        "WS14"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 3,
+      "endMonth": 9,
+      "floatMonths": 2.0,
+      "critical": false
+    },
+    {
+      "id": "WUX",
+      "lane": "wallets",
+      "label": "Wallet migration UX and APIs",
+      "durationMonths": 6,
+      "dependsOn": [
+        "WALLET",
+        "LMIG"
+      ],
+      "refs": "PQ-015, PQ-016, 3.12",
+      "tasks": [
+        "PQ-015",
+        "PQ-016",
+        "3.12"
+      ],
+      "workstreams": [
+        "WS03"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 12,
+      "endMonth": 18,
+      "floatMonths": 0,
+      "critical": false
+    },
+    {
+      "id": "EXCH",
+      "lane": "ecosystem",
+      "label": "Exchanges and custodians qualified (after the fork)",
+      "durationMonths": 6,
+      "dependsOn": [
+        "WUX",
+        "INDEX"
+      ],
+      "refs": "PQ-068, 3.11",
+      "tasks": [
+        "PQ-068",
+        "3.11"
+      ],
+      "workstreams": [
+        "WS19"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 18,
+      "endMonth": 24,
+      "floatMonths": 0,
+      "critical": false
+    },
+    {
+      "id": "SPOTOOL",
+      "lane": "node-cli",
+      "label": "SPO key-rotation, CLI and air-gapped tooling",
+      "durationMonths": 6,
+      "dependsOn": [
+        "KESDROP",
+        "CLIPQ"
+      ],
+      "refs": "PQ-041, PQ-042, PQ-044",
+      "tasks": [
+        "PQ-041",
+        "PQ-042",
+        "PQ-044"
+      ],
+      "workstreams": [
+        "WS10",
+        "WS24"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 7.5,
+      "endMonth": 13.5,
+      "floatMonths": 0,
+      "critical": false
+    },
+    {
+      "id": "ACCTTOOLS",
+      "lane": "node-cli",
+      "label": "cardano-api, cardano-cli and db-sync for multi-asset accounts",
+      "durationMonths": 1,
+      "dependsOn": [
+        "ACCT",
+        "CLI"
+      ],
+      "refs": "D.11",
+      "tasks": [
+        "D.11"
+      ],
+      "workstreams": [
+        "WS25"
+      ],
+      "deferrable": true,
+      "laterWork": false,
+      "startMonth": 3.5,
+      "endMonth": 4.5,
+      "floatMonths": 5.0,
+      "critical": false
+    },
+    {
+      "id": "SPOREADY",
+      "lane": "ecosystem",
+      "label": "SPOs register PQ VRF keys and KES op certs (before the swap)",
+      "durationMonths": 6,
+      "dependsOn": [
+        "T5",
+        "SPOTOOL"
+      ],
+      "refs": "PQ-045, 4.16 · after the fork",
+      "tasks": [
+        "PQ-045",
+        "4.16"
+      ],
+      "workstreams": [
+        "WS10"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 13.5,
+      "endMonth": 19.5,
+      "floatMonths": 0,
+      "critical": false
+    },
+    {
+      "id": "MITHRIL",
+      "lane": "ecosystem",
+      "label": "Mithril PQ certification (later work)",
+      "durationMonths": 12,
+      "dependsOn": [
+        "AGG"
+      ],
+      "refs": "PQ-061, PQ-062",
+      "tasks": [
+        "PQ-061",
+        "PQ-062"
+      ],
+      "workstreams": [
+        "WS16"
+      ],
+      "deferrable": false,
+      "laterWork": true,
+      "startMonth": null,
+      "endMonth": null,
+      "floatMonths": null,
+      "critical": false
+    },
+    {
+      "id": "HYDRA",
+      "lane": "hydra",
+      "label": "Hydra: PQ participant and snapshot signatures, open heads and settlement",
+      "durationMonths": 9,
+      "dependsOn": [
+        "SIG",
+        "LMIG"
+      ],
+      "refs": "PQ-063, PQ-064, 4.12",
+      "tasks": [
+        "PQ-063",
+        "PQ-064",
+        "4.12"
+      ],
+      "workstreams": [
+        "WS17"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 8,
+      "endMonth": 17,
+      "floatMonths": 0,
+      "critical": false
+    },
+    {
+      "id": "BRIDGES",
+      "lane": "ecosystem",
+      "label": "Bridges and partner-chain signers",
+      "durationMonths": 9,
+      "dependsOn": [
+        "SIG",
+        "LMIG"
+      ],
+      "refs": "PQ-065, PQ-066, 4.13",
+      "tasks": [
+        "PQ-065",
+        "PQ-066",
+        "4.13"
+      ],
+      "workstreams": [
+        "WS18"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 8,
+      "endMonth": 17,
+      "floatMonths": 0,
+      "critical": false
+    },
+    {
+      "id": "PRIMCHK",
+      "lane": "formal-specs",
+      "label": "Primitives checked against known-answer and encoding vectors",
+      "durationMonths": 1,
+      "dependsOn": [
+        "PRIM",
+        "CDDLSPEC"
+      ],
+      "refs": "F.15",
+      "tasks": [
+        "F.15"
+      ],
+      "workstreams": [
+        "WS23",
+        "WS01"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 4,
+      "endMonth": 5,
+      "floatMonths": 4.5,
+      "critical": false
+    },
+    {
+      "id": "SIGNOFF",
+      "lane": "formal-specs",
+      "label": "Spec/implementation sign-off (conformance passing, no open mismatches)",
+      "durationMonths": 0.5,
+      "dependsOn": [
+        "CODE",
+        "CONF",
+        "PRIMCHK"
+      ],
+      "refs": "F.09",
+      "tasks": [
+        "F.09"
+      ],
+      "workstreams": [
+        "WS23"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 9,
+      "endMonth": 9.5,
+      "floatMonths": 0.5,
+      "critical": false
+    },
+    {
+      "id": "T1",
+      "lane": "testnet",
+      "label": "R1 · public testnet forks into Euler",
+      "durationMonths": 0.5,
+      "dependsOn": [
+        "HFC",
+        "PROTOV",
+        "CLI"
+      ],
+      "refs": "E.07 · target end of March 2027",
+      "tasks": [
+        "E.07"
+      ],
+      "workstreams": [
+        "WS24"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 2.5,
+      "endMonth": 3,
+      "floatMonths": 0.5,
+      "critical": false
+    },
+    {
+      "id": "T2",
+      "lane": "testnet",
+      "label": "R2 · first PQ spend",
+      "durationMonths": 0.5,
+      "dependsOn": [
+        "T1",
+        "WIT",
+        "CLIPQ"
+      ],
+      "refs": "PQ-017",
+      "tasks": [
+        "PQ-017"
+      ],
+      "workstreams": [
+        "WS04"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 5,
+      "endMonth": 5.5,
+      "floatMonths": 3.5,
+      "critical": false
+    },
+    {
+      "id": "T3",
+      "lane": "testnet",
+      "label": "R3 · cold-key rotation, PQ voting keys, PQ governance votes",
+      "durationMonths": 0.5,
+      "dependsOn": [
+        "T2",
+        "AUTH",
+        "WIT"
+      ],
+      "refs": "PQ-052, CIP-0175",
+      "tasks": [
+        "PQ-052"
+      ],
+      "workstreams": [
+        "WS13"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 5.5,
+      "endMonth": 6,
+      "floatMonths": 3.5,
+      "critical": false
+    },
+    {
+      "id": "T4",
+      "lane": "testnet",
+      "label": "R4 · load test and parameters",
+      "durationMonths": 0.5,
+      "dependsOn": [
+        "T3",
+        "FEES",
+        "ACCTTOOLS"
+      ],
+      "refs": "PQ-030–033",
+      "tasks": [
+        "PQ-030",
+        "PQ-031",
+        "PQ-032",
+        "PQ-033"
+      ],
+      "workstreams": [
+        "WS07",
+        "WS08"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 7,
+      "endMonth": 7.5,
+      "floatMonths": 2.5,
+      "critical": false
+    },
+    {
+      "id": "G2",
+      "lane": "programme",
+      "label": "G2 prototype on testnet, conformance passing",
+      "durationMonths": 0,
+      "dependsOn": [
+        "T4",
+        "CONF",
+        "PRIMCHK"
+      ],
+      "refs": "Gate G2",
+      "tasks": [],
+      "workstreams": [
+        "WS21"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 7.5,
+      "endMonth": 7.5,
+      "floatMonths": 3.5,
+      "critical": false
+    },
+    {
+      "id": "T5",
+      "lane": "testnet",
+      "label": "R5 · PQ block production",
+      "durationMonths": 0.5,
+      "dependsOn": [
+        "T1",
+        "KESDROP",
+        "CLIPQ"
+      ],
+      "refs": "E.11, E.12",
+      "tasks": [
+        "E.11",
+        "E.12"
+      ],
+      "workstreams": [
+        "WS21"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 7.5,
+      "endMonth": 8,
+      "floatMonths": 1,
+      "critical": false
+    },
+    {
+      "id": "T6",
+      "lane": "testnet",
+      "label": "R6 · PQ leader election",
+      "durationMonths": 0.5,
+      "dependsOn": [
+        "T5",
+        "PROTO",
+        "VRFDROP"
+      ],
+      "refs": "E.13, E.14",
+      "tasks": [
+        "E.13",
+        "E.14"
+      ],
+      "workstreams": [
+        "WS21"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 9,
+      "endMonth": 9.5,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "T7",
+      "lane": "testnet",
+      "label": "R7 · PQ Enabled rehearsal: Ed25519 retired for governance roles, block production swapped to PQ and back, pulser filter",
+      "durationMonths": 1,
+      "dependsOn": [
+        "T6",
+        "T4",
+        "PULSER"
+      ],
+      "refs": "E.09, E.16, E.17",
+      "tasks": [
+        "E.09",
+        "E.16",
+        "E.17"
+      ],
+      "workstreams": [
+        "WS21"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 9.5,
+      "endMonth": 10.5,
+      "floatMonths": 0.5,
+      "critical": false
+    },
+    {
+      "id": "T8",
+      "lane": "testnet",
+      "label": "R8 · retirement and recovery (later work)",
+      "durationMonths": 2,
+      "dependsOn": [
+        "T7",
+        "RETIRE",
+        "RECCIP"
+      ],
+      "refs": "#1347",
+      "tasks": [],
+      "workstreams": [
+        "WS20"
+      ],
+      "deferrable": false,
+      "laterWork": true,
+      "startMonth": null,
+      "endMonth": null,
+      "floatMonths": null,
+      "critical": false
+    },
+    {
+      "id": "CODE",
+      "lane": "programme",
+      "label": "Euler code complete",
+      "durationMonths": 0,
+      "dependsOn": [
+        "WIT",
+        "AUTH",
+        "PULSER",
+        "LMIG",
+        "FEES",
+        "PLUTUS",
+        "PLUTUSCTX",
+        "HFC",
+        "KESDROP",
+        "VRFDROP",
+        "PROTO",
+        "PROTOV",
+        "CLI",
+        "CLIPQ",
+        "ACCT",
+        "ACCTTOOLS"
+      ],
+      "refs": "Target: end of September 2027",
+      "tasks": [],
+      "workstreams": [
+        "WS21"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 9,
+      "endMonth": 9,
+      "floatMonths": 0.5,
+      "critical": false
+    },
+    {
+      "id": "G3",
+      "lane": "programme",
+      "label": "G3 ownership readiness",
+      "durationMonths": 0,
+      "dependsOn": [
+        "EXCH",
+        "LMIG"
+      ],
+      "refs": "Gate G3 · after the fork",
+      "tasks": [],
+      "workstreams": [
+        "WS20"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 24,
+      "endMonth": 24,
+      "floatMonths": 0,
+      "critical": false
+    },
+    {
+      "id": "G4",
+      "lane": "programme",
+      "label": "G4 network readiness",
+      "durationMonths": 0,
+      "dependsOn": [
+        "T6",
+        "PROOF",
+        "SPECCONS",
+        "ADVERSARIAL"
+      ],
+      "refs": "Gate G4",
+      "tasks": [],
+      "workstreams": [
+        "WS21"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 9.5,
+      "endMonth": 9.5,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "T9",
+      "lane": "testnet",
+      "label": "R9 · preprod dress rehearsal",
+      "durationMonths": 0.5,
+      "dependsOn": [
+        "CODE",
+        "G4",
+        "INDEX",
+        "APIS",
+        "EXPL"
+      ],
+      "refs": "PQ-071, D.08",
+      "tasks": [
+        "PQ-071",
+        "D.08"
+      ],
+      "workstreams": [
+        "WS20",
+        "WS22"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 9.5,
+      "endMonth": 10.0,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "RATIFY",
+      "lane": "programme",
+      "label": "Mainnet fork ratified (CC, DReps, SPOs)",
+      "durationMonths": 1,
+      "dependsOn": [
+        "T9",
+        "SIGNOFF"
+      ],
+      "refs": "E.10, PQ-054",
+      "tasks": [
+        "E.10",
+        "PQ-054"
+      ],
+      "workstreams": [
+        "WS13",
+        "WS21"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 10.0,
+      "endMonth": 11.0,
+      "floatMonths": 0,
+      "critical": true
+    },
+    {
+      "id": "MAIN",
+      "lane": "programme",
+      "label": "Mainnet Dijkstra → Euler fork",
+      "durationMonths": 0,
+      "dependsOn": [
+        "RATIFY"
+      ],
+      "refs": "E.10",
+      "tasks": [
+        "E.10"
+      ],
+      "workstreams": [
+        "WS21"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 11.0,
+      "endMonth": 11.0,
+      "floatMonths": 0,
+      "critical": true
+    }
+  ]
+}

@@ -1,0 +1,2207 @@
+[
+  {
+    "id": "E.18",
+    "workstream": "WS01",
+    "window": 0,
+    "title": "Agree KES/VRF field shapes: algorithm-tagged fields with generous bounds; exact sizes follow at the end of June",
+    "evidence": "Field shapes agreed, end of March",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "PQ-001",
+    "workstream": "WS01",
+    "window": 0,
+    "title": "Inventory all primitives and security assumptions",
+    "evidence": "Reviewed cryptographic bill of materials",
+    "source": "workbook",
+    "sourceOwner": "Research",
+    "cips": []
+  },
+  {
+    "id": "PQ-002",
+    "workstream": "WS01",
+    "window": 0,
+    "title": "Select signature candidates and parameter sets",
+    "evidence": "Decision record and test vectors",
+    "source": "workbook",
+    "sourceOwner": "Research",
+    "cips": []
+  },
+  {
+    "id": "PQ-003",
+    "workstream": "WS01",
+    "window": 1,
+    "title": "Design PQ VRF or alternative leader election",
+    "evidence": "Security proof and benchmark",
+    "source": "workbook",
+    "sourceOwner": "Research",
+    "cips": []
+  },
+  {
+    "id": "PQ-004",
+    "workstream": "WS01",
+    "window": 1,
+    "title": "Design forward-secure PQ KES",
+    "evidence": "Security proof and rotation tests",
+    "source": "workbook",
+    "sourceOwner": "Research",
+    "cips": []
+  },
+  {
+    "id": "PQ-005",
+    "workstream": "WS01",
+    "window": 0,
+    "title": "Evaluate hash lengths and domain separation",
+    "evidence": "Hash security analysis",
+    "source": "workbook",
+    "sourceOwner": "Research",
+    "cips": []
+  },
+  {
+    "id": "PQ-006",
+    "workstream": "WS01",
+    "window": 0,
+    "title": "Evaluate PQ aggregation and threshold signing",
+    "evidence": "Candidate comparison",
+    "source": "workbook",
+    "sourceOwner": "Research",
+    "cips": []
+  },
+  {
+    "id": "PQ-007",
+    "workstream": "WS01",
+    "window": 0,
+    "title": "Audit key derivation and entropy",
+    "evidence": "Recovery and entropy tests",
+    "source": "workbook",
+    "sourceOwner": "Research",
+    "cips": []
+  },
+  {
+    "id": "PQ-008",
+    "workstream": "WS02",
+    "window": 0,
+    "title": "Version CBOR/CDDL witnesses and certificates",
+    "evidence": "Canonical encoding vectors",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": [
+      1346,
+      1347
+    ]
+  },
+  {
+    "id": "PQ-009",
+    "workstream": "WS02",
+    "window": 0,
+    "title": "Design algorithm-tagged credentials and addresses",
+    "evidence": "Address specification",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "PQ-010",
+    "workstream": "WS02",
+    "window": 0,
+    "title": "Review transaction IDs and hash commitments",
+    "evidence": "Compatibility tests",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": []
+  },
+  {
+    "id": "PQ-011",
+    "workstream": "WS02",
+    "window": 0,
+    "title": "Define hybrid authorization semantics",
+    "evidence": "Downgrade resistance tests",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "PQ-012",
+    "workstream": "WS03",
+    "window": 4,
+    "title": "Implement PQ key generation and derivation",
+    "evidence": "Wallet interoperability tests",
+    "source": "workbook",
+    "sourceOwner": "Wallet ecosystem",
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "PQ-013",
+    "workstream": "WS03",
+    "window": 4,
+    "title": "Implement seed recovery and backup",
+    "evidence": "Recovery drill",
+    "source": "workbook",
+    "sourceOwner": "Wallet ecosystem",
+    "cips": []
+  },
+  {
+    "id": "PQ-014",
+    "workstream": "WS03",
+    "window": 4,
+    "title": "Support hardware and offline signing",
+    "evidence": "Device qualification",
+    "source": "workbook",
+    "sourceOwner": "Wallet ecosystem",
+    "cips": []
+  },
+  {
+    "id": "PQ-015",
+    "workstream": "WS03",
+    "window": 4,
+    "title": "Build UTxO and stake migration UX",
+    "evidence": "End-to-end migration test",
+    "source": "workbook",
+    "sourceOwner": "Wallet ecosystem",
+    "cips": []
+  },
+  {
+    "id": "PQ-016",
+    "workstream": "WS03",
+    "window": 4,
+    "title": "Upgrade wallet APIs and signing standards",
+    "evidence": "Compatibility suite",
+    "source": "workbook",
+    "sourceOwner": "Wallet ecosystem",
+    "cips": []
+  },
+  {
+    "id": "PQ-017",
+    "workstream": "WS04",
+    "window": 1,
+    "title": "Implement PQ witness validation",
+    "evidence": "Conformance vectors",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "PQ-018",
+    "workstream": "WS04",
+    "window": 2,
+    "title": "Recalibrate fees and size limits",
+    "evidence": "Economic simulation",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "PQ-019",
+    "workstream": "WS04",
+    "window": 1,
+    "title": "Test multi-witness and native asset transactions",
+    "evidence": "Stress suite",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": []
+  },
+  {
+    "id": "PQ-020",
+    "workstream": "WS04",
+    "window": 0,
+    "title": "Define legacy and hybrid acceptance rules",
+    "evidence": "Negative tests",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "PQ-021",
+    "workstream": "WS05",
+    "window": 0,
+    "title": "Implement new credential types in ledger state",
+    "evidence": "State transition tests",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "PQ-022",
+    "workstream": "WS05",
+    "window": 2,
+    "title": "Design UTxO migration including script-locked assets",
+    "evidence": "Asset conservation proof",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": [
+      1347
+    ]
+  },
+  {
+    "id": "PQ-023",
+    "workstream": "WS05",
+    "window": 2,
+    "title": "Design legacy address and Byron handling",
+    "evidence": "Compatibility suite",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": [
+      1347
+    ]
+  },
+  {
+    "id": "PQ-024",
+    "workstream": "WS05",
+    "window": 2,
+    "title": "Specify hard fork state translation",
+    "evidence": "State equivalence tests",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": []
+  },
+  {
+    "id": "PQ-025",
+    "workstream": "WS05",
+    "window": 2,
+    "title": "Review minimum UTxO and deposits",
+    "evidence": "Parameter analysis",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": []
+  },
+  {
+    "id": "PQ-026",
+    "workstream": "WS06",
+    "window": 1,
+    "title": "Measure ChainDB growth and I/O",
+    "evidence": "Storage benchmark",
+    "source": "workbook",
+    "sourceOwner": "Node",
+    "cips": []
+  },
+  {
+    "id": "PQ-027",
+    "workstream": "WS06",
+    "window": 0,
+    "title": "Version ledger snapshots and serialization",
+    "evidence": "Restore tests",
+    "source": "workbook",
+    "sourceOwner": "Node",
+    "cips": []
+  },
+  {
+    "id": "PQ-028",
+    "workstream": "WS06",
+    "window": 2,
+    "title": "Validate historical replay and bootstrap trust",
+    "evidence": "Genesis sync test",
+    "source": "workbook",
+    "sourceOwner": "Node",
+    "cips": []
+  },
+  {
+    "id": "PQ-029",
+    "workstream": "WS22",
+    "window": 1,
+    "title": "Upgrade indexers and database schemas",
+    "evidence": "Index reconciliation",
+    "source": "workbook",
+    "sourceOwner": "Node",
+    "cips": []
+  },
+  {
+    "id": "PQ-030",
+    "workstream": "WS07",
+    "window": 1,
+    "title": "Recalibrate byte and CPU budgets",
+    "evidence": "Load test",
+    "source": "workbook",
+    "sourceOwner": "Node",
+    "cips": []
+  },
+  {
+    "id": "PQ-031",
+    "workstream": "WS07",
+    "window": 1,
+    "title": "Benchmark invalid witness rejection",
+    "evidence": "Adversarial load test",
+    "source": "workbook",
+    "sourceOwner": "Node",
+    "cips": []
+  },
+  {
+    "id": "PQ-032",
+    "workstream": "WS07",
+    "window": 2,
+    "title": "Review admission and eviction policies",
+    "evidence": "Fairness and DoS tests",
+    "source": "workbook",
+    "sourceOwner": "Node",
+    "cips": []
+  },
+  {
+    "id": "PQ-033",
+    "workstream": "WS08",
+    "window": 1,
+    "title": "Benchmark block diffusion and bandwidth",
+    "evidence": "Latency distribution",
+    "source": "workbook",
+    "sourceOwner": "Networking",
+    "cips": []
+  },
+  {
+    "id": "PQ-034",
+    "workstream": "WS08",
+    "window": 0,
+    "title": "Review mini-protocol limits and versioning",
+    "evidence": "Mixed-node tests",
+    "source": "workbook",
+    "sourceOwner": "Networking",
+    "cips": []
+  },
+  {
+    "id": "PQ-035",
+    "workstream": "WS08",
+    "window": 1,
+    "title": "Audit transport and peer authentication assumptions",
+    "evidence": "Network security review",
+    "source": "workbook",
+    "sourceOwner": "Networking",
+    "cips": []
+  },
+  {
+    "id": "PQ-036",
+    "workstream": "WS09",
+    "window": 1,
+    "title": "Integrate PQ VRF or replacement",
+    "evidence": "Consensus simulation",
+    "source": "workbook",
+    "sourceOwner": "Consensus research",
+    "cips": []
+  },
+  {
+    "id": "PQ-037",
+    "workstream": "WS09",
+    "window": 1,
+    "title": "Integrate PQ KES and header validation",
+    "evidence": "Forging tests",
+    "source": "workbook",
+    "sourceOwner": "Consensus research",
+    "cips": []
+  },
+  {
+    "id": "PQ-038",
+    "workstream": "WS23",
+    "window": 2,
+    "title": "Reprove safety, liveness and randomness properties",
+    "evidence": "Independent review",
+    "source": "workbook",
+    "sourceOwner": "Consensus research",
+    "cips": []
+  },
+  {
+    "id": "PQ-039",
+    "workstream": "WS23",
+    "window": 2,
+    "title": "Define historical trust and long-range attack defenses",
+    "evidence": "Bootstrap security analysis",
+    "source": "workbook",
+    "sourceOwner": "Consensus research",
+    "cips": []
+  },
+  {
+    "id": "PQ-040",
+    "workstream": "WS09",
+    "window": 2,
+    "title": "Test mixed-era chain selection and rollback",
+    "evidence": "Adversarial testnet",
+    "source": "workbook",
+    "sourceOwner": "Consensus research",
+    "cips": []
+  },
+  {
+    "id": "PQ-041",
+    "workstream": "WS10",
+    "window": 0,
+    "title": "Migrate cold keys and pool identity",
+    "evidence": "Pool continuity test",
+    "source": "workbook",
+    "sourceOwner": "SPO tooling",
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "PQ-042",
+    "workstream": "WS10",
+    "window": 4,
+    "title": "Migrate VRF and KES operational keys",
+    "evidence": "Rotation drill",
+    "source": "workbook",
+    "sourceOwner": "SPO tooling",
+    "cips": []
+  },
+  {
+    "id": "PQ-043",
+    "workstream": "WS10",
+    "window": 1,
+    "title": "Version operational certificates and counters",
+    "evidence": "Certificate tests",
+    "source": "workbook",
+    "sourceOwner": "SPO tooling",
+    "cips": []
+  },
+  {
+    "id": "PQ-044",
+    "workstream": "WS24",
+    "window": 1,
+    "title": "Upgrade CLI and air-gapped workflows",
+    "evidence": "Operator acceptance",
+    "source": "workbook",
+    "sourceOwner": "SPO tooling",
+    "cips": []
+  },
+  {
+    "id": "PQ-045",
+    "workstream": "WS10",
+    "window": 4,
+    "title": "Rehearse stake-weighted SPO readiness",
+    "evidence": "Readiness report",
+    "source": "workbook",
+    "sourceOwner": "SPO tooling",
+    "cips": []
+  },
+  {
+    "id": "PQ-046",
+    "workstream": "WS11",
+    "window": 4,
+    "title": "Map legacy to PQ stake credentials",
+    "evidence": "Ownership proof tests",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "PQ-047",
+    "workstream": "WS11",
+    "window": 4,
+    "title": "Preserve delegation and stake snapshots",
+    "evidence": "Epoch reconciliation",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "PQ-048",
+    "workstream": "WS11",
+    "window": 1,
+    "title": "Preserve pool pledge and deposits",
+    "evidence": "Accounting invariants",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": []
+  },
+  {
+    "id": "PQ-049",
+    "workstream": "WS12",
+    "window": 4,
+    "title": "Migrate reward accounts and withdrawal authorization",
+    "evidence": "Balance reconciliation",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": [
+      1346,
+      1348
+    ]
+  },
+  {
+    "id": "PQ-050",
+    "workstream": "WS12",
+    "window": 1,
+    "title": "Test epoch boundary and pending rewards",
+    "evidence": "Reward equivalence",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": []
+  },
+  {
+    "id": "PQ-051",
+    "workstream": "WS12",
+    "window": 1,
+    "title": "Validate pool reward routing",
+    "evidence": "Payout tests",
+    "source": "workbook",
+    "sourceOwner": "Ledger",
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "PQ-052",
+    "workstream": "WS13",
+    "window": 0,
+    "title": "Migrate DRep and committee hot/cold credentials",
+    "evidence": "Voting continuity",
+    "source": "workbook",
+    "sourceOwner": "Governance / ledger",
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "PQ-053",
+    "workstream": "WS13",
+    "window": 0,
+    "title": "Preserve voting delegation and deposits",
+    "evidence": "State reconciliation",
+    "source": "workbook",
+    "sourceOwner": "Governance / ledger",
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "PQ-054",
+    "workstream": "WS13",
+    "window": 3,
+    "title": "Authorize migration and legacy sunset policy",
+    "evidence": "Ratified decision",
+    "source": "workbook",
+    "sourceOwner": "Governance / ledger",
+    "cips": [
+      1346,
+      1347
+    ]
+  },
+  {
+    "id": "PQ-055",
+    "workstream": "WS14",
+    "window": 2,
+    "title": "Implement PQ verification built-ins",
+    "evidence": "Conformance suite",
+    "source": "workbook",
+    "sourceOwner": "Plutus",
+    "cips": []
+  },
+  {
+    "id": "PQ-056",
+    "workstream": "WS14",
+    "window": 2,
+    "title": "Calibrate execution cost models",
+    "evidence": "Cost model report",
+    "source": "workbook",
+    "sourceOwner": "Plutus",
+    "cips": []
+  },
+  {
+    "id": "PQ-057",
+    "workstream": "WS14",
+    "window": 2,
+    "title": "Inventory vulnerable scripts and migration paths",
+    "evidence": "Contract inventory",
+    "source": "workbook",
+    "sourceOwner": "Plutus",
+    "cips": []
+  },
+  {
+    "id": "PQ-058",
+    "workstream": "WS05",
+    "window": 1,
+    "title": "Review native scripts and required signers",
+    "evidence": "Script compatibility",
+    "source": "workbook",
+    "sourceOwner": "Plutus",
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "PQ-059",
+    "workstream": "WS15",
+    "window": 4,
+    "title": "Replace or redesign aggregate certificates",
+    "evidence": "Certificate security proof",
+    "source": "workbook",
+    "sourceOwner": "Scaling research",
+    "cips": []
+  },
+  {
+    "id": "PQ-060",
+    "workstream": "WS15",
+    "window": 4,
+    "title": "Rebenchmark throughput and voting traffic",
+    "evidence": "Performance report",
+    "source": "workbook",
+    "sourceOwner": "Scaling research",
+    "cips": []
+  },
+  {
+    "id": "PQ-061",
+    "workstream": "WS16",
+    "window": 4,
+    "title": "Design PQ certification and signer registration",
+    "evidence": "Certificate verification",
+    "source": "workbook",
+    "sourceOwner": "Mithril",
+    "cips": []
+  },
+  {
+    "id": "PQ-062",
+    "workstream": "WS16",
+    "window": 4,
+    "title": "Migrate snapshot trust anchors and clients",
+    "evidence": "Bootstrap drill",
+    "source": "workbook",
+    "sourceOwner": "Mithril",
+    "cips": []
+  },
+  {
+    "id": "PQ-063",
+    "workstream": "WS17",
+    "window": 4,
+    "title": "Migrate participant and snapshot signatures",
+    "evidence": "Head lifecycle tests",
+    "source": "workbook",
+    "sourceOwner": "Hydra",
+    "cips": []
+  },
+  {
+    "id": "PQ-064",
+    "workstream": "WS17",
+    "window": 4,
+    "title": "Design migration of open heads and settlement",
+    "evidence": "Funds recovery drill",
+    "source": "workbook",
+    "sourceOwner": "Hydra",
+    "cips": []
+  },
+  {
+    "id": "PQ-065",
+    "workstream": "WS18",
+    "window": 4,
+    "title": "Inventory bridge and partner-chain trust assumptions",
+    "evidence": "Dependency register",
+    "source": "workbook",
+    "sourceOwner": "Bridge teams",
+    "cips": []
+  },
+  {
+    "id": "PQ-066",
+    "workstream": "WS18",
+    "window": 4,
+    "title": "Migrate cross-chain signers and proofs",
+    "evidence": "End-to-end security tests",
+    "source": "workbook",
+    "sourceOwner": "Bridge teams",
+    "cips": []
+  },
+  {
+    "id": "PQ-067",
+    "workstream": "WS22",
+    "window": 1,
+    "title": "Upgrade SDKs, explorers and APIs",
+    "evidence": "Integration suite",
+    "source": "workbook",
+    "sourceOwner": "Ecosystem",
+    "cips": []
+  },
+  {
+    "id": "PQ-068",
+    "workstream": "WS19",
+    "window": 4,
+    "title": "Qualify exchanges and custodians",
+    "evidence": "Partner readiness report",
+    "source": "workbook",
+    "sourceOwner": "Ecosystem",
+    "cips": []
+  },
+  {
+    "id": "PQ-069",
+    "workstream": "WS20",
+    "window": 4,
+    "title": "Define dormant and lost-key asset policy",
+    "evidence": "Ratified policy",
+    "source": "workbook",
+    "sourceOwner": "Programme / security",
+    "cips": [
+      1348
+    ]
+  },
+  {
+    "id": "PQ-071",
+    "workstream": "WS20",
+    "window": 3,
+    "title": "Rehearse hard forks and recovery",
+    "evidence": "Go/no-go evidence",
+    "source": "workbook",
+    "sourceOwner": "Programme / security",
+    "cips": []
+  },
+  {
+    "id": "PQ-072",
+    "workstream": "WS20",
+    "window": 4,
+    "title": "Monitor migration by value and stake",
+    "evidence": "Adoption dashboard",
+    "source": "workbook",
+    "sourceOwner": "Programme / security",
+    "cips": []
+  },
+  {
+    "id": "PQ-073",
+    "workstream": "WS20",
+    "window": 4,
+    "title": "Retire legacy authorization safely",
+    "evidence": "Sunset acceptance",
+    "source": "workbook",
+    "sourceOwner": "Programme / security",
+    "cips": [
+      1347
+    ]
+  },
+  {
+    "id": "PQ-074",
+    "workstream": "WS20",
+    "window": 1,
+    "title": "Exercise emergency response to quantum breakthrough",
+    "evidence": "Incident playbook",
+    "source": "workbook",
+    "sourceOwner": "Programme / security",
+    "cips": [
+      1347
+    ]
+  },
+  {
+    "id": "0.01",
+    "workstream": "WS20",
+    "window": 0,
+    "title": "Establish programme governance",
+    "evidence": "Programme charter",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "0.02",
+    "workstream": "WS20",
+    "window": 0,
+    "title": "Identify component owners",
+    "evidence": "RACI matrix",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "0.03",
+    "workstream": "WS19",
+    "window": 0,
+    "title": "Identify ecosystem stakeholders",
+    "evidence": "Stakeholder register",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "0.04",
+    "workstream": "WS20",
+    "window": 0,
+    "title": "Inventory repositories and dependencies",
+    "evidence": "Component dependency map",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "0.05",
+    "workstream": "WS01",
+    "window": 0,
+    "title": "Assess existing research and CIPs",
+    "evidence": "Research gap analysis",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "0.06",
+    "workstream": "WS20",
+    "window": 0,
+    "title": "Establish engineering capacity",
+    "evidence": "Resource and skills model",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "0.07",
+    "workstream": "WS01",
+    "window": 0,
+    "title": "Identify research partners",
+    "evidence": "Research engagement plan",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "0.08",
+    "workstream": "WS20",
+    "window": 0,
+    "title": "Establish funding",
+    "evidence": "Costed business case",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "0.09",
+    "workstream": "WS15",
+    "window": 0,
+    "title": "Align Leios and network upgrades",
+    "evidence": "Integrated roadmap",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "0.10",
+    "workstream": "WS20",
+    "window": 0,
+    "title": "Establish assurance",
+    "evidence": "Risk register and quality framework",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.01",
+    "workstream": "WS01",
+    "window": 0,
+    "title": "Inventory Ed25519 usage",
+    "evidence": "Signature dependency register",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.02",
+    "workstream": "WS09",
+    "window": 0,
+    "title": "Inventory VRF dependencies",
+    "evidence": "VRF impact assessment",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.03",
+    "workstream": "WS09",
+    "window": 0,
+    "title": "Inventory KES dependencies",
+    "evidence": "KES impact assessment",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.04",
+    "workstream": "WS16",
+    "window": 0,
+    "title": "Inventory BLS and threshold signatures",
+    "evidence": "Aggregation dependency map",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.05",
+    "workstream": "WS01",
+    "window": 0,
+    "title": "Review hashes and parameters",
+    "evidence": "Hash security assessment",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.06",
+    "workstream": "WS03",
+    "window": 0,
+    "title": "Review HD wallet derivation",
+    "evidence": "Key hierarchy assessment",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.07",
+    "workstream": "WS08",
+    "window": 0,
+    "title": "Review transport cryptography",
+    "evidence": "Transport security assessment",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.08",
+    "workstream": "WS14",
+    "window": 0,
+    "title": "Identify vulnerable Plutus scripts",
+    "evidence": "Contract exposure inventory",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.09",
+    "workstream": "WS06",
+    "window": 0,
+    "title": "Review historical validation",
+    "evidence": "Historical trust assessment",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.10",
+    "workstream": "WS05",
+    "window": 0,
+    "title": "Identify exposed public keys",
+    "evidence": "On-chain exposure report",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.11",
+    "workstream": "WS01",
+    "window": 0,
+    "title": "Evaluate ML-DSA",
+    "evidence": "Benchmark and security report",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.12",
+    "workstream": "WS01",
+    "window": 0,
+    "title": "Evaluate SLH-DSA",
+    "evidence": "Benchmark and security report",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.13",
+    "workstream": "WS01",
+    "window": 0,
+    "title": "Evaluate compact alternatives",
+    "evidence": "Comparative assessment",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.14",
+    "workstream": "WS09",
+    "window": 1,
+    "title": "Investigate PQ VRF",
+    "evidence": "Feasibility study",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.15",
+    "workstream": "WS09",
+    "window": 1,
+    "title": "Investigate PQ KES",
+    "evidence": "Feasibility study",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.16",
+    "workstream": "WS15",
+    "window": 0,
+    "title": "Investigate PQ aggregation",
+    "evidence": "Research report",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.17",
+    "workstream": "WS02",
+    "window": 0,
+    "title": "Investigate hybrid signatures",
+    "evidence": "Hybrid security model",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.18",
+    "workstream": "WS05",
+    "window": 0,
+    "title": "Investigate proof-based migration",
+    "evidence": "Migration feasibility study",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.19",
+    "workstream": "WS01",
+    "window": 0,
+    "title": "Review side-channel resistance",
+    "evidence": "Implementation threat model",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.20",
+    "workstream": "WS01",
+    "window": 0,
+    "title": "Establish selection criteria",
+    "evidence": "Cryptographic decision matrix",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.21",
+    "workstream": "WS05",
+    "window": 0,
+    "title": "Design credential rotation and migration",
+    "evidence": "Architecture decision record",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "1.22",
+    "workstream": "WS04",
+    "window": 0,
+    "title": "Baseline node performance and economics",
+    "evidence": "Benchmark suite",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.23",
+    "workstream": "WS20",
+    "window": 0,
+    "title": "Define threat scenarios and emergency options",
+    "evidence": "Threat model and response plan",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "1.24",
+    "workstream": "WS20",
+    "window": 0,
+    "title": "Draft protocol specifications and CIPs",
+    "evidence": "Reviewed architecture package",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "2.01",
+    "workstream": "WS01",
+    "window": 1,
+    "title": "Implement versioned cryptographic interfaces",
+    "evidence": "Library and compatibility tests",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "2.02",
+    "workstream": "WS01",
+    "window": 1,
+    "title": "Implement candidate PQ verification",
+    "evidence": "Known-answer vectors",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "2.03",
+    "workstream": "WS23",
+    "window": 0,
+    "title": "Specify hybrid authorisation and downgrade resistance",
+    "evidence": "Formal semantics and adversarial tests",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "2.04",
+    "workstream": "WS02",
+    "window": 0,
+    "title": "Extend CBOR/CDDL transaction and witness schema",
+    "evidence": "Canonical encoding specification",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "2.05",
+    "workstream": "WS02",
+    "window": 0,
+    "title": "Introduce versioned credentials and addresses",
+    "evidence": "Address specification and vectors",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "2.06",
+    "workstream": "WS04",
+    "window": 1,
+    "title": "Extend ledger witness validation",
+    "evidence": "Ledger rule tests",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "2.07",
+    "workstream": "WS04",
+    "window": 2,
+    "title": "Adapt fee and size limits",
+    "evidence": "Parameter modelling report",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "2.08",
+    "workstream": "WS05",
+    "window": 2,
+    "title": "Review minimum UTxO rules",
+    "evidence": "Output-size test suite",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "2.09",
+    "workstream": "WS14",
+    "window": 2,
+    "title": "Add Plutus PQ verification built-ins",
+    "evidence": "Cost model and execution tests",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "2.10",
+    "workstream": "WS07",
+    "window": 2,
+    "title": "Optimise mempool verification and capacity",
+    "evidence": "DoS and load benchmark",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "2.11",
+    "workstream": "WS08",
+    "window": 1,
+    "title": "Adapt node diffusion and networking",
+    "evidence": "Propagation performance report",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "2.12",
+    "workstream": "WS06",
+    "window": 0,
+    "title": "Update ChainDB and snapshot compatibility",
+    "evidence": "Replay and recovery tests",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "2.13",
+    "workstream": "WS22",
+    "window": 1,
+    "title": "Update CLI, APIs, SDKs and indexers",
+    "evidence": "Integration compatibility suite",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "2.14",
+    "workstream": "WS24",
+    "window": 0,
+    "title": "Build private and public testnet releases",
+    "evidence": "Release artefacts and test report",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "3.01",
+    "workstream": "WS03",
+    "window": 4,
+    "title": "Design wallet key generation and derivation",
+    "evidence": "Wallet key specification",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "3.02",
+    "workstream": "WS03",
+    "window": 4,
+    "title": "Implement recovery and backup",
+    "evidence": "Recovery interoperability tests",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "3.03",
+    "workstream": "WS03",
+    "window": 4,
+    "title": "Support hardware wallets and signing APIs",
+    "evidence": "Vendor compatibility matrix",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "3.04",
+    "workstream": "WS05",
+    "window": 2,
+    "title": "Implement UTxO migration and fee handling",
+    "evidence": "Asset conservation proof and tests",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "3.05",
+    "workstream": "WS11",
+    "window": 4,
+    "title": "Migrate stake credentials and certificates",
+    "evidence": "Delegation continuity tests",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "3.06",
+    "workstream": "WS12",
+    "window": 4,
+    "title": "Migrate reward balances and withdrawals",
+    "evidence": "Accounting reconciliation",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "3.07",
+    "workstream": "WS11",
+    "window": 1,
+    "title": "Preserve pool pledge and deposits",
+    "evidence": "Economic invariant tests",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "3.08",
+    "workstream": "WS13",
+    "window": 0,
+    "title": "Migrate DRep and committee credentials",
+    "evidence": "Governance continuity tests",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "3.09",
+    "workstream": "WS05",
+    "window": 1,
+    "title": "Review native scripts and multisignature",
+    "evidence": "Script migration test suite",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "3.10",
+    "workstream": "WS14",
+    "window": 2,
+    "title": "Map immutable Plutus contract exposure",
+    "evidence": "Contract-specific migration catalogue",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "3.11",
+    "workstream": "WS19",
+    "window": 4,
+    "title": "Support exchanges, custody and dApps",
+    "evidence": "Ecosystem acceptance suite",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "3.12",
+    "workstream": "WS03",
+    "window": 4,
+    "title": "Implement user migration UX and tooling",
+    "evidence": "Wallet release and user guides",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "3.13",
+    "workstream": "WS20",
+    "window": 4,
+    "title": "Track legacy balances and exposed keys",
+    "evidence": "Migration telemetry dashboard",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "3.14",
+    "workstream": "WS20",
+    "window": 2,
+    "title": "Rehearse migration and recovery",
+    "evidence": "End-to-end migration report",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "4.01",
+    "workstream": "WS09",
+    "window": 0,
+    "title": "Establish quantum adversary model for Ouroboros",
+    "evidence": "Consensus threat model",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "4.02",
+    "workstream": "WS09",
+    "window": 1,
+    "title": "Select PQ VRF or alternative election mechanism",
+    "evidence": "Security proof and benchmark",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "4.03",
+    "workstream": "WS09",
+    "window": 1,
+    "title": "Select PQ KES or alternative forward-secure signing",
+    "evidence": "Security proof and rotation tests",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "4.04",
+    "workstream": "WS10",
+    "window": 1,
+    "title": "Redesign block headers and operational certificates",
+    "evidence": "Protocol specification",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "4.05",
+    "workstream": "WS10",
+    "window": 0,
+    "title": "Design SPO cold/hot key migration",
+    "evidence": "Pool identity continuity tests",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "4.06",
+    "workstream": "WS09",
+    "window": 1,
+    "title": "Adapt forging and validation",
+    "evidence": "Consensus implementation and vectors",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "4.07",
+    "workstream": "WS09",
+    "window": 2,
+    "title": "Validate stake snapshots and leader schedules",
+    "evidence": "Cross-era invariant tests",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "4.08",
+    "workstream": "WS09",
+    "window": 2,
+    "title": "Review chain selection and historical trust",
+    "evidence": "Bootstrap security analysis",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "4.09",
+    "workstream": "WS15",
+    "window": 4,
+    "title": "Adapt Leios voting and certificate mechanisms",
+    "evidence": "Scaling security and throughput tests",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "4.10",
+    "workstream": "WS15",
+    "window": 4,
+    "title": "Review Peras voting and finality dependencies",
+    "evidence": "Certification design and tests",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "4.11",
+    "workstream": "WS16",
+    "window": 4,
+    "title": "Replace vulnerable Mithril aggregation",
+    "evidence": "PQ snapshot certification prototype",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "4.12",
+    "workstream": "WS17",
+    "window": 4,
+    "title": "Adapt Hydra participant keys and snapshots",
+    "evidence": "Head lifecycle and settlement tests",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "4.13",
+    "workstream": "WS18",
+    "window": 4,
+    "title": "Review bridges and external signers",
+    "evidence": "Interoperability risk assessment",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "4.14",
+    "workstream": "WS08",
+    "window": 2,
+    "title": "Run adversarial network and partition tests on every testnet release, from the first Euler fork to code complete",
+    "evidence": "Resilience report",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "N.01",
+    "workstream": "WS08",
+    "window": 0,
+    "title": "Simulate PQ verification cost and extra propagation time at the network layer (io-sim), using candidate ML-DSA and SLH-DSA sizes, before real code exists",
+    "evidence": "Simulation report: verification and propagation estimates that set the benchmark targets",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "N.02",
+    "workstream": "WS08",
+    "window": 2,
+    "title": "Re-run the adversarial and partition scenarios against each testnet release (R1–R6) and compare with the simulation",
+    "evidence": "Per-release resilience report",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "4.15",
+    "workstream": "WS10",
+    "window": 1,
+    "title": "Benchmark SPO hardware and costs",
+    "evidence": "Decentralisation impact report",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "4.16",
+    "workstream": "WS10",
+    "window": 3,
+    "title": "Rehearse SPO migration and hard forks",
+    "evidence": "Stake-weighted readiness report",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "4.17",
+    "workstream": "WS23",
+    "window": 2,
+    "title": "Obtain independent consensus review",
+    "evidence": "Proof review accepted",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "5.01",
+    "workstream": "WS20",
+    "window": 3,
+    "title": "Define staged hard-fork activation and parameters",
+    "evidence": "Approved activation plan",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "5.02",
+    "workstream": "WS20",
+    "window": 3,
+    "title": "Rehearse mixed-era network operation",
+    "evidence": "Hard-fork rehearsal report",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "5.03",
+    "workstream": "WS20",
+    "window": 1,
+    "title": "Define emergency procedures and recovery",
+    "evidence": "Incident response runbook",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": [
+      1347
+    ]
+  },
+  {
+    "id": "5.04",
+    "workstream": "WS13",
+    "window": 4,
+    "title": "Agree dormant wallet and lost-key policy",
+    "evidence": "Governance decision and impact analysis",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": [
+      1348
+    ]
+  },
+  {
+    "id": "5.05",
+    "workstream": "WS19",
+    "window": 3,
+    "title": "Execute ecosystem communications",
+    "evidence": "Adoption and support plan",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "5.06",
+    "workstream": "WS20",
+    "window": 4,
+    "title": "Monitor migration coverage and legacy exposure",
+    "evidence": "Live readiness dashboard",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "5.07",
+    "workstream": "WS20",
+    "window": 3,
+    "title": "Activate PQ capabilities after approvals",
+    "evidence": "Mainnet release evidence",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "5.08",
+    "workstream": "WS05",
+    "window": 4,
+    "title": "Verify post-activation economic state",
+    "evidence": "Reconciliation and chain health report",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "5.09",
+    "workstream": "WS20",
+    "window": 4,
+    "title": "Retire legacy authorisation when safe",
+    "evidence": "Approved retirement decision",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": [
+      1347
+    ]
+  },
+  {
+    "id": "5.11",
+    "workstream": "WS20",
+    "window": 4,
+    "title": "Handover to operational maintenance",
+    "evidence": "Runbooks, ownership and service objectives",
+    "source": "delivery-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "D.01",
+    "workstream": "WS22",
+    "window": 0,
+    "title": "db-sync Euler era support: new CDDL, algorithm-tagged witnesses, schema migration for witness kind and algorithm, pool cold/vote credential and DRep PQ credential state",
+    "evidence": "db-sync syncing preview through the R1 fork",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "D.10",
+    "workstream": "WS24",
+    "window": 1,
+    "title": "cardano-api: Euler era types, PQ key generation and signing, builders for cold-key rotation, pool voting credential and DRep PQ credential",
+    "evidence": "cardano-api release used by R2 and R3",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "D.02",
+    "workstream": "WS24",
+    "window": 1,
+    "title": "Node-to-client queries for the new state: pool ID → {cold, vote}, DRep PQ credential, per-pool and per-DRep PQ readiness; chain-sync with larger headers and blocks",
+    "evidence": "Local-state-query conformance tests",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "D.03",
+    "workstream": "WS22",
+    "window": 1,
+    "title": "gRPC (UTxO RPC), Ogmios and Kupo: new types, schema and proto versions for Euler",
+    "evidence": "Integration suite on testnet",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "D.04",
+    "workstream": "WS22",
+    "window": 2,
+    "title": "Koios and other HTTP API providers: algorithm and witness-kind fields, backward-compatible versioning, larger payloads",
+    "evidence": "API compatibility suite",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "D.05",
+    "workstream": "WS22",
+    "window": 2,
+    "title": "Storage and re-sync capacity: Postgres and TOAST sizing for larger witnesses, re-sync time, operator guidance",
+    "evidence": "Capacity report from the R4 load test",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "D.06",
+    "workstream": "WS22",
+    "window": 2,
+    "title": "PQ readiness dashboard: pools with PQ cold, VRF and KES keys, DReps with PQ credentials, stake-weighted readiness",
+    "evidence": "Public dashboard before a retirement or the swap is proposed",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "D.07",
+    "workstream": "WS22",
+    "window": 3,
+    "title": "Explorers show PQ addresses and credentials, pool cold-key rotations and voting credentials",
+    "evidence": "Explorer release on preprod",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "D.08",
+    "workstream": "WS22",
+    "window": 3,
+    "title": "All data services, cardano-api and cardano-cli Euler-ready on preprod before the fork",
+    "evidence": "Go/no-go input for R9",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "D.09",
+    "workstream": "WS22",
+    "window": 4,
+    "title": "Serialisation libraries and wallet backends add PQ features (signing, PQ addresses, migration flows)",
+    "evidence": "SDK releases after the fork",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "F.01",
+    "workstream": "WS23",
+    "window": 0,
+    "title": "Add the Euler era to the formal ledger specification, including the Dijkstra → Euler translation",
+    "evidence": "Euler era in the Agda spec",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "F.02",
+    "workstream": "WS23",
+    "window": 0,
+    "title": "Specify the pool, DRep and CC certificate changes: authorized keys, re-registration fields and the optional pool update certificate, pool ID → {cold, vote} map, VRF key per variant, rotation rules, DRep authorized credential",
+    "evidence": "Spec merged alongside the implementation",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "F.03",
+    "workstream": "WS23",
+    "window": 1,
+    "title": "Specify PQ witness rules: acceptedAlgorithms with per-role status, hybrid rule, PQ key hashes in required signers and native scripts",
+    "evidence": "Spec merged",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "F.04",
+    "workstream": "WS23",
+    "window": 1,
+    "title": "Specify the pulser filter: PQ eligibility for pools and DReps per snapshot",
+    "evidence": "Spec merged",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "F.05",
+    "workstream": "WS23",
+    "window": 1,
+    "title": "Publish the Euler CDDL with algorithm-tagged fields and encoding vectors; final sizes follow the KES/VRF drop-in",
+    "evidence": "CDDL and vectors published",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "F.06",
+    "workstream": "WS23",
+    "window": 2,
+    "title": "Conformance tests generated from the formal spec, run against cardano-ledger Euler (certificates, witnesses, pulser)",
+    "evidence": "Conformance suite passing",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "F.07",
+    "workstream": "WS23",
+    "window": 2,
+    "title": "Consensus specification: PQ KES/VRF header rules, op certs through the cold-key map, issue counter per pool ID, block-production variants and the swap parameter",
+    "evidence": "Consensus spec published",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "F.08",
+    "workstream": "WS23",
+    "window": 2,
+    "title": "Network specification: mini-protocol versions and size limits for Euler",
+    "evidence": "Network spec published",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "F.09",
+    "workstream": "WS23",
+    "window": 3,
+    "title": "Spec/implementation sign-off before preprod: conformance passing, no open mismatches",
+    "evidence": "Sign-off record",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "F.10",
+    "workstream": "WS23",
+    "window": 0,
+    "title": "Algorithm CIP: ML-DSA and SLH-DSA parameter sets (two hardness families), sizes and fee implications",
+    "evidence": "CIP merged as Proposed",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "F.11",
+    "workstream": "WS23",
+    "window": 0,
+    "title": "Consensus-layer CIP: PQ KES and VRF, op certs through the cold-key map, block-production variants and the swap parameter, pulser eligibility",
+    "evidence": "CIP drafted alongside research",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "F.12",
+    "workstream": "WS23",
+    "window": 0,
+    "title": "Revise #1346 to the plan: authorized keys, per-role acceptedAlgorithms, CC routes, PQ Enabled by parameter change, later-work items marked",
+    "evidence": "Revised draft on PR #1346",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "A.01",
+    "workstream": "WS20",
+    "window": 0,
+    "title": "PQ checkpoint attestations of chain history (then ongoing)",
+    "evidence": "First attestation published",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "A.02",
+    "workstream": "WS20",
+    "window": 0,
+    "title": "Canary network and break detection",
+    "evidence": "Canary addresses funded and monitored",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "I.01",
+    "workstream": "WS24",
+    "window": 0,
+    "title": "cardano-node Euler integration: configuration, genesis, tracing and release packaging",
+    "evidence": "Node release that forks preview into Euler (R1)",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.01",
+    "workstream": "WS21",
+    "window": 1,
+    "title": "Define the Euler era scope: which #1346/#1347 features ship in the Availability fork",
+    "evidence": "Era scope decision record",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.02",
+    "workstream": "WS21",
+    "window": 0,
+    "title": "Create the Euler era in cardano-ledger: era instance, rules, PParams (acceptedAlgorithms per role, block-production variant), TxWits key 9, CDDL",
+    "evidence": "Euler era package with conformance tests",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.03",
+    "workstream": "WS21",
+    "window": 0,
+    "title": "Implement Dijkstra → Euler translation of UTxO, certificate, governance and protocol-parameter state",
+    "evidence": "State-equivalence and translation tests",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.04",
+    "workstream": "WS21",
+    "window": 0,
+    "title": "Add Euler to the hard fork combinator (Cardano block type, era transition, protocol-version trigger)",
+    "evidence": "Era-transition tests across the fork boundary",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.05",
+    "workstream": "WS21",
+    "window": 0,
+    "title": "Version node-to-node and node-to-client protocols for Euler blocks and larger transactions",
+    "evidence": "Mixed-version node tests",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.06",
+    "workstream": "WS24",
+    "window": 0,
+    "title": "Add Euler support to cardano-api and cardano-cli: build, sign and query with PQ witnesses",
+    "evidence": "CLI and API integration suite",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.07",
+    "workstream": "WS24",
+    "window": 0,
+    "title": "Publish Euler testnet genesis and fork public testnets by HardForkInitiation (preview, then preprod)",
+    "evidence": "Testnet forked into Euler at a recorded epoch",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.08",
+    "workstream": "WS24",
+    "window": 2,
+    "title": "Ship each node release to public testnet with the next Euler feature switched on, and demo it",
+    "evidence": "Release notes plus testnet demo per iteration",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.09",
+    "workstream": "WS21",
+    "window": 2,
+    "title": "Rehearse PQ Enabled on testnet: retire Ed25519 for governance roles, swap block production to PQ KES/VRF and back, pulser filter, CC on PQ",
+    "evidence": "Testnet retirement and swap report",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.17",
+    "workstream": "WS21",
+    "window": 1,
+    "title": "Pulser filter: drop pools and DReps without registered PQ keys from stake distributions per snapshot",
+    "evidence": "Stake-distribution and voting-stake tests",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.11",
+    "workstream": "WS21",
+    "window": 1,
+    "title": "Define the Euler block header and consensus protocol: PQ KES header signatures and larger header limits",
+    "evidence": "Header specification and forging tests",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.12",
+    "workstream": "WS21",
+    "window": 1,
+    "title": "Version operational certificates for PQ cold and KES keys, with SPO key-rotation tooling",
+    "evidence": "Op-cert tests and testnet rotation drill",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.19",
+    "workstream": "WS21",
+    "window": 2,
+    "title": "Drop real KES and VRF primitives and their exact sizes into the integration built on placeholders",
+    "evidence": "Integration tests with real primitives, July",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.13",
+    "workstream": "WS21",
+    "window": 2,
+    "title": "Integrate the PQ VRF or replacement leader election into Euler, gated on the PQ-003 research",
+    "evidence": "Consensus simulation and testnet leader-schedule checks",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.14",
+    "workstream": "WS21",
+    "window": 2,
+    "title": "Switch the hard fork combinator from Praos to the Euler protocol at the fork, including mixed-era chain selection",
+    "evidence": "Cross-fork chain-selection and rollback tests",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.15",
+    "workstream": "WS21",
+    "window": 0,
+    "title": "Pool, DRep and CC certificates: authorized keys, cold-key rotation and voting credential by re-registration or the CIP-0175 pool update certificate, VRF key per variant, pool-ID → cold-key map, DRep authorized credential",
+    "evidence": "Certificate and state tests; R3 on testnet",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.21",
+    "workstream": "WS14",
+    "window": 1,
+    "title": "Plutus script context for Euler: PQ credentials, PQ witnesses, the pool update certificate and DRep PQ credential in TxInfo, with the Plutus team's built-ins exposed through a new ledger API version",
+    "evidence": "Script-context tests; Plutus scripts see Euler transactions",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.16",
+    "workstream": "WS21",
+    "window": 2,
+    "title": "Protocol parameter that makes PQ KES and VRF mandatory once SPOs have registered PQ keys",
+    "evidence": "Parameter switch tested on testnet",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.10",
+    "workstream": "WS21",
+    "window": 3,
+    "title": "Ratify and enact the mainnet Dijkstra → Euler HardForkInitiation (CC, DReps, SPOs), November 2027",
+    "evidence": "Mainnet fork evidence",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "E.20",
+    "workstream": "WS25",
+    "window": 0,
+    "title": "CIP-159 Part 2 in the Euler ledger: accounts accept whitelisted native assets, with dynamic deposits; CDDL and state translation",
+    "evidence": "Ledger rule and property tests; on public testnet in R4",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "F.13",
+    "workstream": "WS25",
+    "window": 0,
+    "title": "Specify CIP-159 Part 2 multi-asset accounts in the formal ledger spec and add them to the conformance tests",
+    "evidence": "Spec merged; conformance tests pass against cardano-ledger",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "D.11",
+    "workstream": "WS25",
+    "window": 1,
+    "title": "cardano-api, cardano-cli and db-sync support for CIP-159 Part 2 multi-asset accounts",
+    "evidence": "CLI suite and db-sync schema tests",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "F.14",
+    "workstream": "WS23",
+    "window": 1,
+    "title": "Audit as we go: run the spec conformance tests on every node release from R2, and treat a spec/implementation mismatch as a release blocker",
+    "evidence": "Conformance results published with each release",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  },
+  {
+    "id": "F.15",
+    "workstream": "WS23",
+    "window": 1,
+    "title": "Check cardano-base PQ primitives against the published FIPS 204/205 known-answer vectors and the Euler CDDL encoding vectors",
+    "evidence": "Known-answer and encoding vector tests in cardano-base CI",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": []
+  }
+]
