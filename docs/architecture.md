@@ -40,7 +40,7 @@ Thirteen teams own the work. Four of them sit in BlockPQR's funded scope: ledger
 | Consensus | KES and VRF integration, operational certificates, hard fork combinator, block-production swap | Serokell | WS06, WS07, WS09, WS10, WS15 |
 | Network | Mini-protocol versions and size limits, diffusion, benchmarks | Network team, with the performance team for benchmarking | WS08 |
 | Plutus | PQ verification built-ins, cost models, script migration guidance | Midgard Labs | WS14 |
-| Research | PQ signature choices, KES and VRF constructions, aggregation, threat model | Research team | WS01 |
+| Research | PQ signature choices, VRF construction, aggregation, threat model | Research team | WS01 |
 | Wallets | Leads wallet PQ migration with the ecosystem: key generation, recovery, hardware signing, migration UX, wallet APIs | Wallet vendors (migration lead to be confirmed) | WS03 |
 | Hydra | PQ participant and snapshot signatures, open heads and settlement | BlockPQR | WS17 |
 | Ecosystem | Wallet vendors' implementations, exchanges, Mithril, bridges, programme assurance | Ecosystem partners | WS16, WS18–WS20 |
@@ -59,13 +59,14 @@ All post-quantum cryptography lives in cardano-base, behind the existing DSIGN, 
 
 - **Signatures, April 2027:** ML-DSA and SLH-DSA as DSIGN instances, plus a hybrid instance that pairs Ed25519 with a PQ scheme and verifies both halves. Wraps vetted constant-time implementations rather than new code. Parameter sets are a Q1 decision, recorded in the algorithm CIP.
 - **Verification:** `verifySigDSIGN` for each scheme lives here too. The ledger never verifies signatures itself.
-- **KES and VRF, July 2027:** a hash-based KES and the PQ VRF, after research completes at the end of June. Integration builds against placeholder instances from April.
+- **KES, March–April 2027:** the existing sum composition over the ML-DSA instance (#1371: "Primitives exists"). The C library packaging and parameter-generic instances start in January, so PQ KES is real by mid-April.
+- **VRF, July 2027:** the PQ VRF, after research completes at the end of June. Integration builds against placeholder instances from April.
 - **Sizes:** each scheme's exact key, signature and proof sizes live in its type. Decoding checks length against the algorithm tag, so new sizes in June change only this layer.
 
 | Use | Today | PQ candidate |
 | --- | --- | --- |
 | Transaction signature | Ed25519: 64 B sig, 32 B key | ML-DSA-44: 2,420 B sig, 1,312 B key · ML-DSA-65: 3,309 B, 1,952 B · SLH-DSA-128s: 7,856 B sig, 32 B key |
-| KES signature in header | Sum6KES: 448 B | Hash-based: roughly 1–5 KB |
+| KES signature in header | Sum6KES: 448 B | Sum6KES over ML-DSA-44: about 5.3 KB |
 | VRF proof in header | about 80 B | Known at the end of June |
 | Cold-key signature on the operational certificate | 64 B | 2.4–7.9 KB |
 
@@ -112,7 +113,7 @@ The pool update certificate is proposed softly in CIP-0175, and nothing depends 
 Each era carries one or two block-production variants. Euler has two, classic and PQ, and a protocol parameter swaps every pool from one to the other at an epoch boundary. There's no protocol-version bump: hard forks are sequential, and the threat may arrive next year or in ten, so governance flips a parameter when it needs to, or never. The next hard fork after the swap drops the classic variant; if PQ is later found weak, a hard fork adds a replacement and the same parameter swaps again.
 
 - **Hard fork combinator (February):** Euler added to the Cardano block type, with the era transition from Dijkstra.
-- **KES (May–July):** hash-based KES signatures in Euler headers. Operational certificates are checked against the pool's current cold key through the pool ID → cold-key map. The issue counter stays keyed by pool ID across rotations, so old certificates can't be replayed. This step needs the ledger's cold-key map, which is why that map is on the critical path. Following #1371, a header carries the cold public key and signature only when it introduces a new op cert (about 0.38% of mainnet headers); later headers carry the pool key hash, and nodes check the op cert against the one already verified on that chain. The op cert also gains a KES scheme identifier.
+- **KES (April–June):** PQ KES signatures (sum composition over ML-DSA) in Euler headers, built on the real primitive from cardano-base. Operational certificates are checked as today: the cold key that issues them hashes to the pool ID, because key rotation moves the pool's identifier (the #1346 update). The issue counter is kept per pool ID. KES integration needs no ledger map, so it starts as soon as the Euler era is in the hard fork combinator. Following #1371, a header carries the cold public key and signature only when it introduces a new op cert (about 0.38% of mainnet headers); later headers carry the pool key hash, and nodes check the op cert against the one already verified on that chain. The op cert also gains a KES scheme identifier.
 - **VRF (April–July):** the PQ VRF in leader checks and nonce derivation, built against placeholders and dropped in once research reports. At risk: #1371 says current PQ VRF constructions have large proofs and are a risk for 2027, and leader election may be redesigned. The end of June is the decision point. If there's no practical PQ VRF by then, Euler's PQ variant is PQ cold keys and PQ KES with the classical VRF: forged blocks and pool impersonation are still stopped, a pool's leader schedule stays exposed, and a later hard fork adds a PQ VRF variant. Pool parameters carry a generic list of (VRF scheme, key hash), at most one per variant, so the ledger doesn't wait on the decision.
 - **Protocol switch (August–September):** the Praos → Euler protocol switch, mixed-era chain selection and rollback tests, and the parameter that swaps the block-production variant.
 - **The swap:** headers must carry PQ KES op certs and leader checks use each pool's PQ VRF key; pools without one leave the leader schedule. Consensus BLS for Peras/Leios stays: 2027 only meets the aggregation research deadline (a candidate comparison by the end of June), and PQ certificates ship in the later era that implements #1347. Governance can swap quickly if an attack looks viable. Plutus BLS12-381 built-ins are untouched.
@@ -164,17 +165,17 @@ These three teams carry Euler from the protocol to users, and keep the specifica
 
 *Chart (see live copy): Euler is code complete at the end of September and forks mainnet in November — 2027 plan by team.*
 
-The critical path runs through the ledger's certificate and map work (February–April), KES integration (May–July) and the protocol switch (August–September). Data services' chain from node queries to the HTTP APIs has no float before preprod.
+Code is complete by the end of August, a month ahead of target. The critical path to the mainnet fork runs through the consensus proof review (April–September). Data services aren't a blocker: db-sync and gRPC release in step with node releases, and HTTP API providers and explorers integrate during the preprod rehearsal rather than gating it or ratification.
 
 | Release | On public testnet by | Shows |
 | --- | --- | --- |
 | R1 | end of March | Testnet forks into an empty Euler era |
-| R2 | end of June | First PQ spend |
-| R3 | end of June | Pool cold-key rotation, PQ voting keys, PQ governance votes |
-| R4 | end of August | Load test with PQ witnesses; fee and size parameters |
-| R5 | end of August | PQ block production with hash-based KES |
-| R6 | end of October | PQ leader election |
-| R7 | end of November | PQ Enabled rehearsed: Ed25519 retired for governance roles, block production swapped to PQ and back, with the pulser filter |
+| R2 | end of April | First PQ spend |
+| R3 | end of May | Pool cold-key rotation, PQ voting keys, PQ governance votes |
+| R4 | end of June | Load test with PQ witnesses; fee and size parameters |
+| R5 | end of July | PQ block production with PQ KES |
+| R6 | end of September | PQ leader election |
+| R7 | end of October | PQ Enabled rehearsed: Ed25519 retired for governance roles, block production swapped to PQ and back, with the pulser filter |
 | R9 | end of October | Release candidate on preprod |
 
 R8 (retirement and recovery) is later work. Gates: network readiness after R6, then spec/implementation sign-off and ratification of the mainnet fork in November.
@@ -196,7 +197,7 @@ Four of the six lines in the draft of BlockPQR's 2027/8 budget proposal fund Eul
 
 - KES and VRF integration, operational certificates and the block-production swap (consensus team).
 - Mini-protocol size limits, diffusion and benchmarks (network team; benchmarking, performance team).
-- KES and VRF research (Research team).
+- PQ VRF research (Research team).
 - Plutus PQ built-ins and cost models (Plutus team).
 - Wallets, exchanges, Mithril, Hydra and bridges (ecosystem).
 

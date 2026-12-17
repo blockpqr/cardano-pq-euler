@@ -3,25 +3,25 @@
     "id": 0,
     "label": "Q1 2027",
     "range": "Jan–Mar",
-    "summary": "Research, Euler scaffold, credential framework, certificate and map work, R1 testnet"
+    "summary": "Signature and KES decisions, cardano-base primitives and PQ KES, Euler scaffold, credential framework, certificate and map work, R1 testnet"
   },
   {
     "id": 1,
     "label": "Q2 2027",
     "range": "Apr–Jun",
-    "summary": "cardano-base primitives, PQ witness wiring, KES/VRF integration starts, benchmarks, R2–R3"
+    "summary": "PQ witness wiring, KES/VRF integration, Plutus built-ins, benchmarks, fees, R2–R4"
   },
   {
     "id": 2,
     "label": "Q3 2027",
     "range": "Jul–Sep",
-    "summary": "KES/VRF drop-in, protocol switch, fees, Plutus built-ins, code complete end of September"
+    "summary": "R5–R6, VRF drop-in, protocol switch, spec/implementation sign-off, code complete end of August (target end of September)"
   },
   {
     "id": 3,
     "label": "Q4 2027",
     "range": "Oct–Dec",
-    "summary": "Spec/implementation sign-off, preprod rehearsal, ratification, mainnet fork in November"
+    "summary": "Preprod rehearsal, ratification, mainnet fork in November"
   },
   {
     "id": 4,

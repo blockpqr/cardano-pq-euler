@@ -6,9 +6,9 @@
   "summary": "Cardano becomes post-quantum ready through one new ledger era, Euler, entered by a hard fork from Dijkstra. Euler is code complete at the end of September 2027 and forks mainnet in November 2027. Every node release in between puts the next feature on public testnet. Legacy keys keep working; anyone who wants post-quantum protection can move to it, and governance can switch block production and voting to post-quantum keys by parameter change when the threat calls for it.",
   "milestones": [
     { "label": "Euler on public testnet (R1)", "month": 3 },
-    { "label": "KES and VRF research complete", "month": 6 },
-    { "label": "First PQ spend and pool key rotation (R2, R3)", "month": 6 },
-    { "label": "PQ block production on testnet (R5)", "month": 8 },
+    { "label": "PQ VRF research complete", "month": 6 },
+    { "label": "First PQ spend and pool key rotation (R2, R3)", "month": 5 },
+    { "label": "PQ block production on testnet (R5)", "month": 7 },
     { "label": "Code complete", "month": 9, "key": true },
     { "label": "Preprod rehearsal (R9)", "month": 10 },
     { "label": "Mainnet Dijkstra → Euler fork", "month": 11, "key": true }

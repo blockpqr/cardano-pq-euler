@@ -129,7 +129,7 @@
       "laterWork": false,
       "startMonth": 0,
       "endMonth": 3,
-      "floatMonths": 8.0,
+      "floatMonths": 7.5,
       "critical": false
     },
     {
@@ -149,7 +149,7 @@
       "laterWork": false,
       "startMonth": 3,
       "endMonth": 3,
-      "floatMonths": 8.0,
+      "floatMonths": 7.5,
       "critical": false
     },
     {
@@ -157,9 +157,7 @@
       "lane": "research",
       "label": "Crypto inventory and exposure map",
       "durationMonths": 3,
-      "dependsOn": [
-        "G0"
-      ],
+      "dependsOn": [],
       "refs": "PQ-001, 1.01–1.06, 1.08–1.10, research SE-1",
       "tasks": [
         "PQ-001",
@@ -187,7 +185,7 @@
       "laterWork": false,
       "startMonth": 0,
       "endMonth": 3,
-      "floatMonths": 2.0,
+      "floatMonths": 1.5,
       "critical": false
     },
     {
@@ -209,7 +207,7 @@
       "laterWork": false,
       "startMonth": 0,
       "endMonth": 2,
-      "floatMonths": 5.0,
+      "floatMonths": 4.5,
       "critical": false
     },
     {
@@ -217,9 +215,7 @@
       "lane": "research",
       "label": "PQ checkpoint attestations (then ongoing)",
       "durationMonths": 3,
-      "dependsOn": [
-        "G0"
-      ],
+      "dependsOn": [],
       "refs": "A.01 · Strategy §9 #2",
       "tasks": [
         "A.01"
@@ -231,7 +227,7 @@
       "laterWork": false,
       "startMonth": 0,
       "endMonth": 3,
-      "floatMonths": 8.0,
+      "floatMonths": 7.5,
       "critical": false
     },
     {
@@ -239,9 +235,7 @@
       "lane": "research",
       "label": "Canary network and break detection",
       "durationMonths": 1,
-      "dependsOn": [
-        "G0"
-      ],
+      "dependsOn": [],
       "refs": "A.02 · Strategy §9 #4",
       "tasks": [
         "A.02"
@@ -253,7 +247,7 @@
       "laterWork": false,
       "startMonth": 0,
       "endMonth": 1,
-      "floatMonths": 10.0,
+      "floatMonths": 9.5,
       "critical": false
     },
     {
@@ -275,17 +269,15 @@
       "laterWork": false,
       "startMonth": 2,
       "endMonth": 6,
-      "floatMonths": 5.0,
+      "floatMonths": 4.5,
       "critical": false
     },
     {
       "id": "SIG",
       "lane": "research",
       "label": "Select signature parameter sets (decision, not research)",
-      "durationMonths": 3,
-      "dependsOn": [
-        "THREAT"
-      ],
+      "durationMonths": 1,
+      "dependsOn": [],
       "refs": "PQ-002, 1.11–1.13, 1.17, 1.20",
       "tasks": [
         "PQ-002",
@@ -302,9 +294,9 @@
       "deferrable": false,
       "laterWork": false,
       "startMonth": 0,
-      "endMonth": 3,
-      "floatMonths": 0,
-      "critical": true
+      "endMonth": 1,
+      "floatMonths": 4.5,
+      "critical": false
     },
     {
       "id": "HASH",
@@ -326,7 +318,7 @@
       "laterWork": false,
       "startMonth": 0,
       "endMonth": 2,
-      "floatMonths": 1,
+      "floatMonths": 3.5,
       "critical": false
     },
     {
@@ -349,16 +341,16 @@
       "laterWork": false,
       "startMonth": 0,
       "endMonth": 6,
-      "floatMonths": 0,
-      "critical": true
+      "floatMonths": 1.0,
+      "critical": false
     },
     {
       "id": "KES",
       "lane": "research",
-      "label": "PQ KES design (hash-based)",
-      "durationMonths": 9,
+      "label": "Choose the PQ KES construction: sum composition over the ML-DSA parameter set (decision, not research)",
+      "durationMonths": 0.5,
       "dependsOn": [
-        "THREAT"
+        "SIG"
       ],
       "refs": "PQ-004, 1.15, 4.03 · completes end of June",
       "tasks": [
@@ -372,15 +364,15 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 0,
-      "endMonth": 6,
-      "floatMonths": 0,
-      "critical": true
+      "startMonth": 0.5,
+      "endMonth": 1,
+      "floatMonths": 5.0,
+      "critical": false
     },
     {
       "id": "IFACE",
       "lane": "research",
-      "label": "KES/VRF field shapes agreed (exact sizes follow in June)",
+      "label": "KES/VRF field shapes agreed (KES sizes known from March, VRF sizes in June)",
       "durationMonths": 3,
       "dependsOn": [],
       "refs": "E.18 · algorithm-tagged fields with generous bounds, so integration starts before research completes",
@@ -394,7 +386,7 @@
       "laterWork": false,
       "startMonth": 0,
       "endMonth": 3,
-      "floatMonths": 1,
+      "floatMonths": 0.5,
       "critical": false
     },
     {
@@ -418,7 +410,7 @@
       "laterWork": false,
       "startMonth": 0,
       "endMonth": 6,
-      "floatMonths": 5.0,
+      "floatMonths": 4.5,
       "critical": false
     },
     {
@@ -469,13 +461,35 @@
       "critical": false
     },
     {
+      "id": "PRIMLIB",
+      "lane": "cardano-base",
+      "label": "Package the PQ C library and write parameter-generic ML-DSA, SLH-DSA and hybrid DSIGN instances (before parameter sets are fixed)",
+      "durationMonths": 2,
+      "dependsOn": [],
+      "refs": "E.22, 2.01",
+      "tasks": [
+        "E.22",
+        "2.01"
+      ],
+      "workstreams": [
+        "WS01"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 0,
+      "endMonth": 2,
+      "floatMonths": 3.5,
+      "critical": false
+    },
+    {
       "id": "PRIM",
       "lane": "cardano-base",
-      "label": "Signature primitives and verification in cardano-base (ML-DSA, SLH-DSA, hybrid)",
-      "durationMonths": 1,
+      "label": "Fix parameter sets in cardano-base, test vectors and verification (ML-DSA, SLH-DSA, hybrid)",
+      "durationMonths": 0.5,
       "dependsOn": [
         "SIG",
-        "HASH"
+        "HASH",
+        "PRIMLIB"
       ],
       "refs": "2.01, 2.02 · April",
       "tasks": [
@@ -487,18 +501,40 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 3,
-      "endMonth": 4,
-      "floatMonths": 0,
-      "critical": true
+      "startMonth": 2,
+      "endMonth": 2.5,
+      "floatMonths": 3.5,
+      "critical": false
+    },
+    {
+      "id": "PRIMK",
+      "lane": "cardano-base",
+      "label": "PQ KES in cardano-base: sum composition over ML-DSA, mlocked keys, tests and header sizes",
+      "durationMonths": 0.5,
+      "dependsOn": [
+        "PRIMLIB",
+        "KES"
+      ],
+      "refs": "E.23",
+      "tasks": [
+        "E.23"
+      ],
+      "workstreams": [
+        "WS01"
+      ],
+      "deferrable": false,
+      "laterWork": false,
+      "startMonth": 2,
+      "endMonth": 2.5,
+      "floatMonths": 4.0,
+      "critical": false
     },
     {
       "id": "PRIMC",
       "lane": "cardano-base",
-      "label": "KES and VRF primitives in cardano-base",
+      "label": "VRF primitives in cardano-base",
       "durationMonths": 1,
       "dependsOn": [
-        "KES",
         "VRF"
       ],
       "refs": "2.01, 2.02 · after KES/VRF research",
@@ -513,8 +549,8 @@
       "laterWork": false,
       "startMonth": 6,
       "endMonth": 7,
-      "floatMonths": 0,
-      "critical": true
+      "floatMonths": 1.0,
+      "critical": false
     },
     {
       "id": "BASE",
@@ -533,7 +569,7 @@
       "laterWork": false,
       "startMonth": 0,
       "endMonth": 1,
-      "floatMonths": 5.5,
+      "floatMonths": 6.0,
       "critical": false
     },
     {
@@ -553,14 +589,14 @@
       "laterWork": false,
       "startMonth": 0,
       "endMonth": 2,
-      "floatMonths": 3.5,
+      "floatMonths": 4.0,
       "critical": false
     },
     {
       "id": "ADVERSARIAL",
       "lane": "red-team",
       "label": "Adversarial network and partition tests on every testnet release, R1 to code complete",
-      "durationMonths": 6,
+      "durationMonths": 5,
       "dependsOn": [
         "T1"
       ],
@@ -575,8 +611,8 @@
       "deferrable": false,
       "laterWork": false,
       "startMonth": 3.0,
-      "endMonth": 9.0,
-      "floatMonths": 0.5,
+      "endMonth": 8.0,
+      "floatMonths": 1.0,
       "critical": false
     },
     {
@@ -603,9 +639,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 3,
-      "endMonth": 4,
-      "floatMonths": 2.5,
+      "startMonth": 2,
+      "endMonth": 3,
+      "floatMonths": 4.0,
       "critical": false
     },
     {
@@ -616,7 +652,6 @@
       "dependsOn": [
         "SIG",
         "HASH",
-        "BASE",
         "THREAT"
       ],
       "refs": "Gate G1",
@@ -626,9 +661,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 3,
-      "endMonth": 3,
-      "floatMonths": 7.5,
+      "startMonth": 2,
+      "endMonth": 2,
+      "floatMonths": 8.0,
       "critical": false
     },
     {
@@ -648,9 +683,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 3,
-      "endMonth": 3.5,
-      "floatMonths": 7.5,
+      "startMonth": 2,
+      "endMonth": 2.5,
+      "floatMonths": 8.0,
       "critical": false
     },
     {
@@ -694,9 +729,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 3,
-      "endMonth": 4.5,
-      "floatMonths": 0.5,
+      "startMonth": 1,
+      "endMonth": 2.5,
+      "floatMonths": 2.0,
       "critical": false
     },
     {
@@ -716,9 +751,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 4.5,
-      "endMonth": 10.5,
-      "floatMonths": 0.5,
+      "startMonth": 2.5,
+      "endMonth": 8.5,
+      "floatMonths": 2.0,
       "critical": false
     },
     {
@@ -741,8 +776,8 @@
       "laterWork": false,
       "startMonth": 0,
       "endMonth": 1,
-      "floatMonths": 0,
-      "critical": true
+      "floatMonths": 1.5,
+      "critical": false
     },
     {
       "id": "CDDL",
@@ -764,7 +799,7 @@
       "laterWork": false,
       "startMonth": 1,
       "endMonth": 1.5,
-      "floatMonths": 2,
+      "floatMonths": 3.5,
       "critical": false
     },
     {
@@ -790,7 +825,7 @@
       "laterWork": false,
       "startMonth": 1,
       "endMonth": 2,
-      "floatMonths": 2,
+      "floatMonths": 3.5,
       "critical": false
     },
     {
@@ -811,7 +846,7 @@
       "laterWork": false,
       "startMonth": 0,
       "endMonth": 1,
-      "floatMonths": 0.5,
+      "floatMonths": 1.0,
       "critical": false
     },
     {
@@ -839,10 +874,10 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 4,
-      "endMonth": 5,
-      "floatMonths": 0,
-      "critical": true
+      "startMonth": 2.5,
+      "endMonth": 3.5,
+      "floatMonths": 3.5,
+      "critical": false
     },
     {
       "id": "AUTH",
@@ -867,8 +902,8 @@
       "laterWork": false,
       "startMonth": 1,
       "endMonth": 4,
-      "floatMonths": 0,
-      "critical": true
+      "floatMonths": 1.5,
+      "critical": false
     },
     {
       "id": "FEES",
@@ -891,9 +926,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 6,
-      "endMonth": 7,
-      "floatMonths": 2.5,
+      "startMonth": 4.5,
+      "endMonth": 5.5,
+      "floatMonths": 3.5,
       "critical": false
     },
     {
@@ -902,7 +937,8 @@
       "label": "Dijkstra → Euler state-translation proofs, voluntary migration support",
       "durationMonths": 3,
       "dependsOn": [
-        "WIT"
+        "AUTH",
+        "EULER"
       ],
       "refs": "PQ-022, PQ-023, PQ-024, 3.04",
       "tasks": [
@@ -916,10 +952,10 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 5,
-      "endMonth": 8,
-      "floatMonths": 0,
-      "critical": true
+      "startMonth": 4,
+      "endMonth": 7,
+      "floatMonths": 2.0,
+      "critical": false
     },
     {
       "id": "STAKE",
@@ -973,7 +1009,7 @@
       "laterWork": false,
       "startMonth": 4,
       "endMonth": 5,
-      "floatMonths": 2.5,
+      "floatMonths": 2.0,
       "critical": false
     },
     {
@@ -982,8 +1018,7 @@
       "label": "Plutus PQ built-ins and cost models: SHAKE, lattice helpers or full verifiers",
       "durationMonths": 2,
       "dependsOn": [
-        "PRIM",
-        "BENCH"
+        "PRIM"
       ],
       "refs": "PQ-055, PQ-056, 2.09",
       "tasks": [
@@ -996,9 +1031,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 6,
-      "endMonth": 8,
-      "floatMonths": 1.5,
+      "startMonth": 2.5,
+      "endMonth": 4.5,
+      "floatMonths": 4.5,
       "critical": false
     },
     {
@@ -1019,9 +1054,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 5,
-      "endMonth": 6.5,
-      "floatMonths": 3.0,
+      "startMonth": 4,
+      "endMonth": 5.5,
+      "floatMonths": 3.5,
       "critical": false
     },
     {
@@ -1084,7 +1119,7 @@
       "laterWork": false,
       "startMonth": 1,
       "endMonth": 2,
-      "floatMonths": 1.0,
+      "floatMonths": 1.5,
       "critical": false
     },
     {
@@ -1104,19 +1139,18 @@
       "laterWork": false,
       "startMonth": 0,
       "endMonth": 3,
-      "floatMonths": 0.5,
-      "critical": false
+      "floatMonths": 0.0,
+      "critical": true
     },
     {
       "id": "KESINT",
       "lane": "consensus",
-      "label": "PQ KES headers and op certs via pool cold-key map, cold key and signature sent only when an op cert is introduced (placeholder primitives)",
+      "label": "PQ KES headers and op certs (pool ID stays the hash of the signing cold key), cold key and signature sent only when an op cert is introduced (real PQ KES from PRIMK, placeholders before)",
       "durationMonths": 3,
       "dependsOn": [
         "IFACE",
         "CONSCIP",
-        "HFC",
-        "AUTH"
+        "HFC"
       ],
       "refs": "PQ-037, PQ-043, E.11, E.12",
       "tasks": [
@@ -1132,33 +1166,10 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 4,
-      "endMonth": 7,
-      "floatMonths": 0,
-      "critical": true
-    },
-    {
-      "id": "KESDROP",
-      "lane": "consensus",
-      "label": "Drop in real KES primitives and exact sizes",
-      "durationMonths": 0.5,
-      "dependsOn": [
-        "PRIMC",
-        "KESINT"
-      ],
-      "refs": "E.19",
-      "tasks": [
-        "E.19"
-      ],
-      "workstreams": [
-        "WS21"
-      ],
-      "deferrable": false,
-      "laterWork": false,
-      "startMonth": 7,
-      "endMonth": 7.5,
-      "floatMonths": 0,
-      "critical": true
+      "startMonth": 3,
+      "endMonth": 6,
+      "floatMonths": 0.5,
+      "critical": false
     },
     {
       "id": "VRFINT",
@@ -1182,7 +1193,7 @@
       "laterWork": false,
       "startMonth": 3,
       "endMonth": 7,
-      "floatMonths": 1.5,
+      "floatMonths": 1.0,
       "critical": false
     },
     {
@@ -1205,7 +1216,7 @@
       "laterWork": false,
       "startMonth": 7,
       "endMonth": 7.5,
-      "floatMonths": 1.5,
+      "floatMonths": 1.0,
       "critical": false
     },
     {
@@ -1215,7 +1226,8 @@
       "durationMonths": 2,
       "dependsOn": [
         "KESINT",
-        "HFC"
+        "HFC",
+        "PRIMK"
       ],
       "refs": "PQ-040, E.14, E.16 · runs alongside VRF integration",
       "tasks": [
@@ -1229,10 +1241,10 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 7,
-      "endMonth": 9,
-      "floatMonths": 0,
-      "critical": true
+      "startMonth": 6,
+      "endMonth": 8,
+      "floatMonths": 0.5,
+      "critical": false
     },
     {
       "id": "PROOF",
@@ -1255,8 +1267,8 @@
       "laterWork": false,
       "startMonth": 3,
       "endMonth": 9,
-      "floatMonths": 0.5,
-      "critical": false
+      "floatMonths": 0.0,
+      "critical": true
     },
     {
       "id": "SPECERA",
@@ -1275,7 +1287,7 @@
       "laterWork": false,
       "startMonth": 0,
       "endMonth": 1,
-      "floatMonths": 3.5,
+      "floatMonths": 3.0,
       "critical": false
     },
     {
@@ -1298,7 +1310,7 @@
       "laterWork": false,
       "startMonth": 1,
       "endMonth": 3,
-      "floatMonths": 3.5,
+      "floatMonths": 3.0,
       "critical": false
     },
     {
@@ -1322,7 +1334,7 @@
       "laterWork": false,
       "startMonth": 2,
       "endMonth": 3.5,
-      "floatMonths": 4.0,
+      "floatMonths": 3.5,
       "critical": false
     },
     {
@@ -1344,7 +1356,7 @@
       "laterWork": false,
       "startMonth": 3,
       "endMonth": 4,
-      "floatMonths": 3.5,
+      "floatMonths": 3.0,
       "critical": false
     },
     {
@@ -1366,7 +1378,7 @@
       "laterWork": false,
       "startMonth": 1.5,
       "endMonth": 2.5,
-      "floatMonths": 6.0,
+      "floatMonths": 5.5,
       "critical": false
     },
     {
@@ -1394,7 +1406,7 @@
       "laterWork": false,
       "startMonth": 5,
       "endMonth": 7,
-      "floatMonths": 2.5,
+      "floatMonths": 2.0,
       "critical": false
     },
     {
@@ -1417,7 +1429,7 @@
       "laterWork": false,
       "startMonth": 3,
       "endMonth": 6,
-      "floatMonths": 3.5,
+      "floatMonths": 3.0,
       "critical": false
     },
     {
@@ -1438,9 +1450,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 6,
-      "endMonth": 7,
-      "floatMonths": 4.0,
+      "startMonth": 4.5,
+      "endMonth": 5.5,
+      "floatMonths": 5.0,
       "critical": false
     },
     {
@@ -1487,7 +1499,7 @@
       "laterWork": false,
       "startMonth": 1,
       "endMonth": 1.5,
-      "floatMonths": 1.5,
+      "floatMonths": 2.0,
       "critical": false
     },
     {
@@ -1515,9 +1527,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 5,
-      "endMonth": 6,
-      "floatMonths": 1.5,
+      "startMonth": 3.5,
+      "endMonth": 4.5,
+      "floatMonths": 3.5,
       "critical": false
     },
     {
@@ -1539,7 +1551,7 @@
       "laterWork": false,
       "startMonth": 1,
       "endMonth": 2.5,
-      "floatMonths": 0.5,
+      "floatMonths": 1.0,
       "critical": false
     },
     {
@@ -1561,9 +1573,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 4,
-      "endMonth": 5,
-      "floatMonths": 2.5,
+      "startMonth": 2.5,
+      "endMonth": 3.5,
+      "floatMonths": 4.5,
       "critical": false
     },
     {
@@ -1614,7 +1626,7 @@
       "laterWork": false,
       "startMonth": 1.5,
       "endMonth": 5.5,
-      "floatMonths": 2,
+      "floatMonths": 3.5,
       "critical": false
     },
     {
@@ -1637,8 +1649,8 @@
       "laterWork": false,
       "startMonth": 4,
       "endMonth": 5.5,
-      "floatMonths": 0,
-      "critical": true
+      "floatMonths": 1.5,
+      "critical": false
     },
     {
       "id": "GRPC",
@@ -1662,8 +1674,8 @@
       "laterWork": false,
       "startMonth": 5.5,
       "endMonth": 7.5,
-      "floatMonths": 0,
-      "critical": true
+      "floatMonths": 1.5,
+      "critical": false
     },
     {
       "id": "APIS",
@@ -1687,8 +1699,8 @@
       "laterWork": false,
       "startMonth": 7.5,
       "endMonth": 9.5,
-      "floatMonths": 0,
-      "critical": true
+      "floatMonths": 2.5,
+      "critical": false
     },
     {
       "id": "READY",
@@ -1711,7 +1723,7 @@
       "laterWork": false,
       "startMonth": 5.5,
       "endMonth": 6.5,
-      "floatMonths": 4.5,
+      "floatMonths": 4.0,
       "critical": false
     },
     {
@@ -1734,7 +1746,7 @@
       "laterWork": false,
       "startMonth": 5.5,
       "endMonth": 7.5,
-      "floatMonths": 2,
+      "floatMonths": 3.0,
       "critical": false
     },
     {
@@ -1758,7 +1770,7 @@
       "laterWork": false,
       "startMonth": 3,
       "endMonth": 9,
-      "floatMonths": 2.0,
+      "floatMonths": 1.5,
       "critical": false
     },
     {
@@ -1789,11 +1801,12 @@
     {
       "id": "EXCH",
       "lane": "ecosystem",
-      "label": "Exchanges and custodians qualified (after the fork)",
+      "label": "Exchanges and custodians qualified (from the preprod rehearsal through the fork)",
       "durationMonths": 6,
       "dependsOn": [
-        "WUX",
-        "INDEX"
+        "T9",
+        "INDEX",
+        "APIS"
       ],
       "refs": "PQ-068, 3.11",
       "tasks": [
@@ -1805,9 +1818,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 18,
-      "endMonth": 24,
-      "floatMonths": 0,
+      "startMonth": 9.5,
+      "endMonth": 15.5,
+      "floatMonths": 2.5,
       "critical": false
     },
     {
@@ -1816,7 +1829,7 @@
       "label": "SPO key-rotation, CLI and air-gapped tooling",
       "durationMonths": 6,
       "dependsOn": [
-        "KESDROP",
+        "PRIMK",
         "CLIPQ"
       ],
       "refs": "PQ-041, PQ-042, PQ-044",
@@ -1831,8 +1844,8 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 7.5,
-      "endMonth": 13.5,
+      "startMonth": 3.5,
+      "endMonth": 9.5,
       "floatMonths": 0,
       "critical": false
     },
@@ -1855,8 +1868,8 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 13.5,
-      "endMonth": 19.5,
+      "startMonth": 9.5,
+      "endMonth": 15.5,
       "floatMonths": 0,
       "critical": false
     },
@@ -1889,8 +1902,8 @@
       "label": "Hydra: PQ participant and snapshot signatures, open heads and settlement",
       "durationMonths": 9,
       "dependsOn": [
-        "SIG",
-        "LMIG"
+        "PRIM",
+        "PLUTUS"
       ],
       "refs": "PQ-063, PQ-064, 4.12",
       "tasks": [
@@ -1903,8 +1916,8 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 8,
-      "endMonth": 17,
+      "startMonth": 4.5,
+      "endMonth": 13.5,
       "floatMonths": 0,
       "critical": false
     },
@@ -1914,8 +1927,7 @@
       "label": "Bridges and partner-chain signers",
       "durationMonths": 9,
       "dependsOn": [
-        "SIG",
-        "LMIG"
+        "PRIM"
       ],
       "refs": "PQ-065, PQ-066, 4.13",
       "tasks": [
@@ -1928,8 +1940,8 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 8,
-      "endMonth": 17,
+      "startMonth": 2.5,
+      "endMonth": 11.5,
       "floatMonths": 0,
       "critical": false
     },
@@ -1952,9 +1964,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 4,
-      "endMonth": 5,
-      "floatMonths": 4.5,
+      "startMonth": 2.5,
+      "endMonth": 3.5,
+      "floatMonths": 5.5,
       "critical": false
     },
     {
@@ -1976,9 +1988,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 9,
-      "endMonth": 9.5,
-      "floatMonths": 0.5,
+      "startMonth": 8,
+      "endMonth": 8.5,
+      "floatMonths": 1.0,
       "critical": false
     },
     {
@@ -2002,7 +2014,7 @@
       "laterWork": false,
       "startMonth": 2.5,
       "endMonth": 3,
-      "floatMonths": 0.5,
+      "floatMonths": 1.0,
       "critical": false
     },
     {
@@ -2024,9 +2036,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 5,
-      "endMonth": 5.5,
-      "floatMonths": 3.5,
+      "startMonth": 3.5,
+      "endMonth": 4.0,
+      "floatMonths": 4.5,
       "critical": false
     },
     {
@@ -2048,9 +2060,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 5.5,
-      "endMonth": 6,
-      "floatMonths": 3.5,
+      "startMonth": 4.0,
+      "endMonth": 4.5,
+      "floatMonths": 4.5,
       "critical": false
     },
     {
@@ -2075,9 +2087,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 7,
-      "endMonth": 7.5,
-      "floatMonths": 2.5,
+      "startMonth": 5.5,
+      "endMonth": 6.0,
+      "floatMonths": 3.5,
       "critical": false
     },
     {
@@ -2097,8 +2109,8 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 7.5,
-      "endMonth": 7.5,
+      "startMonth": 7.0,
+      "endMonth": 7.0,
       "floatMonths": 3.5,
       "critical": false
     },
@@ -2109,7 +2121,8 @@
       "durationMonths": 0.5,
       "dependsOn": [
         "T1",
-        "KESDROP",
+        "KESINT",
+        "PRIMK",
         "CLIPQ"
       ],
       "refs": "E.11, E.12",
@@ -2122,9 +2135,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 7.5,
-      "endMonth": 8,
-      "floatMonths": 1,
+      "startMonth": 6,
+      "endMonth": 6.5,
+      "floatMonths": 2.0,
       "critical": false
     },
     {
@@ -2147,10 +2160,10 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 9,
-      "endMonth": 9.5,
-      "floatMonths": 0,
-      "critical": true
+      "startMonth": 8,
+      "endMonth": 8.5,
+      "floatMonths": 0.5,
+      "critical": false
     },
     {
       "id": "T7",
@@ -2173,9 +2186,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 9.5,
-      "endMonth": 10.5,
-      "floatMonths": 0.5,
+      "startMonth": 8.5,
+      "endMonth": 9.5,
+      "floatMonths": 1.0,
       "critical": false
     },
     {
@@ -2214,7 +2227,7 @@
         "PLUTUS",
         "PLUTUSCTX",
         "HFC",
-        "KESDROP",
+        "PRIMK",
         "VRFDROP",
         "PROTO",
         "PROTOV",
@@ -2228,9 +2241,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 9,
-      "endMonth": 9,
-      "floatMonths": 0.5,
+      "startMonth": 8,
+      "endMonth": 8,
+      "floatMonths": 1.0,
       "critical": false
     },
     {
@@ -2240,6 +2253,7 @@
       "durationMonths": 0,
       "dependsOn": [
         "EXCH",
+        "WUX",
         "LMIG"
       ],
       "refs": "Gate G3 · after the fork",
@@ -2249,8 +2263,8 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 24,
-      "endMonth": 24,
+      "startMonth": 18,
+      "endMonth": 18,
       "floatMonths": 0,
       "critical": false
     },
@@ -2272,9 +2286,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 9.5,
-      "endMonth": 9.5,
-      "floatMonths": 0,
+      "startMonth": 9,
+      "endMonth": 9,
+      "floatMonths": 0.0,
       "critical": true
     },
     {
@@ -2286,8 +2300,7 @@
         "CODE",
         "G4",
         "INDEX",
-        "APIS",
-        "EXPL"
+        "GRPC"
       ],
       "refs": "PQ-071, D.08",
       "tasks": [
@@ -2300,9 +2313,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 9.5,
-      "endMonth": 10.0,
-      "floatMonths": 0,
+      "startMonth": 9,
+      "endMonth": 9.5,
+      "floatMonths": 0.0,
       "critical": true
     },
     {
@@ -2325,9 +2338,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 10.0,
-      "endMonth": 11.0,
-      "floatMonths": 0,
+      "startMonth": 9.5,
+      "endMonth": 10.5,
+      "floatMonths": 0.0,
       "critical": true
     },
     {
@@ -2347,9 +2360,9 @@
       ],
       "deferrable": false,
       "laterWork": false,
-      "startMonth": 11.0,
-      "endMonth": 11.0,
-      "floatMonths": 0,
+      "startMonth": 10.5,
+      "endMonth": 10.5,
+      "floatMonths": 0.0,
       "critical": true
     }
   ]

@@ -3,9 +3,9 @@
 
 Port of the `schedule` function in the legacy dependency page. Forward pass over
 dependsOn and durationMonths; research-lane items keep their fixed start and end
-(research decisions by month 3, KES/VRF by month 6) and wait on nothing. Later-work
-items are left unscheduled. Float is measured against the mainnet fork (MAIN); items
-MAIN doesn't depend on get float to the end of their own chain.
+(research decisions by month 3, the VRF by month 6) and wait on nothing. Later-work
+items are left unscheduled. Float for items MAIN depends on is measured against
+the mainnet fork (MAIN) only; other items get float to the end of their own chain.
 
     python3 scripts/schedule-plan.py           # rewrite plan.json
     python3 scripts/schedule-plan.py --check   # exit 1 if plan.json is out of date
@@ -59,14 +59,6 @@ def schedule(items):
         for d in deps(k):
             succ[d].append(k)
 
-    lf = {}
-    for k in reversed(order):
-        s = succ[k]
-        if s:
-            lf[k] = min(lf[x] - (by[x]["endMonth"] - by[x]["startMonth"] if x in fixed else dur(x)) for x in s)
-        else:
-            lf[k] = end if k == "MAIN" else max(end, ef[k])
-
     reaches = set()
 
     def up(k):
@@ -77,6 +69,16 @@ def schedule(items):
             up(d)
 
     up("MAIN")
+
+    # Items MAIN depends on take float from MAIN alone, so post-fork chains
+    # (Hydra, SPO tooling) don't pull them onto the critical path.
+    lf = {}
+    for k in reversed(order):
+        s = [x for x in succ[k] if x in reaches] if k in reaches else succ[k]
+        if s:
+            lf[k] = min(lf[x] - (by[x]["endMonth"] - by[x]["startMonth"] if x in fixed else dur(x)) for x in s)
+        else:
+            lf[k] = end if k == "MAIN" else max(end, ef[k])
 
     out = {}
     for k in order:

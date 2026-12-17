@@ -42,7 +42,7 @@
   {
     "id": "PQ-004",
     "workstream": "WS01",
-    "window": 1,
+    "window": 0,
     "title": "Design forward-secure PQ KES",
     "evidence": "Security proof and rotation tests",
     "source": "workbook",
@@ -193,7 +193,7 @@
   {
     "id": "PQ-018",
     "workstream": "WS04",
-    "window": 2,
+    "window": 1,
     "title": "Recalibrate fees and size limits",
     "evidence": "Economic simulation",
     "source": "workbook",
@@ -239,7 +239,7 @@
   {
     "id": "PQ-022",
     "workstream": "WS05",
-    "window": 2,
+    "window": 1,
     "title": "Design UTxO migration including script-locked assets",
     "evidence": "Asset conservation proof",
     "source": "workbook",
@@ -251,7 +251,7 @@
   {
     "id": "PQ-023",
     "workstream": "WS05",
-    "window": 2,
+    "window": 1,
     "title": "Design legacy address and Byron handling",
     "evidence": "Compatibility suite",
     "source": "workbook",
@@ -263,7 +263,7 @@
   {
     "id": "PQ-024",
     "workstream": "WS05",
-    "window": 2,
+    "window": 1,
     "title": "Specify hard fork state translation",
     "evidence": "State equivalence tests",
     "source": "workbook",
@@ -273,7 +273,7 @@
   {
     "id": "PQ-025",
     "workstream": "WS05",
-    "window": 2,
+    "window": 1,
     "title": "Review minimum UTxO and deposits",
     "evidence": "Parameter analysis",
     "source": "workbook",
@@ -345,7 +345,7 @@
   {
     "id": "PQ-032",
     "workstream": "WS07",
-    "window": 2,
+    "window": 1,
     "title": "Review admission and eviction policies",
     "evidence": "Fairness and DoS tests",
     "source": "workbook",
@@ -584,7 +584,7 @@
   {
     "id": "PQ-055",
     "workstream": "WS14",
-    "window": 2,
+    "window": 1,
     "title": "Implement PQ verification built-ins",
     "evidence": "Conformance suite",
     "source": "workbook",
@@ -594,7 +594,7 @@
   {
     "id": "PQ-056",
     "workstream": "WS14",
-    "window": 2,
+    "window": 1,
     "title": "Calibrate execution cost models",
     "evidence": "Cost model report",
     "source": "workbook",
@@ -666,7 +666,7 @@
   {
     "id": "PQ-063",
     "workstream": "WS17",
-    "window": 4,
+    "window": 3,
     "title": "Migrate participant and snapshot signatures",
     "evidence": "Head lifecycle tests",
     "source": "workbook",
@@ -676,7 +676,7 @@
   {
     "id": "PQ-064",
     "workstream": "WS17",
-    "window": 4,
+    "window": 3,
     "title": "Design migration of open heads and settlement",
     "evidence": "Funds recovery drill",
     "source": "workbook",
@@ -686,7 +686,7 @@
   {
     "id": "PQ-065",
     "workstream": "WS18",
-    "window": 4,
+    "window": 2,
     "title": "Inventory bridge and partner-chain trust assumptions",
     "evidence": "Dependency register",
     "source": "workbook",
@@ -696,7 +696,7 @@
   {
     "id": "PQ-066",
     "workstream": "WS18",
-    "window": 4,
+    "window": 2,
     "title": "Migrate cross-chain signers and proofs",
     "evidence": "End-to-end security tests",
     "source": "workbook",
@@ -1012,7 +1012,7 @@
   {
     "id": "1.15",
     "workstream": "WS09",
-    "window": 1,
+    "window": 0,
     "title": "Investigate PQ KES",
     "evidence": "Feasibility study",
     "source": "delivery-plan",
@@ -1115,7 +1115,7 @@
   {
     "id": "2.01",
     "workstream": "WS01",
-    "window": 1,
+    "window": 0,
     "title": "Implement versioned cryptographic interfaces",
     "evidence": "Library and compatibility tests",
     "source": "delivery-plan",
@@ -1125,7 +1125,7 @@
   {
     "id": "2.02",
     "workstream": "WS01",
-    "window": 1,
+    "window": 0,
     "title": "Implement candidate PQ verification",
     "evidence": "Known-answer vectors",
     "source": "delivery-plan",
@@ -1181,7 +1181,7 @@
   {
     "id": "2.07",
     "workstream": "WS04",
-    "window": 2,
+    "window": 1,
     "title": "Adapt fee and size limits",
     "evidence": "Parameter modelling report",
     "source": "delivery-plan",
@@ -1191,7 +1191,7 @@
   {
     "id": "2.08",
     "workstream": "WS05",
-    "window": 2,
+    "window": 1,
     "title": "Review minimum UTxO rules",
     "evidence": "Output-size test suite",
     "source": "delivery-plan",
@@ -1201,7 +1201,7 @@
   {
     "id": "2.09",
     "workstream": "WS14",
-    "window": 2,
+    "window": 1,
     "title": "Add Plutus PQ verification built-ins",
     "evidence": "Cost model and execution tests",
     "source": "delivery-plan",
@@ -1291,7 +1291,7 @@
   {
     "id": "3.04",
     "workstream": "WS05",
-    "window": 2,
+    "window": 1,
     "title": "Implement UTxO migration and fee handling",
     "evidence": "Asset conservation proof and tests",
     "source": "delivery-plan",
@@ -1425,7 +1425,7 @@
   {
     "id": "4.03",
     "workstream": "WS09",
-    "window": 1,
+    "window": 0,
     "title": "Select PQ KES or alternative forward-secure signing",
     "evidence": "Security proof and rotation tests",
     "source": "delivery-plan",
@@ -1515,7 +1515,7 @@
   {
     "id": "4.12",
     "workstream": "WS17",
-    "window": 4,
+    "window": 3,
     "title": "Adapt Hydra participant keys and snapshots",
     "evidence": "Head lifecycle and settlement tests",
     "source": "delivery-plan",
@@ -1525,7 +1525,7 @@
   {
     "id": "4.13",
     "workstream": "WS18",
-    "window": 4,
+    "window": 2,
     "title": "Review bridges and external signers",
     "evidence": "Interoperability risk assessment",
     "source": "delivery-plan",
@@ -1535,7 +1535,7 @@
   {
     "id": "4.14",
     "workstream": "WS08",
-    "window": 2,
+    "window": 1,
     "title": "Run adversarial network and partition tests on every testnet release, from the first Euler fork to code complete",
     "evidence": "Resilience report",
     "source": "delivery-plan",
@@ -1556,7 +1556,7 @@
   {
     "id": "N.02",
     "workstream": "WS08",
-    "window": 2,
+    "window": 1,
     "title": "Re-run the adversarial and partition scenarios against each testnet release (R1–R6) and compare with the simulation",
     "evidence": "Per-release resilience report",
     "source": "euler-plan",
@@ -1873,7 +1873,7 @@
   {
     "id": "F.08",
     "workstream": "WS23",
-    "window": 2,
+    "window": 1,
     "title": "Network specification: mini-protocol versions and size limits for Euler",
     "evidence": "Network spec published",
     "source": "euler-plan",
@@ -1883,7 +1883,7 @@
   {
     "id": "F.09",
     "workstream": "WS23",
-    "window": 3,
+    "window": 2,
     "title": "Spec/implementation sign-off before preprod: conformance passing, no open mismatches",
     "evidence": "Sign-off record",
     "source": "euler-plan",
@@ -1953,7 +1953,7 @@
   {
     "id": "E.01",
     "workstream": "WS21",
-    "window": 1,
+    "window": 0,
     "title": "Define the Euler era scope: which #1346/#1347 features ship in the Availability fork",
     "evidence": "Era scope decision record",
     "source": "euler-plan",
@@ -2074,7 +2074,7 @@
     "id": "E.19",
     "workstream": "WS21",
     "window": 2,
-    "title": "Drop real KES and VRF primitives and their exact sizes into the integration built on placeholders",
+    "title": "Drop the real VRF primitives and their exact sizes into the integration built on placeholders",
     "evidence": "Integration tests with real primitives, July",
     "source": "euler-plan",
     "sourceOwner": null,
@@ -2119,6 +2119,30 @@
     "source": "euler-plan",
     "sourceOwner": null,
     "cips": []
+  },
+  {
+    "id": "E.22",
+    "workstream": "WS01",
+    "window": 0,
+    "title": "Package the chosen PQ C library in the crypto overlay (pkg-config, Windows, musl and macOS builds) and write ML-DSA, SLH-DSA and hybrid DSIGN instances generic over the parameter set",
+    "evidence": "Instances building on every platform, generic DSIGN tests passing",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": [
+      1346
+    ]
+  },
+  {
+    "id": "E.23",
+    "workstream": "WS01",
+    "window": 0,
+    "title": "Build PQ KES as the sum composition over the ML-DSA DSIGN instance, with mlocked keys, KES tests and a header-size check",
+    "evidence": "Sum KES over ML-DSA passing KES and allocation tests; header size recorded",
+    "source": "euler-plan",
+    "sourceOwner": null,
+    "cips": [
+      1346
+    ]
   },
   {
     "id": "E.16",

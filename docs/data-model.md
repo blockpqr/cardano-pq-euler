@@ -29,4 +29,4 @@ Month offsets count from 1 January 2027: 0 is the start of January and 9 is the 
 
 ## Recomputing the plan
 
-`startMonth`, `endMonth`, `floatMonths` and `critical` are derived by a forward and backward pass over `dependsOn` and `durationMonths`, with research items fixed to finish by month 3 and KES/VRF by month 6. Float is measured against the mainnet fork (`MAIN`). After changing durations or dependencies, run `python3 scripts/schedule-plan.py` (`--check` reports without writing), then update the `window` of affected tasks.
+`startMonth`, `endMonth`, `floatMonths` and `critical` are derived by a forward and backward pass over `dependsOn` and `durationMonths`, with research items fixed to finish by month 3 and the VRF by month 6. Float is measured against the mainnet fork (`MAIN`). After changing durations or dependencies, run `python3 scripts/schedule-plan.py` (`--check` reports without writing), then update the `window` of affected tasks.
