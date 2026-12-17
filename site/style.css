@@ -67,11 +67,11 @@ a.stat:hover { border-color: var(--accent) }
 
 .track { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: grid; gap: 10px }
 .track-months { display: grid; grid-template-columns: repeat(12, 1fr); font: .72rem var(--mono); color: var(--muted); text-align: center; margin-right: 4% }
-.track-bar { position: relative; height: 6px; background: var(--line); border-radius: 3px; margin: 30px 6px 54px }
+.track-bar { position: relative; height: 6px; background: var(--line); border-radius: 3px; margin: 64px 6px 76px }
 .mile { position: absolute; top: 50%; transform: translate(-50%, -50%) }
 .mile i { display: block; width: 14px; height: 14px; background: var(--surface); border: 3px solid var(--accent); transform: rotate(45deg); border-radius: 2px }
 .mile.key i { background: var(--accent) }
-.mile b { position: absolute; left: 50%; transform: translateX(-50%); bottom: 20px; font: 600 .74rem var(--body); white-space: nowrap }
+.mile b { position: absolute; left: 50%; transform: translateX(-50%); bottom: 20px; font: 600 .74rem/1.25 var(--body); width: max-content; max-width: clamp(5.5rem, 10.5vw, 8.5rem); text-align: center }
 .mile.low b { bottom: auto; top: 20px }
 .track-list { display: none; list-style: none; padding: 0 }
 .track-list li { display: grid; grid-template-columns: 82px 1fr; gap: 10px; font-size: .9rem }

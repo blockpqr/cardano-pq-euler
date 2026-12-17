@@ -1,5 +1,5 @@
 {
-  "note": "Months are offsets from 1 January 2027 (0 = start of January, 9 = end of September). Computed for the default scenario: all PQ in Euler, research done by end of March except KES/VRF (end of June). Durations are estimates; recompute when they change.",
+  "note": "Months are offsets from 1 January 2027 (0 = start of January, 9 = end of September). Computed for the default scenario: all PQ in Euler, signature, hash and KES decisions by end of March, PQ VRF research by end of June. Durations are estimates; recompute when they change.",
   "codeCompleteTargetMonth": 9,
   "lanes": [
     {

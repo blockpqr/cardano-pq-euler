@@ -10,7 +10,7 @@ Everything a new contributor or a new Claude session needs to continue. Last upd
 
 ## The plan in one paragraph
 
-All post-quantum work ships in a new ledger era, **Euler**, entered by a hard fork from Dijkstra. Scaffolding starts January 2027; R1 forks public testnet into Euler by end of March; PQ VRF research completes end of June; code is complete end of September; preprod rehearsal in October; mainnet fork November 2027. Each node release puts the next feature on public testnet (R1–R9). Legacy keys keep working; anyone who wants PQ protection moves voluntarily. Operators are forced only if governance changes parameters: retiring Ed25519 for governance roles, or swapping block production to PQ. That may happen quickly if an attack looks viable, or never.
+All post-quantum work ships in a new ledger era, **Euler**, entered by a hard fork from Dijkstra. Scaffolding starts January 2027; R1 forks public testnet into Euler by end of March; PQ VRF research completes end of June; code is complete end of August (target end of September); preprod rehearsal in October; mainnet fork November 2027. Each node release puts the next feature on public testnet (R1–R9). Legacy keys keep working; anyone who wants PQ protection moves voluntarily. Operators are forced only if governance changes parameters: retiring Ed25519 for governance roles, or swapping block production to PQ. That may happen quickly if an attack looks viable, or never.
 
 ## Why it matters: the 2030 strategy
 

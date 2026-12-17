@@ -6,7 +6,7 @@ Live copy (with diagrams and comments): https://claude.ai/artifact/SNj8egBX6i7Xh
 
 ## Overview
 
-Cardano becomes post-quantum ready through one new ledger era, Euler, entered by a hard fork from Dijkstra in November 2027. Code is complete by the end of September 2027, and every node release in between ships the next feature to public testnet.
+Cardano becomes post-quantum ready through one new ledger era, Euler, entered by a hard fork from Dijkstra in November 2027. Code is complete by the end of August 2027 (target end of September), and every node release in between ships the next feature to public testnet.
 
 **Why it matters.** The Cardano 2030 strategy (approved by DReps on 19 January 2026) asks for "post-quantum–ready infrastructure" and names post-quantum readiness as objective I.2. It is also the precondition for the rest: without post-quantum safety, no industry will take Cardano seriously or build on it, and the strategy's TVL, transaction and active-user targets rest on institutions and enterprises doing exactly that. The full mapping is on the site's Strategy 2030 page (`site/data/strategy.json`).
 
@@ -163,7 +163,7 @@ These three teams carry Euler from the protocol to users, and keep the specifica
 
 ## Delivery
 
-*Chart (see live copy): Euler is code complete at the end of September and forks mainnet in November — 2027 plan by team.*
+*Chart (see live copy): Euler is code complete at the end of August (target end of September) and forks mainnet in November — 2027 plan by team.*
 
 Code is complete by the end of August, a month ahead of target. The critical path to the mainnet fork runs through the consensus proof review (April–September). Data services aren't a blocker: db-sync and gRPC release in step with node releases, and HTTP API providers and explorers integrate during the preprod rehearsal rather than gating it or ratification.
 

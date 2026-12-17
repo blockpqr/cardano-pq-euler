@@ -33,9 +33,9 @@ view data =
             [ div [ class "track-months" ]
                 (List.map (\n -> span [] [ text n ]) [ "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" ])
             , div [ class "track-bar" ]
-                (List.indexedMap milestone m.milestones)
+                (List.indexedMap milestone (List.sortBy .month m.milestones))
             , ol [ class "track-list" ]
-                (List.map (\ms -> li [] [ span [ class "mono" ] [ text (View.endOfMonth ms.month) ], text ms.label ]) m.milestones)
+                (List.map (\ms -> li [] [ span [ class "mono" ] [ text (View.endOfMonth ms.month) ], text ms.label ]) (List.sortBy .month m.milestones))
             ]
         , div [ class "stats" ]
             [ stat (String.fromInt (List.length data.workstreams)) "workstreams" Route.Heatmap
