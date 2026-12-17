@@ -130,7 +130,7 @@
         "coverage": "full"
       }
     ],
-    "cipNote": "#1346 proposed a separate PQ authorization certificate (index 19, pqAuthDeposit). The plan replaces it with authorized keys set through update-DRep and pool re-registration (or the CIP-0175 pool update certificate, if adopted) and two ledger maps. Native-script key conditions may accept PQ key hashes in the existing sig constructor, if the ledger matches the witness hash. #1347 and #1348 are later work."
+    "cipNote": "#1346 proposed a separate PQ authorization certificate (index 19, pqAuthDeposit). The plan replaces it with credential migration through update-DRep and pool re-registration (or the CIP-0175 pool update certificate, if adopted), which gives a new identifier; the only new ledger state is the pending migration. Native-script key conditions may accept PQ key hashes in the existing sig constructor, if the ledger matches the witness hash. #1347 and #1348 are later work."
   },
   {
     "id": "WS06",
@@ -225,7 +225,7 @@
         "coverage": "partial"
       }
     ],
-    "cipNote": "In the plan, pool re-registration (or the CIP-0175 pool update certificate, if adopted) sets a current cold credential (rotation, pool ID unchanged), a voting credential and a VRF key per block-production variant. Op certs are checked through the pool-ID → cold-key map. A parameter swaps every pool from classic to PQ KES/VRF at once; pools without a PQ VRF key leave the leader schedule until they register one. #1346 left KES, VRF and op certs to a consensus-layer CIP, which the plan drafts in Q1."
+    "cipNote": "In the plan, pool re-registration (or the CIP-0175 pool update certificate, if adopted) migrates the cold credential (the pool ID becomes the hash of the new key at an epoch boundary) and sets a voting credential and a VRF key per block-production variant. Op certs are checked against the pool ID in the stake snapshot, as today. A parameter swaps every pool from classic to PQ KES/VRF at once; pools without a PQ VRF key leave the leader schedule until they register one. #1346 left KES, VRF and op certs to a consensus-layer CIP, which the plan drafts in Q1."
   },
   {
     "id": "WS11",
@@ -496,7 +496,7 @@
     "ioWorkPackage": "WP2 SE",
     "minPQ": false,
     "addedInEulerPlan": true,
-    "description": "The specification side of Euler: the formal ledger specification (Agda) for the new era, certificate fields, state maps, PQ witness rules and the pulser filter; conformance tests generated from the spec and run against cardano-ledger; the published Euler CDDL with encoding vectors; the consensus spec for PQ KES/VRF header rules, op certs through the cold-key map and the block-production swap; network mini-protocol specs; and the consensus proof review. Spec work runs alongside implementation and is how Euler is audited: conformance tests run on every node release from R2, a spec/implementation mismatch blocks the release, and a spec/implementation sign-off closes it out before the preprod go/no-go. There is no standalone independent audit.",
+    "description": "The specification side of Euler: the formal ledger specification (Agda) for the new era, certificate fields, credential migration, PQ witness rules and the pulser filter; conformance tests generated from the spec and run against cardano-ledger; the published Euler CDDL with encoding vectors; the consensus spec for PQ KES/VRF header rules, op certs against the snapshot's pool ID and the block-production swap; network mini-protocol specs; and the consensus proof review. Spec work runs alongside implementation and is how Euler is audited: conformance tests run on every node release from R2, a spec/implementation mismatch blocks the release, and a spec/implementation sign-off closes it out before the preprod go/no-go. There is no standalone independent audit.",
     "cips": [],
     "cipNote": null
   },
@@ -516,7 +516,7 @@
     "ioWorkPackage": "WP3 PN",
     "minPQ": true,
     "addedInEulerPlan": true,
-    "description": "Euler is the era that carries all the PQ changes, and the Dijkstra → Euler hard fork is how they reach the chain. Ledger and consensus co-own it. Scaffolding starts in January 2027 and R1 forks public testnet into Euler by the end of March. The pool, DRep and CC certificate changes (cold-key map, rotation, voting credential) run February–April. Consensus integrates PQ KES, the VRF replacement and a protocol parameter that makes PQ block production mandatory after SPOs register PQ keys. Code is complete by the end of September and the mainnet fork is planned for November 2027.",
+    "description": "Euler is the era that carries all the PQ changes, and the Dijkstra → Euler hard fork is how they reach the chain. Ledger and consensus co-own it. Scaffolding starts in January 2027 and R1 forks public testnet into Euler by the end of March. The pool, DRep and CC certificate changes (credential migration, voting credential) run February–April. Consensus integrates PQ KES, the VRF replacement and a protocol parameter that makes PQ block production mandatory after SPOs register PQ keys. Code is complete by the end of August (target end of September) and the mainnet fork is planned for November 2027.",
     "cips": [
       {
         "pr": 1346,

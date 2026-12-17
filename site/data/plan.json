@@ -463,7 +463,7 @@
     {
       "id": "PRIMLIB",
       "lane": "cardano-base",
-      "label": "Package the PQ C library and write parameter-generic ML-DSA, SLH-DSA and hybrid DSIGN instances (before parameter sets are fixed)",
+      "label": "Package the PQ C library and write parameter-generic ML-DSA, SLH-DSA and hybrid DSIGN instances, plus Ed448 (before parameter sets are fixed)",
       "durationMonths": 2,
       "dependsOn": [],
       "refs": "E.22, 2.01",
@@ -484,7 +484,7 @@
     {
       "id": "PRIM",
       "lane": "cardano-base",
-      "label": "Fix parameter sets in cardano-base, test vectors and verification (ML-DSA, SLH-DSA, hybrid)",
+      "label": "Fix parameter sets in cardano-base, test vectors and verification (ML-DSA, SLH-DSA, hybrid, Ed448)",
       "durationMonths": 0.5,
       "dependsOn": [
         "SIG",
@@ -882,7 +882,7 @@
     {
       "id": "AUTH",
       "lane": "ledger",
-      "label": "Pool, DRep and CC authorized keys: cold-key map, rotation, voting credential, VRF per variant (pool update certificate optional)",
+      "label": "Pool and DRep credential migration (new identifier at an epoch boundary), CC credentials, pool voting credential, VRF per variant (pool update certificate optional)",
       "durationMonths": 3,
       "dependsOn": [
         "CRED"
@@ -1128,7 +1128,7 @@
       "label": "Consensus-layer CIP, drafted alongside research",
       "durationMonths": 3,
       "dependsOn": [],
-      "refs": "F.11 · #1346 dependency · KES, VRF, op certs, pool cold-key map",
+      "refs": "F.11 · #1346 dependency · KES, VRF, op certs against the snapshot's pool ID",
       "tasks": [
         "F.11"
       ],

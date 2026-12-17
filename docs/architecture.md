@@ -13,8 +13,8 @@ Cardano becomes post-quantum ready through one new ledger era, Euler, entered by
 **What Euler delivers**
 
 - PQ credentials and addresses, so anyone who wants to can move funds to post-quantum protection with an ordinary transaction.
-- Authorized keys for pools, DReps and the Constitutional Committee: algorithm-tagged credentials of any algorithm accepted for their role, set through existing certificates (pool re-registration, or a pool update certificate if CIP-0175 takes it) and two small ledger-state maps. Pools also gain cold-key rotation and a dedicated voting key.
-- Two block-production variants: classic and PQ (hash-based KES and a post-quantum VRF). Pools register a VRF key for each; a protocol parameter swaps every pool to PQ at once.
+- Credential migration for pools and DReps: a move to a credential of any algorithm accepted for the role, through existing certificates (pool re-registration or a pool update certificate if CIP-0175 takes it, update-DRep), which gives a new identifier. Constitutional Committee credentials move through the hot-key certificate and Update Committee actions. Pools also gain cold-key rotation and a dedicated voting key.
+- Two block-production variants: classic and PQ (PQ KES and a post-quantum VRF). Pools register a VRF key for each; a protocol parameter swaps every pool to PQ at once.
 - PQ Enabled by parameter change, not a protocol-version bump: governance can retire Ed25519 for governance roles in `acceptedAlgorithms`, and swap block production to PQ, separately or never. The pulser pauses pools and DReps without accepted keys.
 
 **What is later work**
@@ -57,7 +57,7 @@ Layers, top to bottom: Users and ecosystem → Data services (BlockPQR) → Node
 
 All post-quantum cryptography lives in cardano-base, behind the existing DSIGN, KES and VRF classes. Ledger and consensus only call it.
 
-- **Signatures, April 2027:** ML-DSA and SLH-DSA as DSIGN instances, plus a hybrid instance that pairs Ed25519 with a PQ scheme and verifies both halves. Wraps vetted constant-time implementations rather than new code. Parameter sets are a Q1 decision, recorded in the algorithm CIP.
+- **Signatures, April 2027:** ML-DSA and SLH-DSA as DSIGN instances, plus a hybrid instance that pairs Ed25519 with a PQ scheme and verifies both halves, and Ed448 as a classical option for holders who rotate, for every DSIGN role but not KES or the VRF (D24). Wraps vetted constant-time implementations rather than new code. Parameter sets are a Q1 decision, recorded in the algorithm CIP.
 - **Verification:** `verifySigDSIGN` for each scheme lives here too. The ledger never verifies signatures itself.
 - **KES, March–April 2027:** the existing sum composition over the ML-DSA instance (#1371: "Primitives exists"). The C library packaging and parameter-generic instances start in January, so PQ KES is real by mid-April.
 - **VRF, July 2027:** the PQ VRF, after research completes at the end of June. Integration builds against placeholder instances from April.
@@ -65,7 +65,7 @@ All post-quantum cryptography lives in cardano-base, behind the existing DSIGN, 
 
 | Use | Today | PQ candidate |
 | --- | --- | --- |
-| Transaction signature | Ed25519: 64 B sig, 32 B key | ML-DSA-44: 2,420 B sig, 1,312 B key · ML-DSA-65: 3,309 B, 1,952 B · SLH-DSA-128s: 7,856 B sig, 32 B key |
+| Transaction signature | Ed25519: 64 B sig, 32 B key | ML-DSA-44: 2,420 B sig, 1,312 B key · ML-DSA-65: 3,309 B, 1,952 B · SLH-DSA-128s: 7,856 B sig, 32 B key · Ed448 (classical): 114 B sig, 57 B key |
 | KES signature in header | Sum6KES: 448 B | Sum6KES over ML-DSA-44: about 5.3 KB |
 | VRF proof in header | about 80 B | Known at the end of June |
 | Cold-key signature on the operational certificate | 64 B | 2.4–7.9 KB |
@@ -74,7 +74,7 @@ PQ sizes are from FIPS 204 and 205; the KES range is an estimate until research 
 
 ## Ledger: the Euler era
 
-Euler adds no PQ-specific certificate types. Pool, DRep and CC credentials become authorized keys of any algorithm accepted for their role. Update-DRep and pool re-registration gain fields (or pools use the CIP-0175 update certificate, if adopted), ledger state gains two small maps, and the pulser gains one filter.
+Euler adds no PQ-specific certificate types. Pools and DReps migrate to credentials of any algorithm accepted for their role, which gives them a new identifier. Update-DRep and pool re-registration gain fields (or pools use the CIP-0175 update certificate, if adopted), ledger state gains a pending migration per pool or DRep, and the pulser gains one filter.
 
 **Euler era scaffold (January).** A new era in cardano-ledger with a Dijkstra → Euler state translation. R1 forks public testnet into this empty era by the end of March.
 
@@ -84,19 +84,19 @@ Euler adds no PQ-specific certificate types. Pool, DRep and CC credentials becom
 - Credentials keep a 28-byte key hash: Blake2b-224 over a domain tag, the algorithm ID and the key. Native-script `sig`, required signers, Plutus signatories and governance credentials accept PQ keys unchanged. Addresses for new credentials carry the algorithm ID under a new CIP-0019 header type, checked against the witness at spend time, so later eras can find funds by scheme. This replaced #1346's `[2, alg_ref, pq_keyhash]` constructor in the revision merged on 16 December 2026.
 - Witness-set key 9 for PQ witnesses, and the hybrid rule: both halves verify until the classical part is retired.
 
-**Certificates and state maps (February–April, about 3 months, on the critical path).**
+**Certificates and migration (February–April, about 3 months, on the critical path).**
 
 | Key | Mechanism | Ledger state |
 | --- | --- | --- |
-| Pool cold key | Re-registration with a new optional `cold_credential` field (or the pool update certificate, if adopted) sets an authorized key of any accepted algorithm. Signed by the current cold credential plus the new key. Immediate; pool ID unchanged; lost keys stay lost. | Pool ID → current cold credential |
-| Pool voting key | A `vote_credential` (key or script hash), set the same way, only by the cold credential | Pool ID → {cold, vote} |
+| Pool cold key | Re-registration with a new optional `cold_credential` field (or the pool update certificate, if adopted) migrates to a key of any accepted algorithm at the next epoch boundary. Signed by the current cold credential and the new key. The pool ID becomes the hash of the new key and delegations follow; lost keys stay lost. | Pending migration until the boundary |
+| Pool voting key | A `vote_credential` (key or script hash), set the same way, only by the cold credential, immediate | Pool state, carried over on migration |
 | Pool VRF key | One VRF key hash per block-production variant (classic, PQ), so pools register the PQ one before the swap | Pool parameters |
-| DRep | Update-DRep sets the DRep's authorized key, any accepted algorithm; new DReps can register PQ directly | DRep ID → authorized credential |
+| DRep | Update-DRep migrates to a credential of any accepted algorithm at the next epoch boundary; the DRep ID changes and delegations follow. New DReps can register PQ directly | Pending migration until the boundary |
 | CC hot | Existing hot-key authorization certificate pointing at a credential of any accepted algorithm | Committee state (existing) |
 | CC cold, key hash | Update Committee action replaces the credential | Committee state (existing) |
 | Payment key | Ordinary transaction to a PQ address | None |
 
-Rotation is signed by the current key plus a witness from the new key; there is no one-way rule, because security comes from governance retiring the old algorithm for the role. Until then, a compromised key is first-to-rotate-wins.
+A migration takes effect at the next epoch boundary, the cadence pool updates already follow, with no named epoch; a later change before then replaces it (latest change wins). At the boundary the ledger re-points delegations, carries over the deposit, metadata and pool hot credential, drops votes on open actions and removes the old identifier. A PQ or hybrid key can't be replaced by a classical one. Op certs are checked against the pool ID in the stake snapshot in use, as today, so consensus needs no map; an operator keeps the old cold key until older snapshots age out, and re-registers external services (Mithril, partner chains, CIP-0151) at the transition. Until a retirement, a forger of a legacy key can migrate it. In #1346 since 86d1379 (D25).
 
 The pool update certificate is proposed softly in CIP-0175, and nothing depends on it. It carries only the fields being changed. Key fields (cold credential, voting credential, VRF keys, relays, metadata) need only the cold credential; pledge, cost, margin, reward account and owners also need the owners. Key changes take effect immediately, economic ones at the next epoch boundary. Without it, re-registration carries the new fields.
 
@@ -129,7 +129,7 @@ Hashes stay the same size; fields that carry full keys, signatures or proofs gro
 - **How Euler encodes them:** algorithm-tagged byte strings with generous bounds. Exact sizes live in cardano-base per algorithm.
 - **Limits as parameters:** `maxTxSize`, `maxBlockBodySize` and `maxBlockHeaderSize` are set from the June benchmarks. Headers grow from under 1 KB to an estimated 6–12 KB, so `maxBlockHeaderSize` needs roughly a tenfold rise.
 - **Throughput:** at today's 90 KB block body, PQ witnesses cut capacity from about 203 to 8–11 transactions per block. The benchmarks decide whether to raise limits and how to reprice fees.
-- **Smaller headers:** the pool ID → cold-key map could store the full PQ cold key, so headers carry only the pool ID. That adds about 6 MB of ledger state for 3,000 pools.
+- **Smaller headers:** ledger state could store each pool's full PQ cold key, so headers carry only the pool ID. That adds about 6 MB of ledger state for 3,000 pools.
 
 ## Node & CLI, data services and formal specs
 
@@ -227,4 +227,4 @@ Four of the six lines in the draft of BlockPQR's 2027/8 budget proposal fund Eul
 - **CIP-0175 (PR #1373, open upstream):** hot credentials of any accepted algorithm, cold-credential rotation under the same Pool ID, and the pool update certificate as an optional extension; a companion CIP underneath #1346. Agreed in principle with its author; awaiting his review.
 - **#1347 (adamrusch/CIPs#7, open):** re-pointed at PQ Enabled, taking on the rotation deadline, the stake cutover, no new legacy outputs and the notice periods. **#1348 (adamrusch/CIPs#8, open):** status note, later work. Neither is targeted at Euler.
 - **#1371 (Research team):** a companion CIP underneath #1346, with the technical foundations of PQ migration; see `docs/cip-revisions.md` for where it agrees with the plan and what it changes.
-- **New in Q1:** an algorithm CIP (ML-DSA and SLH-DSA parameter sets) and a consensus-layer CIP (KES, VRF, operational certificates through the cold-key map with op cert reuse, block-production variants and the swap parameter), both as companion CIPs underneath #1346, alongside #1371.
+- **New in Q1:** an algorithm CIP (ML-DSA and SLH-DSA parameter sets, and Ed448) and a consensus-layer CIP (KES, VRF, operational certificates checked against the pool ID in the stake snapshot with op cert reuse, Ed448 op certs, block-production variants and the swap parameter), both as companion CIPs underneath #1346, alongside #1371.
