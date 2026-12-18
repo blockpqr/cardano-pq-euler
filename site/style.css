@@ -1,22 +1,13 @@
-/* Euler planning — one stylesheet. Colours are tokens with light and dark values. */
+/* Euler planning — one stylesheet. Dark only: colours are tokens on :root. */
 :root {
-  --bg: #f5f7f9; --surface: #ffffff; --fg: #16202a; --muted: #5a6575; --line: #dce2e9; --grid: #edf0f4; --tint: #eaf1fb;
-  --accent: #2f6fd0; --accent-ink: #1f4f99; --crit: #c2381f; --warn: #b8760f; --good: #1c8a6b;
-  --h0: #eef1f4; --h1: #fbe3b8; --h2: #f6b26b; --h3: #e0703a; --h4: #b8361e; --h5: #7d1d12; --h-light: #16202a; --h-dark: #fff6ee;
-  --ledger: #2f6fd0; --consensus: #8a4bc9; --network: #1c9a78; --performance: #4a55b5; --red-team: #9e2a2b; --research: #b4740f; --node-cli: #8a5a2b; --data-services: #a8457a; --formal-specs: #4f6b2a; --plutus: #c23b4a; --wallets: #c9561f; --hydra: #0a8ea0; --ecosystem: #7b8594;
+  --bg: #10151c; --surface: #171e27; --fg: #e6ebf1; --muted: #95a1b1; --line: #2a3441; --grid: #1c242e; --tint: #1b2a40;
+  --accent: #6aa1f2; --accent-ink: #9cc1f7; --crit: #ff7a5c; --warn: #e6b04a; --good: #45c9a2;
+  --h0: #1d252f; --h1: #4a3a1f; --h2: #8a5420; --h3: #c0602c; --h4: #e0703a; --h5: #ffa66b; --h-light: #e6ebf1; --h-dark: #10151c;
+  --ledger: #6aa1f2; --consensus: #b98af0; --network: #45c9a2; --performance: #9aa4f2; --red-team: #f28b82; --research: #e0a443; --node-cli: #d9a774; --data-services: #e48bbb; --formal-specs: #a9c97a; --plutus: #f07a86; --wallets: #f0915f; --hydra: #4cc8d8; --ecosystem: #8e98a7;
   --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
   --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #10151c; --surface: #171e27; --fg: #e6ebf1; --muted: #95a1b1; --line: #2a3441; --grid: #1c242e; --tint: #1b2a40;
-    --accent: #6aa1f2; --accent-ink: #9cc1f7; --crit: #ff7a5c; --warn: #e6b04a; --good: #45c9a2;
-    --h0: #1d252f; --h1: #4a3a1f; --h2: #8a5420; --h3: #c0602c; --h4: #e0703a; --h5: #ffa66b; --h-light: #e6ebf1; --h-dark: #10151c;
-    --ledger: #6aa1f2; --consensus: #b98af0; --network: #45c9a2; --performance: #9aa4f2; --red-team: #f28b82; --research: #e0a443; --node-cli: #d9a774; --data-services: #e48bbb; --formal-specs: #a9c97a; --plutus: #f07a86; --wallets: #f0915f; --hydra: #4cc8d8; --ecosystem: #8e98a7;
-    color-scheme: dark;
-  }
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box }
@@ -144,7 +135,7 @@ a.stat:hover { border-color: var(--accent) }
 @media (max-width: 900px) { .explore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px } }
 @media (max-width: 560px) { .explore-grid { grid-template-columns: 1fr } }
 @media (prefers-reduced-motion: reduce) { .explore-card, .explore-card:hover, .future-card, .future-step:hover .future-card { transition: none; transform: none } }
-.future { --ledger: #6aa1f2; --consensus: #b98af0; --network: #45c9a2; --wallets: #f0915f; --hydra: #4cc8d8; position: relative; display: grid; gap: 26px; margin-block: 20px 12px; padding: clamp(24px, 4vw, 44px); border-radius: 18px; color: #e6ebf1; background: radial-gradient(70% 90% at 100% 100%, color-mix(in srgb, #8a4bc9 40%, transparent), transparent 70%), radial-gradient(60% 80% at 0% 0%, color-mix(in srgb, #2f6fd0 35%, transparent), transparent 70%), #0f1620; overflow: hidden }
+.future { --ledger: #6aa1f2; --consensus: #b98af0; --network: #45c9a2; --wallets: #f0915f; --hydra: #4cc8d8; position: relative; display: grid; gap: 26px; margin-block: 20px 12px; padding: clamp(24px, 4vw, 44px); border-radius: 18px; color: #e6ebf1; background: radial-gradient(70% 90% at 100% 100%, color-mix(in srgb, #8a4bc9 40%, transparent), transparent 70%), radial-gradient(60% 80% at 0% 0%, color-mix(in srgb, #2f6fd0 35%, transparent), transparent 70%), #0f1620; overflow: hidden ; border: 1px solid rgba(255, 255, 255, .1) }
 .future .kicker { color: #c9dbff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18) }
 .future-head { display: grid; gap: 10px }
 .future-head h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 700; max-width: 24ch }
@@ -436,7 +427,7 @@ a.agreed-tile:hover { border-color: var(--good) }
 .consensus strong { font: 600 .66rem var(--mono); text-transform: uppercase; letter-spacing: .06em }
 .consensus.agreed strong { color: var(--good) } .consensus.open strong { color: var(--accent-ink) }
 .consensus strong::before { content: ""; display: inline-block; width: 14px; height: 3px; border-radius: 2px; background: currentColor; margin-right: 6px; vertical-align: middle }
-.input-block { display: grid; gap: 16px; padding: clamp(22px, 3.5vw, 34px); border-radius: 18px; color: #e6ebf1; background: radial-gradient(70% 90% at 100% 0%, rgba(28, 154, 120, .35), transparent 70%), radial-gradient(60% 80% at 0% 100%, rgba(47, 111, 208, .35), transparent 70%), #0f1620 }
+.input-block { display: grid; gap: 16px; padding: clamp(22px, 3.5vw, 34px); border-radius: 18px; color: #e6ebf1; background: radial-gradient(70% 90% at 100% 0%, rgba(28, 154, 120, .35), transparent 70%), radial-gradient(60% 80% at 0% 100%, rgba(47, 111, 208, .35), transparent 70%), #0f1620 ; border: 1px solid rgba(255, 255, 255, .1) }
 .input-block .kicker { color: #c9dbff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18) }
 .input-block h2 { color: #fff }
 .input-block .section-head p { color: #c3cdda }
@@ -466,7 +457,7 @@ a.input-way:hover { border-color: #45c9a2; transform: translateY(-2px) }
 .addon-note { font-size: .86rem; color: var(--muted) }
 .request-name { color: #fff; font-size: clamp(1.4rem, 3vw, 1.9rem) }
 .request-basis { justify-self: start; font: 600 .7rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #fff; border-left: 3px solid #b98af0; padding-left: 8px }
-.request { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 20px 32px; padding: clamp(22px, 3.5vw, 36px); border-radius: 18px; color: #e6ebf1; background: radial-gradient(70% 90% at 100% 0%, rgba(138, 75, 201, .35), transparent 70%), radial-gradient(60% 80% at 0% 100%, rgba(28, 154, 120, .3), transparent 70%), #0f1620 }
+.request { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 20px 32px; padding: clamp(22px, 3.5vw, 36px); border-radius: 18px; color: #e6ebf1; background: radial-gradient(70% 90% at 100% 0%, rgba(138, 75, 201, .35), transparent 70%), radial-gradient(60% 80% at 0% 100%, rgba(28, 154, 120, .3), transparent 70%), #0f1620 ; border: 1px solid rgba(255, 255, 255, .1) }
 .request .kicker { color: #c9dbff; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18) }
 .request .muted { color: #a9b5c6 }
 .request-total { display: grid; gap: 10px; align-content: start }
