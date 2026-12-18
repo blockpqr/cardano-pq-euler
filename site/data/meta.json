@@ -1,24 +1,113 @@
 {
-  "title": "Euler",
-  "tagline": "Cardano's post-quantum upgrade",
+  "title": "Cardano Post‑Quantum Readiness",
+  "kicker": "Cardano's first response to the quantum threat",
+  "headline": "Quantum computers and AI-driven cryptanalysis threaten the signatures Cardano relies on. Euler gives every account a post-quantum key and makes Cardano's cryptography agile, so the next threat is a parameter change, not a rebuild.",
+  "reassure": "Most ada holders don't need to do anything today. Existing keys keep working, and moving to a post-quantum key will be an ordinary transaction from your own wallet.",
   "asOf": "2026-12-17",
   "status": "Planning basis — proposed work, not official Cardano commitments.",
-  "summary": "Cardano becomes post-quantum ready through one new ledger era, Euler, entered by a hard fork from Dijkstra. Euler is code complete at the end of August 2027 (target end of September) and forks mainnet in November 2027. Every node release in between puts the next feature on public testnet. Legacy keys keep working; anyone who wants post-quantum protection can move to it, and governance can switch block production and voting to post-quantum keys by parameter change when the threat calls for it.",
+  "summary": "One new ledger era, Euler, entered by a hard fork from Dijkstra. Every node release in 2027 puts the next feature on public testnet, so each step is tested in the open before mainnet.",
   "milestones": [
-    { "label": "Euler on public testnet (R1)", "month": 3 },
-    { "label": "PQ VRF research complete", "month": 6 },
-    { "label": "First PQ spend and key migration (R2, R3)", "month": 5 },
-    { "label": "PQ block production on testnet (R5)", "month": 7 },
-    { "label": "Code complete", "month": 8, "key": true },
-    { "label": "Preprod rehearsal (R9)", "month": 10 },
+    { "label": "PQ workshop, Edinburgh", "month": 0.87, "date": "26–28 Jan 2027" },
+    { "label": "Euler on public testnet (R1)", "month": 3, "key": true },
+    { "label": "First post-quantum transaction (R2)", "month": 4 },
+    { "label": "Post-quantum keys for pools and DReps (R3)", "month": 5 },
+    { "label": "Public load test; PQ VRF research complete (R4)", "month": 6 },
+    { "label": "Blocks produced with post-quantum keys (R5)", "month": 7 },
+    { "label": "Code complete", "month": 8, "key": true, "date": "Aug 2027 (target Sep)" },
+    { "label": "Post-quantum leader election (R6)", "month": 9 },
+    { "label": "Governance switch and preprod rehearsals (R7, R9)", "month": 10 },
     { "label": "Mainnet Dijkstra → Euler fork", "month": 11, "key": true }
   ],
+  "quarters": [
+    { "label": "Q1", "range": "Jan – Mar", "theme": "Build and open the testnet" },
+    { "label": "Q2", "range": "Apr – Jun", "theme": "Post-quantum keys in use" },
+    { "label": "Q3", "range": "Jul – Sep", "theme": "Block production and code complete" },
+    { "label": "Q4", "range": "Oct – Dec", "theme": "Rehearse and fork mainnet" }
+  ],
+  "stages": [
+    { "label": "Plan", "month": -12, "when": "2026" },
+    { "label": "Build", "month": 0, "when": "From Jan 2027" },
+    { "label": "Public testnet", "month": 3, "when": "From Mar 2027" },
+    { "label": "Code complete", "month": 8, "when": "Aug 2027" },
+    { "label": "Mainnet", "month": 11, "when": "Nov 2027" }
+  ],
+  "wire": [
+    {
+      "pill": "Next · Jan 2027", "title": "PQ workshop, Edinburgh", "meta": "26–28 January 2027 · Cardano is hosting",
+      "points": [
+        "Teams working on Euler meet to settle the Q1 design decisions.",
+        "Algorithm parameter sets, the hash and the hybrid construction for the algorithm CIP.",
+        "The consensus-layer CIP: post-quantum KES, operational certificates and Ed448 cold keys."
+      ],
+      "link": { "label": "See the plan", "href": "#/plan" }
+    },
+    {
+      "pill": "Decided", "title": "Key moves", "meta": "Pools, DReps and the committee",
+      "points": [
+        "A pool or DRep that moves to a new key gets a new identifier: the pool ID is the hash of the new cold key.",
+        "The move takes effect at the next epoch boundary. If you change it again before then, the latest change wins.",
+        "Delegations follow automatically. Votes on open governance actions are dropped and can be cast again."
+      ],
+      "link": { "label": "How each key moves", "href": "#/design" }
+    },
+    {
+      "pill": "Decided", "title": "A choice of schemes", "meta": "Two post-quantum families, hybrids and a classical option",
+      "points": [
+        "ML-DSA (lattice-based) and SLH-DSA (hash-based): two NIST standards built on different mathematics.",
+        "Ed25519 hybrids, where both halves must verify.",
+        "Ed448 as a stronger classical option, for holders who want more margin before moving to post-quantum keys."
+      ],
+      "link": { "label": "Design and decisions", "href": "#/design" }
+    },
+    {
+      "pill": "Decided", "title": "Crypto agility", "meta": "Ready for the next threat, not just this one",
+      "points": [
+        "Every key and address identifies its scheme.",
+        "A governance parameter sets which schemes each role accepts, so retiring a weak scheme is a vote, not a hard fork.",
+        "Adding a scheme is a short companion CIP and a hard fork, with no change to the surrounding rules."
+      ],
+      "link": { "label": "Design and decisions", "href": "#/design" }
+    },
+    {
+      "pill": "Next · Mar 2027", "title": "Euler on public testnet", "meta": "Release R1",
+      "points": [
+        "Public testnet forks into Euler, and every node release after that adds the next feature.",
+        "April: the first post-quantum transaction. May: post-quantum keys for pools and DReps.",
+        "July: blocks produced with post-quantum keys."
+      ],
+      "link": { "label": "What each release shows", "href": "#/plan" }
+    },
+    {
+      "pill": "For holders", "title": "Your funds and your keys", "meta": "Nothing to do today",
+      "points": [
+        "Your funds are safe where they are, and legacy keys keep working after the fork.",
+        "Ignore anyone asking you to “migrate” or “register” your keys.",
+        "Moving to a post-quantum key will be an ordinary transaction you make from your own wallet."
+      ]
+    },
+    {
+      "pill": "For pools and DReps", "title": "Moving your keys", "meta": "On public testnet from May 2027",
+      "points": [
+        "Move cold keys and DRep credentials with the certificates you already use.",
+        "Delegations follow your new identifier automatically.",
+        "Re-register external services, such as Mithril, partner chains and CIP-0151 keys, at the switch."
+      ],
+      "link": { "label": "How each key moves", "href": "#/design" }
+    },
+    {
+      "pill": "Track record", "title": "Cardano has done this before", "meta": "Every hard fork since Shelley",
+      "points": [
+        "The engineers carrying Euler have shipped every Cardano hard fork since Shelley, through Alonzo, Chang and Plomin.",
+        "Each one changed the ledger without stopping the chain.",
+        "Those forks changed the engine. Euler changes the locks."
+      ]
+    }
+  ],
   "later": [
-    "Retiring Ed25519 for payments, recovery proofs and freezing legacy funds (CIP #1347)",
-    "Unclaimed property and native assets to the Treasury (CIP #1348); needs a multi-asset treasury",
-    "PQ certificates for Peras/Leios (replacing consensus BLS) and Mithril, in the later era that implements #1347",
-    "Migrating native minting policies to PQ while keeping their policy IDs (#1371)",
-    "Multi-asset treasury (CPS-23) and CIP-159 Part 2 multi-asset accounts: out of the plan for now",
-    "Deadlines for registering PQ keys, forced migration of payment and stake keys (Stake Cutover), blocking legacy addresses from receiving funds (CIP #1347)"
+    { "tag": "Next hard fork", "ref": "CIP #1347", "title": "Retire Ed25519", "text": "The old keys stop signing. Registration deadlines, the last keys move over, and funds left under Ed25519 can be recovered." },
+    { "tag": "Next hard fork", "ref": "#1371", "title": "Every token goes post-quantum", "text": "Minting policies move to post-quantum keys and keep their policy IDs, so nothing about a token changes for its holders." },
+    { "tag": "Next hard fork", "ref": "CIP #1348", "title": "Unclaimed funds to the Treasury", "text": "Ada and native assets nobody claims go to the Treasury instead of sitting exposed. Needs a multi-asset treasury." },
+    { "tag": "Later era", "ref": "Peras · Leios · Mithril", "title": "Post-quantum consensus", "text": "Consensus certificates move off BLS, and Mithril gains post-quantum certification. The whole chain, not just its keys." },
+    { "tag": "To be agreed", "ref": "CPS-23 · CIP-159 Part 2", "title": "Native assets in every account", "text": "A multi-asset treasury, and reward accounts that hold native assets as well as ada. Scope and priority set with the community." }
   ]
 }

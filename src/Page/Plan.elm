@@ -30,36 +30,36 @@ view data =
     div []
         [ View.pageHeader "Plan"
             "2027 delivery plan"
-            [ p [ class "lede" ] [ text "Euler scaffolding starts in January, public testnet forks into Euler by the end of March, the code is complete by the end of September and mainnet forks in November 2027." ]
+            [ p [ class "lede" ] [ text "Euler scaffolding starts in January, public testnet forks into Euler by the end of March, the code is complete by the end of August (target end of September) and mainnet forks in November 2027." ]
             , p [ class "muted" ] [ text data.plan.note ]
             ]
-        , View.section "Testnet release train"
-            [ p [] [ text "Every node release puts the next Euler feature on public testnet and shows it working." ]
-            , div [ class "tablebox" ]
-                [ table []
-                    [ thead [] [ tr [] [ th [] [ text "Release" ], th [] [ text "On testnet by" ], th [] [ text "What it shows" ], th [] [ text "Teams" ], th [] [ text "Evidence" ] ] ]
-                    , tbody []
-                        (List.map
-                            (\r ->
-                                tr [ classList [ ( "later", r.status == "later" ) ] ]
-                                    [ td [ class "mono" ] [ text r.id ]
-                                    , td [ class "nowrap" ] [ text (Maybe.withDefault "later work" (Maybe.map (\m -> "end of " ++ View.endOfMonth m) r.dueMonth)) ]
-                                    , td [] [ strong [] [ text r.title ], br [] [], text r.shows ]
-                                    , td [] [ View.teamChips data r.teams ]
-                                    , td [ class "muted" ] [ text r.evidence ]
-                                    ]
-                            )
-                            data.releases
-                        )
+        , Html.section [ class "block" ]
+            [ div [ class "section-head" ]
+                [ span [ class "kicker" ] [ text "Release train" ]
+                , h2 [] [ text "Every release puts the next feature on public testnet." ]
+                ]
+            , ol [ class "train" ] (List.map (releaseCard data) data.releases)
+            ]
+        , Html.section [ class "block" ]
+            [ div [ class "section-head" ]
+                [ span [ class "kicker" ] [ text "Plan by team" ]
+                , h2 [] [ text "Who does what, month by month." ]
+                , div [ class "gantt-legend" ]
+                    [ span [] [ Html.i [ class "lg-bar" ] [], text "Planned work" ]
+                    , span [] [ Html.i [ class "lg-bar crit" ] [], text "Critical path" ]
+                    , span [] [ Html.i [ class "lg-ms" ] [], text "Milestone" ]
+                    , span [] [ Html.i [ class "lg-target" ] [], text "Code-complete target" ]
                     ]
                 ]
+            , div [ class "lanes" ] (List.map (laneBlock data scheduled) data.plan.lanes)
             ]
-        , View.section "Plan by team"
-            [ p [] [ text "Bars run from the earliest start to the earliest finish. Outlined bars are on the critical path; the dashed line is the end-of-September code-complete target." ]
-            , div [] (List.map (laneBlock data scheduled) data.plan.lanes)
+        , Html.section [ class "block" ]
+            [ div [ class "section-head" ]
+                [ span [ class "kicker" ] [ text "Later work" ]
+                , h2 [] [ text "After the Euler fork." ]
+                ]
+            , ul [ class "later-list" ] (List.map (\i -> li [] [ strong [] [ text i.label ], span [ class "mono" ] [ text i.refs ] ]) later)
             ]
-        , View.section "Later work"
-            [ ul [] (List.map (\i -> li [] [ text i.label, span [ class "muted" ] [ text (" · " ++ i.refs) ] ]) later) ]
         ]
 
 
@@ -73,10 +73,40 @@ laneBlock data items lane =
         text ""
 
     else
-        div [ class "lane" ]
-            [ h3 [] [ text lane.name, span [ class "muted" ] [ text (" · " ++ lane.summary) ] ]
+        div [ class "lane", attribute "style" ("--c: var(--" ++ lane.id ++ ", var(--accent))") ]
+            [ div [ class "lane-head" ]
+                [ span [ class "lane-dot" ] []
+                , h3 [] [ text lane.name ]
+                , span [ class "lane-sum" ] [ text lane.summary ]
+                , span [ class "lane-n" ] [ text (String.fromInt (List.length mine) ++ " items") ]
+                ]
             , gantt data mine
             ]
+
+
+{-| A release as a card, coloured by the 2027 window it lands in.
+-}
+releaseCard : Data -> Data.Release -> Html msg
+releaseCard data r =
+    let
+        window =
+            case r.dueMonth of
+                Just m ->
+                    (ceiling m - 1) // 3
+
+                Nothing ->
+                    4
+    in
+    li [ classList [ ( "train-card w" ++ String.fromInt window, True ), ( "later", r.status == "later" ) ] ]
+        [ div [ class "train-top" ]
+            [ span [ class "train-id" ] [ text r.id ]
+            , span [ class "train-when" ] [ text (Maybe.withDefault "Later work" (Maybe.map (\m -> "End of " ++ View.endOfMonth m) r.dueMonth)) ]
+            ]
+        , h3 [] [ text r.title ]
+        , p [] [ text r.shows ]
+        , View.teamChips data r.teams
+        , p [ class "train-ev" ] [ span [] [ text "Evidence" ], text r.evidence ]
+        ]
 
 
 {-| A compact gantt of plan items on a January 2027 – February 2028 axis.
@@ -92,8 +122,8 @@ gantt data items =
             (span [ class "gantt-label" ] []
                 :: [ div [ class "gantt-track" ]
                         (List.map
-                            (\m -> span [ class "tick", style "left" (pct (toFloat m)) ] [ text (View.startOfMonth (toFloat m) |> String.left 3) ])
-                            (List.range 0 13)
+                                (\m -> span [ class "tick", style "left" (pct (toFloat m)) ] [ text (View.startOfMonth (toFloat m) |> String.left 3) ])
+                                (List.range 0 13)
                         )
                    ]
             )

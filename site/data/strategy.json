@@ -23,8 +23,7 @@
       "fit": "core",
       "euler": "All PQ work ships in the Euler era. The November 2027 fork makes PQ credentials, addresses and witnesses available to everyone; DReps, SPOs and the CC can move to PQ keys through existing certificates; Euler carries PQ KES and VRF as a second block-production variant. Governance can retire Ed25519 for governance roles and swap block production to PQ by parameter change, quickly if an attack looks viable.",
       "workstreams": ["WS01", "WS02", "WS04", "WS05", "WS09", "WS10", "WS13", "WS21"],
-      "planItems": ["SIG", "PRIM", "CRED", "WIT", "AUTH", "KESINT", "VRFINT", "PROTO", "MAIN"],
-      "lineItems": ["P1.1", "P1.2", "P1.3", "P2.1", "P2.3"]
+      "planItems": ["SIG", "PRIM", "CRED", "WIT", "AUTH", "KESINT", "VRFINT", "PROTO", "MAIN"]
     },
     {
       "area": "A.1", "pillar": "Adoption & Utility", "group": "High-Value Verticals",
@@ -33,8 +32,7 @@
       "fit": "enables",
       "euler": "No industry builds on a chain without a credible post-quantum path. Euler lets every holder secure funds with an ordinary transaction, gives DeFi contracts PQ verification built-ins and a vulnerable-script inventory to migrate against, and gives institutions a dated plan to point their risk reviews at.",
       "workstreams": ["WS05", "WS14", "WS03"],
-      "planItems": ["WIT", "PLUTUS", "PLUTUSCTX", "SCRIPTS"],
-      "lineItems": ["P1.2"]
+      "planItems": ["WIT", "PLUTUS", "PLUTUSCTX", "SCRIPTS"]
     },
     {
       "area": "A.2", "pillar": "Adoption & Utility", "group": "Experience (Business & Consumer)",
@@ -43,8 +41,7 @@
       "fit": "direct",
       "euler": "NIST-standard signatures (ML-DSA, FIPS 204; SLH-DSA, FIPS 205) checked against the published known-answer vectors, and audit as we go: the formal ledger spec is written alongside the code and conformance tests run on every release. That is the formal-methods-backed assurance procurement asks for.",
       "workstreams": ["WS01", "WS23"],
-      "planItems": ["SIG", "ALGCIP", "PRIMCHK", "CONF", "SIGNOFF"],
-      "lineItems": ["P2.1", "P4.1", "P4.3"]
+      "planItems": ["SIG", "ALGCIP", "PRIMCHK", "CONF", "SIGNOFF"]
     },
     {
       "area": "I.2", "pillar": "Infrastructure & Research Excellence", "group": "Security & Resilience",
@@ -53,8 +50,7 @@
       "fit": "direct",
       "euler": "The Euler CDDL with encoding vectors, the formal ledger and consensus specs, and conformance tests generated from the spec give any second client something precise to conform to for the new era.",
       "workstreams": ["WS23", "WS02"],
-      "planItems": ["SPECERA", "CDDLSPEC", "SPECCONS", "CONF", "SIGNOFF"],
-      "lineItems": ["P4.1", "P4.2"]
+      "planItems": ["SPECERA", "CDDLSPEC", "SPECCONS", "CONF", "SIGNOFF"]
     },
     {
       "area": "I.2", "pillar": "Infrastructure & Research Excellence", "group": "Security & Resilience",
@@ -63,18 +59,16 @@
       "fit": "direct",
       "euler": "Threat model and exposure map, a canary network with break detection, PQ checkpoint attestations, an emergency plan rehearsed in 2027, and adversarial and partition tests on every testnet release. The governance switches let Cardano respond to an attack without waiting for a hard fork.",
       "workstreams": ["WS20", "WS08"],
-      "planItems": ["THREAT", "CANARY", "CKPT", "EPLAN", "ADVERSARIAL"],
-      "lineItems": ["P1.4"]
+      "planItems": ["THREAT", "CANARY", "CKPT", "EPLAN", "ADVERSARIAL"]
     },
     {
       "area": "A.3", "pillar": "Adoption & Utility", "group": "Developer Experience",
       "title": "Open-source incentives",
       "aim": "Incentivize the maintenance of core Cardano SDKs, frameworks, and infrastructure in line with open-source best practices.",
       "fit": "direct",
-      "euler": "Maintenance and Security is the theme of BlockPQR's whole proposal: cardano-ledger, cardano-api and cardano-cli, node queries, db-sync, gRPC, Ogmios and Kupo, HTTP APIs and the formal spec, all carried into the Euler era.",
+      "euler": "Euler carries cardano-ledger, cardano-api and cardano-cli, node queries, db-sync, gRPC, Ogmios and Kupo, HTTP APIs and the formal spec into the new era.",
       "workstreams": ["WS05", "WS22", "WS23", "WS24"],
-      "planItems": ["CLI", "LSQ", "INDEX", "GRPC", "APIS"],
-      "lineItems": ["P3.2", "P3.3"]
+      "planItems": ["CLI", "LSQ", "INDEX", "GRPC", "APIS"]
     },
     {
       "area": "G.1", "pillar": "Governance", "group": "Incentivized & Accessible Governance",
@@ -83,8 +77,7 @@
       "fit": "direct",
       "euler": "DReps, SPOs and CC members vote with keys of their choice, PQ included. Pools get a dedicated voting key (CIP-0175), so the cold key stays offline. CLI flows for PQ governance keys, explorers that show them, and a readiness dashboard before governance retires Ed25519.",
       "workstreams": ["WS13", "WS10", "WS24", "WS22"],
-      "planItems": ["AUTH", "CLIPQ", "READY", "EXPL"],
-      "lineItems": ["P1.1", "P3.3"]
+      "planItems": ["AUTH", "CLIPQ", "READY", "EXPL"]
     },
     {
       "area": "A.2", "pillar": "Adoption & Utility", "group": "Experience (Business & Consumer)",
@@ -93,8 +86,7 @@
       "fit": "supports",
       "euler": "PQ keys derive from the existing seed, so moving to PQ needn't mean a new backup. Migration UX and APIs are worked out with wallet vendors so the move is a prompt, not a project.",
       "workstreams": ["WS03"],
-      "planItems": ["WALLET", "WUX"],
-      "lineItems": ["P3.1"]
+      "planItems": ["WALLET", "WUX"]
     },
     {
       "area": "A.3", "pillar": "Adoption & Utility", "group": "Developer Experience",
@@ -103,8 +95,7 @@
       "fit": "supports",
       "euler": "NIST-standard algorithms that other chains, HSMs and hardware wallets are adopting, behind algorithm-tagged credentials that can follow future standards without a new address format.",
       "workstreams": ["WS01", "WS02"],
-      "planItems": ["SIG", "ALGCIP", "CRED"],
-      "lineItems": ["P2.1"]
+      "planItems": ["SIG", "ALGCIP", "CRED"]
     },
     {
       "area": "I.1", "pillar": "Infrastructure & Research Excellence", "group": "Scalability & Interoperability",
@@ -113,8 +104,7 @@
       "fit": "supports",
       "euler": "PQ signatures are larger, so Euler protects capacity rather than adding it: early io-sim simulation of verification and propagation, benchmarks, and fee and size parameters set from them. Because PQ use is voluntary and block production stays classic until governance swaps, the cost lands only when it's needed.",
       "workstreams": ["WS04", "WS07", "WS08"],
-      "planItems": ["NETSIM", "BENCH", "FEES"],
-      "lineItems": ["P2.2"]
+      "planItems": ["NETSIM", "BENCH", "FEES"]
     },
     {
       "area": "I.1", "pillar": "Infrastructure & Research Excellence", "group": "Scalability & Interoperability",
@@ -123,8 +113,7 @@
       "fit": "supports",
       "euler": "BlockPQR's Hydra team moves Hydra participant and snapshot signatures to PQ and plans the migration of open heads, so L2 activity settles to a PQ-ready L1.",
       "workstreams": ["WS17"],
-      "planItems": ["HYDRA"],
-      "lineItems": []
+      "planItems": ["HYDRA"]
     },
     {
       "area": "I.1", "pillar": "Infrastructure & Research Excellence", "group": "Scalability & Interoperability",
@@ -133,18 +122,16 @@
       "fit": "supports",
       "euler": "An inventory of bridge and partner-chain trust assumptions, and migrating their signers and proofs, carried by ecosystem partners.",
       "workstreams": ["WS18"],
-      "planItems": ["BRIDGES"],
-      "lineItems": []
+      "planItems": ["BRIDGES"]
     },
     {
       "area": "E.2", "pillar": "Ecosystem Sustainability & Resilience", "group": "SPO Incentives",
       "title": "Decentralization target",
       "aim": "Keep k-parameter / pool distribution such that >500 independent pools produce ≥95% of blocks.",
       "fit": "supports",
-      "euler": "Pool cold-key rotation under the same pool ID (also fixing pool sales), and a pulser that pauses pools without accepted keys instead of removing them, so a slow operator doesn't lose its pool. SPOs carry PQ block-production costs only once governance swaps.",
+      "euler": "Pool cold-key migration with delegations carried to the new pool ID (also fixing pool sales), and a pulser that pauses pools without accepted keys instead of removing them, so a slow operator doesn't lose its pool. SPOs carry PQ block-production costs only once governance swaps.",
       "workstreams": ["WS10", "WS21"],
-      "planItems": ["AUTH", "PULSER", "SPOTOOL"],
-      "lineItems": ["P3.3"]
+      "planItems": ["AUTH", "PULSER", "SPOTOOL"]
     },
     {
       "area": "I.1", "pillar": "Infrastructure & Research Excellence", "group": "Scalability & Interoperability",
@@ -153,8 +140,7 @@
       "fit": "later",
       "euler": "The recovery-proof system (a ZK proof of the seed for unmoved legacy funds) is later work with #1347.",
       "workstreams": ["WS20"],
-      "planItems": ["ZK", "RECCIP"],
-      "lineItems": []
+      "planItems": ["ZK", "RECCIP"]
     },
     {
       "area": "E.1", "pillar": "Ecosystem Sustainability & Resilience", "group": "Financial Stewardship & Tokenomics",
@@ -163,8 +149,7 @@
       "fit": "later",
       "euler": "Out of the plan for now: neither CIP-159 Part 2 multi-asset accounts nor the multi-asset treasury (CPS-23) is in Euler. Unclaimed property (#1348) waits on the treasury.",
       "workstreams": [],
-      "planItems": [],
-      "lineItems": []
+      "planItems": []
     }
   ],
   "kpis": [

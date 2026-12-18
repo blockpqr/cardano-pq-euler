@@ -6,7 +6,7 @@ module Page.Work exposing (Filters, Handlers, emptyFilters, view)
 import Data exposing (Data, Ownership(..), WorkTask, Workstream)
 import Html exposing (..)
 import Html.Attributes exposing (..)
-import Html.Events exposing (onInput)
+import Html.Events exposing (onClick, onInput)
 import Route
 import View
 
@@ -61,6 +61,7 @@ view h f data =
         [ View.pageHeader "Book of work"
             "Everything Euler needs"
             [ p [ class "lede" ] [ text ("Every task across the " ++ String.fromInt (List.length data.workstreams) ++ " workstreams, with its 2027 window and the evidence that closes it. Tasks come from the PQ programme workbook, the delivery plan and the Euler plan.") ] ]
+        , windowStrip h f data
         , div [ class "filters" ]
             [ label []
                 [ text "Team"
@@ -78,16 +79,85 @@ view h f data =
                 ]
             , p [ class "muted count" ] [ text (String.fromInt shown ++ " of " ++ String.fromInt (List.length data.tasks) ++ " tasks") ]
             ]
-        , div [] (List.map (workstreamBlock data f) groups)
+        , div [ class "ws-list" ] (List.map (workstreamBlock data f) groups)
         ]
+
+
+{-| Tasks per 2027 window as clickable tiles; clicking one filters to it, clicking it again clears.
+-}
+windowStrip : Handlers msg -> Filters -> Data -> Html msg
+windowStrip h f data =
+    let
+        total =
+            Basics.max 1 (List.length data.tasks)
+
+        tile w =
+            let
+                n =
+                    List.length (List.filter (\t -> t.window == w.id) data.tasks)
+
+                id =
+                    String.fromInt w.id
+
+                active =
+                    f.window == id
+            in
+            button
+                [ type_ "button"
+                , classList [ ( "wtile w" ++ id, True ), ( "active", active ), ( "dim", f.window /= "" && not active ) ]
+                , onClick
+                    (h.onWindow
+                        (if active then
+                            ""
+
+                         else
+                            id
+                        )
+                    )
+                , attribute "aria-pressed" (if active then "true" else "false")
+                , title w.summary
+                ]
+                [ span [ class "wtile-label" ] [ text w.label ]
+                , span [ class "wtile-n" ] [ text (String.fromInt n) ]
+                , span [ class "wtile-range" ] [ text (w.range ++ " · " ++ String.fromInt (round (toFloat n / toFloat total * 100)) ++ "%") ]
+                , span [ class "wtile-bar" ] [ Html.i [ style "width" (String.fromFloat (toFloat n / toFloat total * 100) ++ "%") ] [] ]
+                ]
+    in
+    div [ class "wstrip", attribute "aria-label" "Tasks by window" ] (List.map tile data.windows)
+
+
+{-| A workstream's tasks split by window, as one stacked bar.
+-}
+mix : List WorkTask -> Html msg
+mix tasks =
+    let
+        total =
+            Basics.max 1 (List.length tasks)
+    in
+    span [ class "mix", attribute "aria-hidden" "true" ]
+        (List.map
+            (\w ->
+                let
+                    n =
+                        List.length (List.filter (\t -> t.window == w) tasks)
+                in
+                if n == 0 then
+                    text ""
+
+                else
+                    Html.i [ class ("w" ++ String.fromInt w), style "flex" (String.fromInt n) ] []
+            )
+            (List.range 0 4)
+        )
 
 
 workstreamBlock : Data -> Filters -> ( Workstream, List WorkTask ) -> Html msg
 workstreamBlock data f ( ws, tasks ) =
-    Html.section [ class "ws-block" ]
+    Html.section [ class ("ws-block impact-edge-" ++ String.toLower ws.impact) ]
         [ div [ class "ws-head" ]
-            [ h2 []
-                [ a [ Route.href (Route.Workstream ws.id Nothing) ] [ span [ class "mono muted" ] [ text ws.id ], text (" " ++ ws.name) ] ]
+            [ a [ class "ws-id", Route.href (Route.Workstream ws.id Nothing) ] [ text ws.id ]
+            , h2 []
+                [ a [ Route.href (Route.Workstream ws.id Nothing) ] [ text ws.name ] ]
             , View.impactPill ws.impact
             , if f.team /= "" then
                 span [ class "muted" ]
@@ -107,7 +177,11 @@ workstreamBlock data f ( ws, tasks ) =
               else
                 text ""
             ]
-        , p [ class "muted" ] [ text ws.summary ]
+        , div [ class "ws-meta" ]
+            [ p [ class "muted" ] [ text ws.summary ]
+            , span [ class "ws-count" ] [ strong [] [ text (String.fromInt (List.length tasks)) ], text " tasks" ]
+            , mix tasks
+            ]
         , View.teamChips data
             (List.map Tuple.first
                 (List.sortBy

@@ -4,7 +4,6 @@
     "code": "L",
     "name": "Ledger",
     "carriedBy": "BlockPQR",
-    "inBudget": true,
     "scope": "cardano-ledger: Euler era rules, credentials, certificates and maps, witnesses, fees, pulser, Plutus script context"
   },
   {
@@ -12,7 +11,6 @@
     "code": "C",
     "name": "Consensus",
     "carriedBy": "Serokell",
-    "inBudget": false,
     "scope": "ouroboros-consensus and cardano-base crypto: KES, VRF, op certs, HFC, ChainDB, mempool"
   },
   {
@@ -20,7 +18,6 @@
     "code": "N",
     "name": "Network",
     "carriedBy": "Network team (to confirm)",
-    "inBudget": false,
     "scope": "ouroboros-network: diffusion, mini-protocol versions and size limits, io-sim network simulation"
   },
   {
@@ -28,7 +25,6 @@
     "code": "T",
     "name": "Performance & Tracing",
     "carriedBy": "Performance & Tracing team (to confirm)",
-    "inBudget": false,
     "scope": "Benchmarks: node performance baseline, benchmark profiles and targets, storage, mempool and diffusion runs that set fee and size parameters"
   },
   {
@@ -36,7 +32,6 @@
     "code": "X",
     "name": "Red team",
     "carriedBy": "Red team (to confirm)",
-    "inBudget": false,
     "scope": "Adversarial network and partition tests against each testnet release, R1 to code complete"
   },
   {
@@ -44,7 +39,6 @@
     "code": "P",
     "name": "Plutus",
     "carriedBy": "Midgard Labs",
-    "inBudget": false,
     "scope": "Plutus: PQ verification built-ins (including SHAKE, and lattice helpers or full Falcon/ML-DSA verifiers), cost models, script migration guidance"
   },
   {
@@ -52,7 +46,6 @@
     "code": "R",
     "name": "Research",
     "carriedBy": "Research team (to confirm)",
-    "inBudget": false,
     "scope": "Cryptography and protocol research: KES, VRF, aggregation, threat model, signature choices"
   },
   {
@@ -60,7 +53,6 @@
     "code": "I",
     "name": "Node & CLI",
     "carriedBy": "BlockPQR",
-    "inBudget": true,
     "scope": "cardano-node integration, cardano-api, cardano-cli, node queries, testnet releases"
   },
   {
@@ -68,7 +60,6 @@
     "code": "D",
     "name": "Data services",
     "carriedBy": "BlockPQR",
-    "inBudget": true,
     "scope": "db-sync, gRPC (UTxO RPC), Ogmios, Kupo, HTTP APIs, indexers, explorers, SDK serialisation"
   },
   {
@@ -76,7 +67,6 @@
     "code": "F",
     "name": "Formal specs",
     "carriedBy": "BlockPQR, with consensus and research",
-    "inBudget": true,
     "scope": "Formal ledger spec, conformance tests, CDDL, consensus and network specs, proofs"
   },
   {
@@ -84,7 +74,6 @@
     "code": "W",
     "name": "Wallets",
     "carriedBy": "Wallet vendors (migration lead to be confirmed)",
-    "inBudget": false,
     "scope": "Leads wallet PQ migration with the ecosystem: key generation and derivation, recovery, hardware signing, migration UX and wallet APIs"
   },
   {
@@ -92,7 +81,6 @@
     "code": "H",
     "name": "Hydra",
     "carriedBy": "BlockPQR",
-    "inBudget": false,
     "scope": "Hydra: PQ participant and snapshot signatures, migrating open heads and settlement"
   },
   {
@@ -100,7 +88,6 @@
     "code": "O",
     "name": "Ecosystem",
     "carriedBy": "Ecosystem partners (wallet vendors, exchanges, Mithril, bridges)",
-    "inBudget": false,
     "scope": "Wallet vendors' implementations, exchanges, Mithril, bridges, programme assurance"
   }
 ]

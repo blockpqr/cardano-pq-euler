@@ -7,16 +7,23 @@ module Data exposing
     , KeyRow
     , Keys
     , Lane
-    , LineItem
     , Meta
     , Milestone
+    , Stage
+    , WireItem
+    , LaterItem
+    , Quarter
     , NeededCip
     , Ownership(..)
+    , LineItem
     , Part
     , Plan
     , PlanItem
     , Proposal
     , Release
+    , Request
+    , AddOns
+    , TrailStep
     , Strategy
     , StrategyKpi
     , StrategyObjective
@@ -61,7 +68,7 @@ type alias Data =
     , plan : Plan
     , releases : List Release
     , keys : Keys
-    , proposal : Proposal
+    , proposal : Maybe Proposal
     , cips : Cips
     , decisions : Decisions
     , strategy : Strategy
@@ -70,12 +77,52 @@ type alias Data =
 
 type alias Meta =
     { title : String
-    , tagline : String
+    , kicker : String
+    , headline : String
+    , reassure : String
     , asOf : String
     , status : String
     , summary : String
     , milestones : List Milestone
-    , later : List String
+    , quarters : List Quarter
+    , stages : List Stage
+    , wire : List WireItem
+    , later : List LaterItem
+    }
+
+
+type alias LaterItem =
+    { tag : String
+    , ref : String
+    , title : String
+    , text : String
+    }
+
+
+type alias Quarter =
+    { label : String
+    , range : String
+    , theme : String
+    }
+
+
+{-| A readiness stage, entered at `month` (offset from 1 January 2027).
+-}
+type alias Stage =
+    { label : String
+    , month : Float
+    , when : String
+    }
+
+
+{-| One item on the front page's rotating channel.
+-}
+type alias WireItem =
+    { pill : String
+    , title : String
+    , meta : String
+    , points : List String
+    , link : Maybe { label : String, href : String }
     }
 
 
@@ -83,6 +130,7 @@ type alias Milestone =
     { label : String
     , month : Float
     , key : Bool
+    , date : Maybe String
     }
 
 
@@ -91,7 +139,6 @@ type alias Team =
     , code : String
     , name : String
     , carriedBy : String
-    , inBudget : Bool
     , scope : String
     }
 
@@ -167,7 +214,6 @@ type alias StrategyObjective =
     , euler : String
     , workstreams : List String
     , planItems : List String
-    , lineItems : List String
     }
 
 
@@ -236,10 +282,47 @@ type alias KeyRow =
 
 type alias Proposal =
     { title : String
+    , lede : String
+    , askTitle : String
     , theme : String
+    , requests : List Request
+    , trail : List TrailStep
+    , japanese : { title : String, paragraphs : List String, note : String }
+    , input : { title : String, intro : String, ways : List { label : String, text : String, href : String } }
+    , howWeWork : AddOns
+    , addOns : AddOns
     , coverageKey : List ( String, String )
     , parts : List Part
     , notMapped : List ( String, String )
+    }
+
+
+type alias TrailStep =
+    { when : String
+    , status : String
+    , title : String
+    , text : String
+    }
+
+
+type alias AddOns =
+    { title : String
+    , intro : String
+    , points : List { label : String, term : String, text : String }
+    , note : String
+    }
+
+
+type alias Request =
+    { name : String
+    , step : String
+    , basis : String
+    , term : String
+    , totalAda : Int
+    , usdNote : String
+    , allocation : List { label : String, detail : String, ada : Int }
+    , payments : List { when : String, ada : Int }
+    , paymentNote : String
     }
 
 
@@ -260,6 +343,7 @@ type alias LineItem =
     , coverage : String
     , howEulerDeliversIt : String
     , notes : String
+    , consensus : Maybe { status : String, basis : String }
     , teams : List String
     , workstreams : List String
     , tasks : List String
@@ -321,11 +405,28 @@ load toMsg =
         |> taskAndMap (get "plan" planDecoder)
         |> taskAndMap (get "releases" (D.list releaseDecoder))
         |> taskAndMap (get "keys" keysDecoder)
-        |> taskAndMap (get "proposal" proposalDecoder)
+        |> taskAndMap (optional "proposal" proposalDecoder)
         |> taskAndMap (get "cips" cipsDecoder)
         |> taskAndMap (get "decisions" decisionsDecoder)
         |> taskAndMap (get "strategy" strategyDecoder)
         |> Task.attempt toMsg
+
+
+{-| A data file that may be absent: the budget stays out of the repository until it is published.
+-}
+optional : String -> Decoder a -> Task Http.Error (Maybe a)
+optional name decoder =
+    get name decoder
+        |> Task.map Just
+        |> Task.onError
+            (\err ->
+                case err of
+                    Http.BadStatus 404 ->
+                        Task.succeed Nothing
+
+                    _ ->
+                        Task.fail err
+            )
 
 
 taskAndMap : Task x a -> Task x (a -> b) -> Task x b
@@ -393,7 +494,9 @@ metaDecoder : Decoder Meta
 metaDecoder =
     D.succeed Meta
         |> req "title" D.string
-        |> req "tagline" D.string
+        |> req "kicker" D.string
+        |> req "headline" D.string
+        |> req "reassure" D.string
         |> req "asOf" D.string
         |> req "status" D.string
         |> req "summary" D.string
@@ -403,9 +506,29 @@ metaDecoder =
                     |> req "label" D.string
                     |> req "month" D.float
                     |> withDefault "key" D.bool False
+                    |> withDefault "date" (D.map Just D.string) Nothing
                 )
             )
-        |> req "later" (D.list D.string)
+        |> req "quarters" (D.list (D.map3 Quarter (D.field "label" D.string) (D.field "range" D.string) (D.field "theme" D.string)))
+        |> req "stages"
+            (D.list
+                (D.succeed Stage
+                    |> req "label" D.string
+                    |> req "month" D.float
+                    |> req "when" D.string
+                )
+            )
+        |> req "wire"
+            (D.list
+                (D.succeed WireItem
+                    |> req "pill" D.string
+                    |> req "title" D.string
+                    |> req "meta" D.string
+                    |> req "points" (D.list D.string)
+                    |> withDefault "link" (D.map Just (D.map2 (\l h -> { label = l, href = h }) (D.field "label" D.string) (D.field "href" D.string))) Nothing
+                )
+            )
+        |> req "later" (D.list (D.map4 LaterItem (D.field "tag" D.string) (D.field "ref" D.string) (D.field "title" D.string) (D.field "text" D.string)))
 
 
 teamDecoder : Decoder Team
@@ -415,7 +538,6 @@ teamDecoder =
         |> req "code" D.string
         |> req "name" D.string
         |> req "carriedBy" D.string
-        |> req "inBudget" D.bool
         |> req "scope" D.string
 
 
@@ -543,10 +665,49 @@ proposalDecoder : Decoder Proposal
 proposalDecoder =
     D.succeed Proposal
         |> req "title" D.string
+        |> req "lede" D.string
+        |> req "askTitle" D.string
         |> req "theme" D.string
+        |> req "requests" (D.list requestDecoder)
+        |> req "trail" (D.list (D.map4 TrailStep (D.field "when" D.string) (D.field "status" D.string) (D.field "title" D.string) (D.field "text" D.string)))
+        |> req "japanese" (D.map3 (\t ps n -> { title = t, paragraphs = ps, note = n }) (D.field "title" D.string) (D.field "paragraphs" (D.list D.string)) (D.field "note" D.string))
+        |> req "input"
+            (D.map3 (\t i ws -> { title = t, intro = i, ways = ws })
+                (D.field "title" D.string)
+                (D.field "intro" D.string)
+                (D.field "ways" (D.list (D.map3 (\l x h -> { label = l, text = x, href = h }) (D.field "label" D.string) (D.field "text" D.string) (D.field "href" D.string))))
+            )
+        |> req "howWeWork"
+            (D.map4 AddOns
+                (D.field "title" D.string)
+                (D.field "intro" D.string)
+                (D.field "points" (D.list (D.map3 (\l j t -> { label = l, term = j, text = t }) (D.field "label" D.string) (D.oneOf [ D.field "term" D.string, D.succeed "" ]) (D.field "text" D.string))))
+                (D.succeed "")
+            )
+        |> req "addOns"
+            (D.map4 AddOns
+                (D.field "title" D.string)
+                (D.field "intro" D.string)
+                (D.field "points" (D.list (D.map3 (\l j t -> { label = l, term = j, text = t }) (D.field "label" D.string) (D.oneOf [ D.field "term" D.string, D.succeed "" ]) (D.field "text" D.string))))
+                (D.field "note" D.string)
+            )
         |> req "coverageKey" (D.keyValuePairs D.string)
         |> req "parts" (D.list partDecoder)
         |> req "notMapped" (D.list (D.map2 Tuple.pair (D.field "title" D.string) (D.field "note" D.string)))
+
+
+requestDecoder : Decoder Request
+requestDecoder =
+    D.succeed Request
+        |> req "name" D.string
+        |> req "step" D.string
+        |> req "basis" D.string
+        |> req "term" D.string
+        |> req "totalAda" D.int
+        |> req "usdNote" D.string
+        |> req "allocation" (D.list (D.map3 (\l d a -> { label = l, detail = d, ada = a }) (D.field "label" D.string) (D.field "detail" D.string) (D.field "ada" D.int)))
+        |> req "payments" (D.list (D.map2 (\w a -> { when = w, ada = a }) (D.field "when" D.string) (D.field "ada" D.int)))
+        |> req "paymentNote" D.string
 
 
 partDecoder : Decoder Part
@@ -569,6 +730,7 @@ lineItemDecoder =
         |> req "coverage" D.string
         |> req "howEulerDeliversIt" D.string
         |> req "notes" D.string
+        |> withDefault "consensus" (D.map Just (D.map2 (\s b -> { status = s, basis = b }) (D.field "status" D.string) (D.field "basis" D.string))) Nothing
         |> req "teams" (D.list D.string)
         |> req "workstreams" (D.list D.string)
         |> req "tasks" (D.list D.string)
@@ -622,7 +784,6 @@ strategyDecoder =
                     |> req "euler" D.string
                     |> req "workstreams" (D.list D.string)
                     |> req "planItems" (D.list D.string)
-                    |> req "lineItems" (D.list D.string)
                 )
             )
         |> req "kpis"
@@ -719,6 +880,6 @@ planItemsForTasks data taskIds =
     List.filter (\i -> List.any (\t -> List.member t taskIds) i.tasks) data.plan.items
 
 
-proposalItems : Data -> List ( Part, LineItem )
-proposalItems data =
-    List.concatMap (\p -> List.map (\li -> ( p, li )) p.lineItems) data.proposal.parts
+proposalItems : Proposal -> List ( Part, LineItem )
+proposalItems proposal =
+    List.concatMap (\p -> List.map (\li -> ( p, li )) p.lineItems) proposal.parts

@@ -9,14 +9,15 @@ import Http
 import Page.Design
 import Page.Heatmap
 import Page.Overview
+import Page.Budget
 import Page.Plan
-import Page.Proposal
 import Page.Strategy
 import Page.Team
 import Page.Work
 import Page.Workstream
 import Route exposing (Route)
 import Url exposing (Url)
+import Wire
 
 
 type alias Model =
@@ -24,6 +25,7 @@ type alias Model =
     , route : Route
     , data : Status
     , workFilters : Page.Work.Filters
+    , wire : Wire.Model
     }
 
 
@@ -40,23 +42,30 @@ type Msg
     | SetTeam String
     | SetWindow String
     | SetQuery String
+    | WireMsg Wire.Msg
 
 
-main : Program () Model Msg
+{-| Set by index.html from the visitor's reduced-motion preference.
+-}
+type alias Flags =
+    { reduceMotion : Bool }
+
+
+main : Program Flags Model Msg
 main =
     Browser.application
         { init = init
         , update = update
         , view = view
-        , subscriptions = \_ -> Sub.none
+        , subscriptions = subscriptions
         , onUrlRequest = UrlRequested
         , onUrlChange = UrlChanged
         }
 
 
-init : () -> Url -> Nav.Key -> ( Model, Cmd Msg )
-init _ url key =
-    ( { key = key, route = Route.fromUrl url, data = Loading, workFilters = Page.Work.emptyFilters }
+init : Flags -> Url -> Nav.Key -> ( Model, Cmd Msg )
+init flags url key =
+    ( { key = key, route = Route.fromUrl url, data = Loading, workFilters = Page.Work.emptyFilters, wire = Wire.init flags.reduceMotion }
     , Data.load GotData
     )
 
@@ -92,6 +101,30 @@ update msg model =
         SetQuery q ->
             ( { model | workFilters = { filters | query = q } }, Cmd.none )
 
+        WireMsg m ->
+            let
+                count =
+                    case model.data of
+                        Loaded data ->
+                            List.length data.meta.wire
+
+                        _ ->
+                            1
+            in
+            ( { model | wire = Wire.update count m model.wire }, Cmd.none )
+
+
+{-| The channel only ticks while the overview is showing.
+-}
+subscriptions : Model -> Sub Msg
+subscriptions model =
+    case ( model.route, model.data ) of
+        ( Route.Overview, Loaded _ ) ->
+            Sub.map WireMsg (Wire.subscriptions model.wire)
+
+        _ ->
+            Sub.none
+
 
 httpError : Http.Error -> String
 httpError err =
@@ -118,17 +151,26 @@ httpError err =
 
 view : Model -> Browser.Document Msg
 view model =
-    { title = pageTitle model.route ++ "Euler · Cardano post-quantum upgrade"
+    { title = pageTitle model.route ++ "Cardano Post-Quantum Readiness"
     , body =
         [ nav [ class "topnav" ]
-            [ a [ class "brand", Route.href Route.Overview ] [ span [ class "mark" ] [], text "Euler" ]
+            [ a [ class "brand", Route.href Route.Overview ] [ span [ class "mark" ] [], text "Cardano PQ" ]
             , div [ class "links" ]
                 [ navLink model.route Route.Work "Book of work"
                 , navLink model.route Route.Heatmap "Heat map"
-                , navLink model.route Route.Proposal "Proposal"
                 , navLink model.route Route.Plan "Plan"
                 , navLink model.route Route.Design "Design"
                 , navLink model.route Route.Strategy "Strategy 2030"
+                , case model.data of
+                    Loaded { proposal } ->
+                        if proposal /= Nothing then
+                            navLink model.route Route.Budget "Budget"
+
+                        else
+                            text ""
+
+                    _ ->
+                        text ""
                 ]
             ]
         , main_ [ class "wrap" ]
@@ -142,11 +184,6 @@ view model =
                 Loaded data ->
                     page model data
             ]
-        , footer [ class "wrap foot" ]
-            [ text "Planning basis, not an official Cardano commitment. Data lives in "
-            , code [] [ text "site/data/*.json" ]
-            , text "."
-            ]
         ]
     }
 
@@ -155,7 +192,7 @@ page : Model -> Data -> Html Msg
 page model data =
     case model.route of
         Route.Overview ->
-            Page.Overview.view data
+            Page.Overview.view (Wire.view WireMsg model.wire data.meta.wire) data
 
         Route.Work ->
             Page.Work.view { onTeam = SetTeam, onWindow = SetWindow, onQuery = SetQuery } model.workFilters data
@@ -169,9 +206,6 @@ page model data =
         Route.Workstream id w ->
             Page.Workstream.view data id w
 
-        Route.Proposal ->
-            Page.Proposal.view data
-
         Route.Plan ->
             Page.Plan.view data
 
@@ -180,6 +214,9 @@ page model data =
 
         Route.Strategy ->
             Page.Strategy.view data
+
+        Route.Budget ->
+            Page.Budget.view data
 
         Route.NotFound ->
             p [] [ text "That page doesn't exist. ", a [ Route.href Route.Overview ] [ text "Go to the overview." ] ]
@@ -217,11 +254,11 @@ pageTitle route =
         Route.Workstream w _ ->
             w ++ " · "
 
-        Route.Proposal ->
-            "Proposal · "
-
         Route.Plan ->
             "Plan · "
+
+        Route.Budget ->
+            "Budget · "
 
         Route.Design ->
             "Design · "

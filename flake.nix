@@ -1,5 +1,5 @@
 {
-  description = "Euler planning: Cardano post-quantum book of work, heat map and proposal tracker";
+  description = "Euler planning: Cardano post-quantum book of work, heat map, plan and design";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";

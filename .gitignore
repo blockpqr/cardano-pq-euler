@@ -6,3 +6,6 @@ result
 site/main.js
 # Unpublished source material: proposal drafts, office extracts, session notes
 .private/
+
+# Budget figures stay private until the budget goes live
+site/data/proposal.json

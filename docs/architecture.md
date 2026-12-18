@@ -29,7 +29,7 @@ Legacy keys keep working throughout. The plan secures the chain and gives every 
 
 ## Teams and ownership
 
-Thirteen teams own the work. Four of them sit in BlockPQR's funded scope: ledger, node and CLI, data services and formal specs. BlockPQR also carries Hydra, outside the proposal budget. Serokell carries Consensus and Midgard Labs carries Plutus. The others are carried by other core engineering teams, the Research team, or the wider ecosystem.
+Thirteen teams own the work. BlockPQR carries ledger, node and CLI, data services, formal specs and Hydra. Serokell carries Consensus and Midgard Labs carries Plutus. The others are carried by other core engineering teams, the Research team, or the wider ecosystem.
 
 | Team | Owns | Carried by | Heat-map workstreams |
 | --- | --- | --- | --- |
@@ -138,7 +138,7 @@ These three teams carry Euler from the protocol to users, and keep the specifica
 **Node & CLI**
 
 - cardano-node Euler integration: configuration, genesis, tracing and release packaging (Q1).
-- cardano-api and cardano-cli Euler era support by March; PQ keys, signing, cold-key rotation, voting credentials and DRep PQ credentials by May.
+- cardano-api and cardano-cli Euler era support by March; PQ keys, signing, cold-key migration, voting credentials and DRep PQ credentials by May.
 - Node-to-client queries for the new state maps and per-pool and per-DRep PQ readiness (June).
 - SPO tooling: key rotation and air-gapped workflows.
 - The testnet release train: each node release puts the next Euler feature on public testnet.
@@ -147,7 +147,7 @@ These three teams carry Euler from the protocol to users, and keep the specifica
 
 - db-sync Euler support, with schema changes for algorithm-tagged witnesses and the new state (June).
 - cardano-rpc (gRPC), Ogmios and Kupo (August); Koios and other HTTP API providers with storage and re-sync capacity (October).
-- Explorers showing PQ credentials, cold-key rotations and voting keys (August).
+- Explorers showing PQ credentials, pool and DRep migrations and voting keys (August).
 - The PQ readiness dashboard (July), which a retirement or the swap waits on.
 - Euler-era support gates the fork; PQ features in SDKs and wallet backends can follow it.
 
@@ -171,7 +171,7 @@ Code is complete by the end of August, a month ahead of target. The critical pat
 | --- | --- | --- |
 | R1 | end of March | Testnet forks into an empty Euler era |
 | R2 | end of April | First PQ spend |
-| R3 | end of May | Pool cold-key rotation, PQ voting keys, PQ governance votes |
+| R3 | end of May | Pool and DRep key migration, PQ voting keys, PQ governance votes |
 | R4 | end of June | Load test with PQ witnesses; fee and size parameters |
 | R5 | end of July | PQ block production with PQ KES |
 | R6 | end of September | PQ leader election |
@@ -179,29 +179,6 @@ Code is complete by the end of August, a month ahead of target. The critical pat
 | R9 | end of October | Release candidate on preprod |
 
 R8 (retirement and recovery) is later work. Gates: network readiness after R6, then spec/implementation sign-off and ratification of the mainnet fork in November.
-
-## Budget mapping
-
-Four of the six lines in the draft of BlockPQR's 2027/8 budget proposal fund Euler PQ work. The fifth, multi-asset accounts, is out of the plan for now. The proposal gives no ADA per line, so amounts can't be allocated until the team-level cost breakdown exists.
-
-| # | Budget line | Euler work it funds | Teams | Workstreams | Tasks |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Security Positioning | PQ at ledger level: Euler era, credential framework, PQ witness rules, pulser filter; security proofs; carrying protocol changes through to a node release | Ledger, Formal specs, Node & CLI | WS02, WS04, WS05, WS21, WS23, WS24 | E.02–E.03, E.17, PQ-008–PQ-011, PQ-017–PQ-024, F.01–F.09, I.01 |
-| 2 | SPO Simplification and Revenue build | CIP-175 voting credential and pool cold-key replacement become the pool ID → {cold, vote} map; re-registration (or the pool update certificate, if adopted) sets it; SPO CLI and air-gapped flows | Ledger, Node & CLI | WS10, WS13, WS21, WS24 | E.15, PQ-041, PQ-043, PQ-044, 4.05 |
-| 3 | Unwanted Token Removal | None | — | — | — |
-| 4 | Multi-asset accounts and Treasury | Out of the plan for now: neither CIP-159 Part 2 multi-asset accounts nor the multi-asset treasury (CPS-23). The treasury is also a prerequisite for unclaimed property (#1348), which is later work | — | WS20 (later) | PQ-069 (later) |
-| 5 | Canonical ledger-state and conformance | Conformance harness for the Euler spec; versioned snapshots, historical replay and bootstrap trust | Formal specs, Ledger | WS06, WS23 | F.06, PQ-027, PQ-028, 1.09 |
-| 6 | Data Services at Leios scale | db-sync Euler support, cardano-rpc (gRPC) for Euler, APIs, explorers, readiness dashboard; one-command local networks for testnet work | Data services, Node & CLI | WS22, WS24 | D.01–D.09, PQ-029, PQ-067, 2.13 |
-
-**Euler PQ work outside the budget.** These are carried by other entities and need their own funding:
-
-- KES and VRF integration, operational certificates and the block-production swap (consensus team).
-- Mini-protocol size limits, diffusion and benchmarks (network team; benchmarking, performance team).
-- PQ VRF research (Research team).
-- Plutus PQ built-ins and cost models (Plutus team).
-- Wallets, exchanges, Mithril, Hydra and bridges (ecosystem).
-
-**Recommended change to the proposal.** Line 1 covers PQ in one sentence. A PQ sub-line naming the four BlockPQR teams and their Euler deliverables would let DReps see what the budget buys.
 
 ## Later work, open decisions and CIP alignment
 
@@ -219,12 +196,12 @@ Four of the six lines in the draft of BlockPQR's 2027/8 budget proposal fund Eul
 - [ ] Retire Ed25519 for all governance roles in one parameter change, or role by role?
 - [ ] Does Euler's PQ block-production variant include a PQ VRF, or use the classical-VRF fallback? Decide at the end of June.
 - [ ] At a governance retirement, do classical votes on pending actions still count, and how do paused participants affect thresholds?
-- [ ] Security argument for permanent cold-key rotation (consensus proof review).
+- [ ] Security argument for repeated cold-key migration (consensus proof review).
 
 **CIP alignment**
 
 - **#1346 (revised 16 December 2026, adamrusch/CIPs#6):** split into PQ Readiness (the Dijkstra → Euler fork) and PQ Enabled (parameter changes: per-role retirement in `acceptedAlgorithms` and the block-production swap, with the pulser filter pausing pools and DReps without accepted keys); authorized keys replace the authorization certificate, through update-DRep and CIP-0175; drop payment authorization; describe the CC routes; move deadlines, forced migration and minimum notice to #1347; state the accepted risk; credential hashes with scheme-tagged addresses. Companion CIPs underneath it: #1371 and CIP-0175. Full list in `docs/cip-revisions.md`.
-- **CIP-0175 (PR #1373, open upstream):** hot credentials of any accepted algorithm, cold-credential rotation under the same Pool ID, and the pool update certificate as an optional extension; a companion CIP underneath #1346. Agreed in principle with its author; awaiting his review.
+- **CIP-0175 (PR #1373, open upstream):** hot credentials of any accepted algorithm, cold-credential rotation under the same Pool ID (to be revised to #1346's migration to a new pool ID), and the pool update certificate as an optional extension; a companion CIP underneath #1346. Agreed in principle with its author; awaiting his review.
 - **#1347 (adamrusch/CIPs#7, open):** re-pointed at PQ Enabled, taking on the rotation deadline, the stake cutover, no new legacy outputs and the notice periods. **#1348 (adamrusch/CIPs#8, open):** status note, later work. Neither is targeted at Euler.
 - **#1371 (Research team):** a companion CIP underneath #1346, with the technical foundations of PQ migration; see `docs/cip-revisions.md` for where it agrees with the plan and what it changes.
 - **New in Q1:** an algorithm CIP (ML-DSA and SLH-DSA parameter sets, and Ed448) and a consensus-layer CIP (KES, VRF, operational certificates checked against the pool ID in the stake snapshot with op cert reuse, Ed448 op certs, block-production variants and the swap parameter), both as companion CIPs underneath #1346, alongside #1371.

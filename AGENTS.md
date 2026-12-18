@@ -8,11 +8,11 @@ A static Elm web app that ties together Cardano's **Euler** era work (about 95% 
 
 - **Book of work:** every task, by workstream, team and 2027 window.
 - **Heat map:** workstreams × windows × thirteen owning teams, with click-through to teams and workstreams.
-- **Proposal mapping:** each line item in BlockPQR's 2027/8 proposal tied to the work that delivers it.
 - **Plan and design:** the 2027 timeline, testnet release train, key-migration design, decisions and CIPs.
-- **Strategy 2030:** each relevant objective and KPI in the Cardano 2030 Strategic Framework mapped to the workstreams, plan items and proposal line items behind it.
+- **Budget:** BlockPQR's budget proposals and the work each line item delivers. Hidden until published: `site/data/proposal.json` is gitignored, and the page and tab appear only when it is present.
+- **Strategy 2030:** each relevant objective and KPI in the Cardano 2030 Strategic Framework mapped to the workstreams and plan items behind it.
 
-Later it gains DRep and community comments (CIP-30 signatures), a data store, GitHub integration and progress tracking once the proposal passes. Keep to static pages until that work is explicitly started.
+Later it gains DRep and community comments (CIP-30 signatures), a data store, GitHub integration and progress tracking. Keep to static pages until that work is explicitly started.
 
 ## Layout
 

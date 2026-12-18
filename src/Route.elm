@@ -14,10 +14,10 @@ type Route
     | Heatmap
     | Team String
     | Workstream String (Maybe Int)
-    | Proposal
     | Plan
     | Design
     | Strategy
+    | Budget
     | NotFound
 
 
@@ -50,9 +50,6 @@ fromUrl url =
         [ "workstream", id, window ] ->
             Workstream id (String.toInt window)
 
-        [ "proposal" ] ->
-            Proposal
-
         [ "plan" ] ->
             Plan
 
@@ -61,6 +58,9 @@ fromUrl url =
 
         [ "strategy" ] ->
             Strategy
+
+        [ "budget" ] ->
+            Budget
 
         _ ->
             NotFound
@@ -88,9 +88,6 @@ toString route =
                 Workstream id (Just w) ->
                     "workstream/" ++ id ++ "/" ++ String.fromInt w
 
-                Proposal ->
-                    "proposal"
-
                 Plan ->
                     "plan"
 
@@ -99,6 +96,9 @@ toString route =
 
                 Strategy ->
                     "strategy"
+
+                Budget ->
+                    "budget"
 
                 NotFound ->
                     ""

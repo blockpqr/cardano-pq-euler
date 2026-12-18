@@ -36,7 +36,9 @@ for r in load("releases"):
         if t not in teams: err(f"release {r['id']}: unknown team {t}")
     for t in r["tasks"]:
         if t not in tasks: err(f"release {r['id']}: unknown task {t}")
-for part in load("proposal")["parts"]:
+# The budget stays out of the repository until it is published.
+proposal = load("proposal") if (d / "proposal.json").exists() else {"parts": []}
+for part in proposal["parts"]:
     for li in part["lineItems"]:
         for t in li["teams"]:
             if t not in teams: err(f"proposal {li['id']}: unknown team {t}")
@@ -51,14 +53,11 @@ for row in load("keys")["rows"]:
         if t not in tasks: err(f"keys '{row['key']}': unknown task {t}")
     if row["release"] and row["release"] not in releases: err(f"keys '{row['key']}': unknown release {row['release']}")
 
-lineitems = {li["id"] for part in load("proposal")["parts"] for li in part["lineItems"]}
 for o in load("strategy")["objectives"]:
     for w in o["workstreams"]:
         if w not in ws: err(f"strategy '{o['title']}': unknown workstream {w}")
     for i in o["planItems"]:
         if i not in items: err(f"strategy '{o['title']}': unknown plan item {i}")
-    for li in o["lineItems"]:
-        if li not in lineitems: err(f"strategy '{o['title']}': unknown proposal line item {li}")
 
 if errors:
     print("\n".join(errors)); sys.exit(1)

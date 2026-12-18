@@ -35,9 +35,6 @@ viewWorkstream data ws selected =
         items =
             List.filter (\i -> List.member ws.id i.workstreams) data.plan.items
 
-        lineItems =
-            Data.proposalItems data |> List.filter (\( _, li ) -> List.member ws.id li.workstreams)
-
         owners =
             List.sortBy
                 (\( _, o ) ->
@@ -123,12 +120,4 @@ viewWorkstream data ws selected =
 
           else
             View.section "Plan items" [ Page.Plan.gantt data items ]
-        , if List.isEmpty lineItems then
-            text ""
-
-          else
-            View.section "Proposal line items"
-                [ ul [ class "plain" ]
-                    (List.map (\( part, li ) -> Html.li [] [ a [ Route.href Route.Proposal ] [ span [ class "mono muted" ] [ text li.id ], text (" " ++ part.title ++ " · " ++ li.title) ], text " ", View.coverageBadge li.coverage ]) lineItems)
-                ]
         ]

@@ -1,6 +1,6 @@
 # Euler planning
 
-The public planning site for Cardano's **Euler** era: the post-quantum book of work, a heat map of who builds what, the 2027 plan and testnet release train, and how BlockPQR's 2027/8 proposal maps to the work.
+The public planning site for Cardano's **Euler** era: the post-quantum book of work, a heat map of who builds what, the 2027 plan and testnet release train, the design and decisions, and how the work serves the Cardano 2030 strategy.
 
 Built with Elm and Nix. All planning data is JSON in `site/data/`.
 
@@ -11,7 +11,7 @@ just validate    # check data references
 nix build        # static site in ./result
 ```
 
-Pages: Overview · Book of work · Heat map (click through to teams and workstreams) · Proposal · Plan · Design.
+Pages: Overview · Book of work · Heat map (click through to teams and workstreams) · Plan · Design · Strategy 2030 (and Budget, once `site/data/proposal.json` is published).
 
 Contributors and agents: start with [AGENTS.md](AGENTS.md), then [docs/CONTEXT.md](docs/CONTEXT.md) and [docs/ROADMAP.md](docs/ROADMAP.md).
 

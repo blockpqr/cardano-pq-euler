@@ -16,6 +16,42 @@ fitLabel data fit =
         |> Maybe.withDefault fit
 
 
+fitColour : String -> String
+fitColour fit =
+    case fit of
+        "core" ->
+            "good"
+
+        "direct" ->
+            "accent"
+
+        "enables" ->
+            "consensus"
+
+        "supports" ->
+            "research"
+
+        _ ->
+            "ecosystem"
+
+
+colour : String -> Attribute msg
+colour c =
+    attribute "style" ("--c: var(--" ++ c ++ ")")
+
+
+head_ : String -> String -> Html msg
+head_ kicker title_ =
+    div [ class "section-head" ] [ span [ class "kicker" ] [ text kicker ], h2 [] [ text title_ ] ]
+
+
+{-| The four paragraphs of the case, each with a short heading.
+-}
+whyTitles : List String
+whyTitles =
+    [ "The ask", "Why it matters", "The timing", "Euler's answer" ]
+
+
 view : Data -> Html msg
 view data =
     let
@@ -24,27 +60,60 @@ view data =
 
         count f =
             List.length (List.filter (\o -> o.fit == f) s.objectives)
+
+        order o =
+            s.fitKey
+                |> List.indexedMap (\n ( k, _ ) -> ( k, n ))
+                |> List.filter (\( k, _ ) -> k == o.fit)
+                |> List.head
+                |> Maybe.map Tuple.second
+                |> Maybe.withDefault 99
     in
     div []
         [ View.pageHeader "Strategy 2030"
             "How Euler serves the Cardano 2030 strategy"
-            [ div [ class "why" ] (List.map (\t -> p [ class "lede" ] [ text t ]) s.why)
+            [ p [ class "lede" ] [ text "Post-quantum readiness is objective I.2 of the strategy DReps approved, and the rest of it stands on that safety." ]
             , p [ class "muted" ] [ a [ href s.url ] [ text s.title ], text (" · " ++ s.approved) ]
             ]
-        , div [ class "stats" ]
-            (List.map (\( k, v ) -> statBox (String.fromInt (count k)) v) s.fitKey)
-        , View.section "Strategy objectives and the Euler work behind them"
-            [ div [ class "line-items" ] (List.map (objectiveCard data) s.objectives) ]
-        , View.section "Strategy KPIs Euler bears on"
-            [ div [ class "tablebox" ]
-                [ table []
-                    [ thead [] [ tr [] [ th [] [ text "KPI" ], th [] [ text "2030 target" ], th [] [ text "Euler" ] ] ]
-                    , tbody [] (List.map (\k -> tr [] [ td [] [ strong [] [ text k.metric ] ], td [] [ text k.target ], td [] [ text k.euler ] ]) s.kpis)
-                    ]
-                ]
+        , Html.section [ class "block" ]
+            [ head_ "The case" "Why Euler is strategy work."
+            , div [ class "why-grid" ]
+                (List.map2
+                    (\t body -> div [ class "why-card" ] [ h3 [] [ text t ], p [] [ text body ] ])
+                    whyTitles
+                    s.why
+                )
             ]
-        , View.section "Outside Euler's scope"
-            [ ul [] (List.map (\t -> li [] [ text t ]) s.notMapped) ]
+        , Html.section [ class "block" ]
+            [ head_ "Objectives" "Where Euler meets the strategy."
+            , div [ class "fit-strip" ]
+                (List.map
+                    (\( k, v ) ->
+                        div [ class "fit-tile", colour (fitColour k) ]
+                            [ span [ class "fit-n" ] [ text (String.fromInt (count k)) ], span [ class "fit-k" ] [ text v ] ]
+                    )
+                    s.fitKey
+                )
+            , div [ class "obj-grid" ] (List.map (objectiveCard data) (List.sortBy order s.objectives))
+            ]
+        , Html.section [ class "block" ]
+            [ head_ "KPIs" "The 2030 targets Euler bears on."
+            , div [ class "kpi-grid" ]
+                (List.map
+                    (\k ->
+                        div [ class "kpi" ]
+                            [ span [ class "kpi-metric" ] [ text k.metric ]
+                            , strong [ class "kpi-target" ] [ text k.target ]
+                            , p [] [ text k.euler ]
+                            ]
+                    )
+                    s.kpis
+                )
+            ]
+        , Html.section [ class "block" ]
+            [ head_ "Out of scope" "What Euler leaves to others."
+            , ul [ class "later-list" ] (List.map (\t -> li [] [ span [] [ text t ] ]) s.notMapped)
+            ]
         ]
 
 
@@ -54,52 +123,28 @@ objectiveCard data o =
         items =
             List.filter (\i -> List.member i.id o.planItems) data.plan.items
     in
-    article [ class ("line-item fit-" ++ o.fit) ]
-        [ div [ class "li-head" ]
-            [ h3 [] [ span [ class "mono muted" ] [ text o.area ], text (" " ++ o.title) ]
-            , span [ class ("pill fit-" ++ o.fit) ] [ text (fitLabel data o.fit) ]
+    article [ class "obj", colour (fitColour o.fit) ]
+        [ div [ class "obj-top" ]
+            [ span [ class "obj-area" ] [ text o.area ]
+            , span [ class "obj-fit" ] [ text (fitLabel data o.fit) ]
             ]
-        , p [ class "muted" ] [ text (o.pillar ++ " · " ++ o.group) ]
-        , dl []
-            [ dt [] [ text "Strategy" ]
-            , dd [] [ text o.aim ]
-            , dt [] [ text "Euler" ]
-            , dd [] [ text o.euler ]
+        , h3 [] [ text o.title ]
+        , p [ class "obj-pillar" ] [ text (o.pillar ++ " · " ++ o.group) ]
+        , div [ class "obj-pair" ]
+            [ div [] [ span [] [ text "Strategy" ], p [] [ text o.aim ] ]
+            , div [ class "euler" ] [ span [] [ text "Euler" ], p [] [ text o.euler ] ]
             ]
-        , div [ class "li-links" ]
-            [ div [] [ span [ class "k" ] [ text "Workstreams" ], View.workstreamChips data o.workstreams ]
-            , if List.isEmpty items then
-                text ""
+        , View.workstreamChips data o.workstreams
+        , if List.isEmpty items then
+            text ""
 
-              else
-                div []
-                    [ span [ class "k" ] [ text "Plan" ]
-                    , div [ class "chips" ]
-                        (List.map (\i -> a [ class "chip", Route.href Route.Plan, title i.label ] [ span [ class "mono" ] [ text i.id ], text (shorten i.label) ]) items)
-                    ]
-            , if List.isEmpty o.lineItems then
-                text ""
-
-              else
-                div []
-                    [ span [ class "k" ] [ text "Proposal" ]
-                    , div [ class "chips" ] (List.map (lineItemChip data) o.lineItems)
-                    ]
-            ]
+          else
+            details []
+                [ summary [] [ text (String.fromInt (List.length items) ++ " plan items") ]
+                , div [ class "chips" ]
+                    (List.map (\i -> a [ class "chip", Route.href Route.Plan, title i.label ] [ span [ class "mono" ] [ text i.id ], text (shorten i.label) ]) items)
+                ]
         ]
-
-
-lineItemChip : Data -> String -> Html msg
-lineItemChip data id =
-    let
-        name =
-            Data.proposalItems data
-                |> List.filter (\( _, li ) -> li.id == id)
-                |> List.head
-                |> Maybe.map (\( _, li ) -> li.title)
-                |> Maybe.withDefault ""
-    in
-    a [ class "chip", Route.href Route.Proposal ] [ span [ class "mono" ] [ text id ], text name ]
 
 
 shorten : String -> String
@@ -111,7 +156,3 @@ shorten label =
         _ ->
             label
 
-
-statBox : String -> String -> Html msg
-statBox v k =
-    div [ class "stat" ] [ span [ class "v" ] [ text v ], span [ class "k" ] [ text k ] ]

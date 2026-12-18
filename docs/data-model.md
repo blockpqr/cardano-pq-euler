@@ -5,17 +5,17 @@ All files live in `site/data/`. The Elm types are in `src/Data.elm`. `just valid
 | File | Holds | Key fields |
 | --- | --- | --- |
 | `meta.json` | Headline text and milestones for the overview | `summary`, `milestones[{label, month, key}]`, `later[]` |
-| `teams.json` | The thirteen owning teams | `id`, `name`, `carriedBy`, `inBudget`, `scope` |
+| `teams.json` | The thirteen owning teams | `id`, `name`, `carriedBy`, `scope` |
 | `windows.json` | Plan windows | `id` 0–4 (Q1–Q4 2027, 2028+), `label`, `range`, `summary` |
 | `workstreams.json` | WS01–WS24 | `owners{teamId: "primary"\|"contributes"}`, `impact`, `ioWorkPackage`, `minPQ`, `addedInEulerPlan`, `description`, `cips[{pr, coverage}]`, `cipNote` |
 | `tasks.json` | The book of work (209 tasks) | `id`, `workstream`, `window`, `title`, `evidence`, `source` (workbook, delivery-plan, euler-plan), `sourceOwner`, `team` (optional: owning team when it isn't the workstream's primary owner), `cips[]` |
 | `plan.json` | Dependency plan: lanes and items | `items[{id, lane, label, durationMonths, dependsOn[], refs, tasks[], workstreams[], deferrable, laterWork, startMonth, endMonth, floatMonths, critical}]`, `codeCompleteTargetMonth` |
 | `releases.json` | Testnet release train R1–R9 | `dueMonth`, `teams[]`, `tasks[]`, `status` (planned, later) |
 | `keys.json` | How each key moves to PQ | `rows[{key, mechanism, how, state, atPqBump, release, tasks[]}]`, `stateMaps[]` |
-| `proposal.json` | The 2027/8 proposal mapped to the work | `parts[{lineItems[{id, title, whatHasToHappen, success, coverage, howEulerDeliversIt, notes, teams[], workstreams[], tasks[], releases[]}]}]` |
 | `cips.json` | CIP drafts and CIPs still needed | `drafts[{pr, planStatus, revisions[]}]`, `needed[]` |
 | `decisions.json` | Decisions and open questions | `decisions[{id, decision, why}]`, `openQuestions[]` |
-| `strategy.json` | Cardano 2030 strategy mapped to the work | `why[]`, `fitKey[[fit, label]]`, `objectives[{area, pillar, group, title, aim, fit (core, direct, enables, supports, later), euler, workstreams[], planItems[], lineItems[]}]`, `kpis[{metric, target, euler}]`, `notMapped[]` |
+| `proposal.json` | BlockPQR's budget proposals and line items (Budget page); gitignored until published, optional at load | `parts[{lineItems[{id, title, whatHasToHappen, success, coverage, howEulerDeliversIt, notes, teams[], workstreams[], tasks[], releases[]}]}]` |
+| `strategy.json` | Cardano 2030 strategy mapped to the work | `why[]`, `fitKey[[fit, label]]`, `objectives[{area, pillar, group, title, aim, fit (core, direct, enables, supports, later), euler, workstreams[], planItems[]}]`, `kpis[{metric, target, euler}]`, `notMapped[]` |
 
 ## Task IDs
 

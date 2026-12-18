@@ -1249,7 +1249,7 @@
     {
       "id": "PROOF",
       "lane": "formal-specs",
-      "label": "Consensus proof review (alongside the build), including permanent cold-key rotation",
+      "label": "Consensus proof review (alongside the build), including repeated cold-key migration",
       "durationMonths": 6,
       "dependsOn": [
         "CONSCIP"
@@ -1293,7 +1293,7 @@
     {
       "id": "SPECCERT",
       "lane": "formal-specs",
-      "label": "Spec: certificate fields, state maps, rotation rules",
+      "label": "Spec: certificate fields, credential migration rules",
       "durationMonths": 2,
       "dependsOn": [
         "SPECERA",
@@ -1557,7 +1557,7 @@
     {
       "id": "CLIPQ",
       "lane": "node-cli",
-      "label": "CLI PQ keys, signing, cold-key rotation and voting-key flows",
+      "label": "CLI PQ keys, signing, cold-key migration and voting-key flows",
       "durationMonths": 1,
       "dependsOn": [
         "PRIM",
@@ -1729,7 +1729,7 @@
     {
       "id": "EXPL",
       "lane": "data-services",
-      "label": "Explorers show PQ credentials, rotations, voting keys",
+      "label": "Explorers show PQ credentials, migrations, voting keys",
       "durationMonths": 2,
       "dependsOn": [
         "INDEX",
@@ -1826,7 +1826,7 @@
     {
       "id": "SPOTOOL",
       "lane": "node-cli",
-      "label": "SPO key-rotation, CLI and air-gapped tooling",
+      "label": "SPO key-migration, CLI and air-gapped tooling",
       "durationMonths": 6,
       "dependsOn": [
         "PRIMK",
@@ -2044,7 +2044,7 @@
     {
       "id": "T3",
       "lane": "testnet",
-      "label": "R3 · cold-key rotation, PQ voting keys, PQ governance votes",
+      "label": "R3 · pool and DRep key migration, PQ voting keys, PQ governance votes",
       "durationMonths": 0.5,
       "dependsOn": [
         "T2",

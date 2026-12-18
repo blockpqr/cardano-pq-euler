@@ -477,7 +477,7 @@
     "ioWorkPackage": "WP3 PN",
     "minPQ": false,
     "addedInEulerPlan": true,
-    "description": "Integrating Euler into cardano-node and its tooling: node configuration, genesis and tracing, node-to-client queries for the new state, cardano-api types and transaction builders, cardano-cli flows for PQ keys, cold-key rotation, voting credentials and air-gapped SPO workflows, and the node release train that puts each Euler feature on public testnet.",
+    "description": "Integrating Euler into cardano-node and its tooling: node configuration, genesis and tracing, node-to-client queries for the new state, cardano-api types and transaction builders, cardano-cli flows for PQ keys, cold-key migration, voting credentials and air-gapped SPO workflows, and the node release train that puts each Euler feature on public testnet.",
     "cips": [],
     "cipNote": null
   },

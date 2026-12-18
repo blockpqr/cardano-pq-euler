@@ -25,7 +25,7 @@ view data =
             , span [] [ span [ class "own own-contributes" ] [], text " contributes" ]
             , span [] [ span [ class "pill new" ] [ text "NEW" ], text " added in the Euler plan" ]
             ]
-        , div [ class "tablebox" ]
+        , div [ class "tablebox heatbox" ]
             [ table [ class "heat" ]
                 [ thead []
                     [ tr [ class "grp" ]
@@ -33,8 +33,8 @@ view data =
                     , tr []
                         (th [ class "ws" ] [ text "Workstream" ]
                             :: th [] [ text "Impact" ]
-                            :: List.indexedMap (\i w -> th [ classList [ ( "sep", i == 0 ) ], title w.summary ] [ text w.label, br [] [], span [ class "muted" ] [ text w.range ] ]) data.windows
-                            ++ List.indexedMap (\i t -> th [ classList [ ( "sep", i == 0 ), ( "team-col", True ) ] ] [ a [ Route.href (Route.Team t.id), class ("team-" ++ t.id) ] [ text t.name ] ]) data.teams
+                            :: List.indexedMap (\i w -> th [ classList [ ( "sep", i == 0 ), ( "win-col", True ) ], title (w.label ++ " · " ++ w.range ++ ": " ++ w.summary) ] [ span [ class ("win-label w" ++ String.fromInt w.id) ] [ text (shortWindow w.label) ] ]) data.windows
+                            ++ List.indexedMap (\i t -> th [ classList [ ( "sep", i == 0 ), ( "team-col", True ), ( "slant", True ) ] ] [ div [] [ a [ Route.href (Route.Team t.id), class ("team-" ++ t.id), title t.name ] [ text t.name ] ] ]) data.teams
                         )
                     ]
                 , tbody [] (List.map (row data) data.workstreams)
@@ -42,6 +42,22 @@ view data =
                 ]
             ]
         ]
+
+
+{-| "Q1 2027" becomes "Q1"; labels without a quarter ("2028+") stay as they are.
+-}
+shortWindow : String -> String
+shortWindow label =
+    case String.words label of
+        q :: _ ->
+            if String.startsWith "Q" q then
+                q
+
+            else
+                label
+
+        [] ->
+            label
 
 
 teamCard : Data -> Team -> Html msg
@@ -57,11 +73,6 @@ teamCard data t =
         [ span [ class "name" ] [ span [ class "dot" ] [], text t.name ]
         , span [ class "num" ] [ text (String.fromInt taskCount), small [] [ text (" tasks · leads " ++ String.fromInt (List.length led) ++ " workstreams") ] ]
         , span [ class "who" ] [ text t.carriedBy ]
-        , if t.inBudget then
-            span [ class "pill budget" ] [ text "In BlockPQR budget" ]
-
-          else
-            text ""
         ]
 
 

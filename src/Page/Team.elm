@@ -38,9 +38,6 @@ viewTeam data team =
 
         releases =
             List.filter (\r -> List.member team.id r.teams) data.releases
-
-        lineItems =
-            Data.proposalItems data |> List.filter (\( _, li ) -> List.member team.id li.teams)
     in
     div []
         [ View.pageHeader "Team"
@@ -49,18 +46,12 @@ viewTeam data team =
             , p []
                 [ strong [] [ text "Carried by: " ]
                 , text team.carriedBy
-                , if team.inBudget then
-                    span [ class "pill budget" ] [ text "In BlockPQR's 2027/8 budget" ]
-
-                  else
-                    text ""
                 ]
             ]
         , div [ class "stats" ]
             [ statBox (String.fromInt (List.length led)) "workstreams led"
             , statBox (String.fromInt (List.length contributes)) "workstreams contributed to"
             , statBox (String.fromInt (List.length ownedTasks)) "tasks owned"
-            , statBox (String.fromInt (List.length lineItems)) "proposal line items"
             ]
         , View.section "Tasks by window"
             [ div [ class "window-strip" ]
@@ -100,20 +91,6 @@ viewTeam data team =
 
              else
                 [ div [ class "chips" ] (List.map (\r -> View.releaseChip data r.id) releases) ]
-            )
-        , View.section "Proposal line items"
-            (if List.isEmpty lineItems then
-                [ p [ class "muted" ] [ text "None." ] ]
-
-             else
-                [ ul [ class "plain" ]
-                    (List.map
-                        (\( part, li ) ->
-                            Html.li [] [ a [ Route.href Route.Proposal ] [ span [ class "mono muted" ] [ text li.id ], text (" " ++ part.title ++ " · " ++ li.title) ], text " ", View.coverageBadge li.coverage ]
-                        )
-                        lineItems
-                    )
-                ]
             )
         , View.section "Tasks this team owns" [ View.taskTable data True ownedTasks ]
         ]

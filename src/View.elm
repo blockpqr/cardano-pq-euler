@@ -1,6 +1,5 @@
 module View exposing
-    ( coverageBadge
-    , endOfMonth
+    ( endOfMonth
     , heatClass
     , impactPill
     , monthSpan
@@ -13,6 +12,7 @@ module View exposing
     , teamChip
     , teamChips
     , workstreamChip
+    , windowPill
     , workstreamChips
     )
 
@@ -132,26 +132,6 @@ impactPill impact =
     span [ class ("pill impact-" ++ String.toLower impact) ] [ text impact ]
 
 
-coverageBadge : String -> Html msg
-coverageBadge coverage =
-    let
-        label =
-            case coverage of
-                "covered" ->
-                    "Covered"
-
-                "partial" ->
-                    "Partly covered"
-
-                "ecosystem" ->
-                    "Mostly ecosystem"
-
-                other ->
-                    other
-    in
-    span [ class ("pill coverage-" ++ coverage) ] [ text label ]
-
-
 ownerMark : Maybe Ownership -> Html msg
 ownerMark role =
     case role of
@@ -202,6 +182,13 @@ sourceLabel s =
             "Euler plan"
 
 
+{-| A 2027 window as a coloured pill; each window keeps its colour across pages.
+-}
+windowPill : Data -> Int -> Html msg
+windowPill data w =
+    span [ class ("wpill w" ++ String.fromInt w) ] [ text (Data.windowById data w |> Maybe.map .label |> Maybe.withDefault "") ]
+
+
 taskTable : Data -> Bool -> List WorkTask -> Html msg
 taskTable data showWorkstream tasks =
     if List.isEmpty tasks then
@@ -228,17 +215,17 @@ taskTable data showWorkstream tasks =
                         (\t ->
                             tr []
                                 (List.concat
-                                    [ [ td [ class "mono nowrap" ] [ text t.id ]
-                                      , td [] [ text t.title ]
+                                    [ [ td [ class "nowrap c-id" ] [ span [ class "task-id" ] [ text t.id ] ]
+                                      , td [ class "c-what" ] [ text t.title ]
                                       ]
                                     , if showWorkstream then
-                                        [ td [] [ workstreamChip data t.workstream ] ]
+                                        [ td [ class "c-ws" ] [ workstreamChip data t.workstream ] ]
 
                                       else
                                         []
-                                    , [ td [ class "nowrap" ] [ text (Data.windowById data t.window |> Maybe.map .label |> Maybe.withDefault "") ]
-                                      , td [ class "muted" ] [ text t.evidence ]
-                                      , td [ class "muted nowrap" ] [ text (sourceLabel t.source) ]
+                                    , [ td [ class "nowrap c-when" ] [ windowPill data t.window ]
+                                      , td [ class "muted c-done" ] [ text t.evidence ]
+                                      , td [ class "nowrap c-src" ] [ span [ class "source" ] [ text (sourceLabel t.source) ] ]
                                       ]
                                     ]
                                 )
