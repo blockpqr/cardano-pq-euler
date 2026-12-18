@@ -413,20 +413,14 @@ load toMsg =
 
 
 {-| A data file that may be absent: the budget stays out of the repository until it is published.
+Any failure, including a stale cached copy in an older format, hides the page instead of
+breaking the site.
 -}
 optional : String -> Decoder a -> Task Http.Error (Maybe a)
 optional name decoder =
     get name decoder
         |> Task.map Just
-        |> Task.onError
-            (\err ->
-                case err of
-                    Http.BadStatus 404 ->
-                        Task.succeed Nothing
-
-                    _ ->
-                        Task.fail err
-            )
+        |> Task.onError (\_ -> Task.succeed Nothing)
 
 
 taskAndMap : Task x a -> Task x (a -> b) -> Task x b
@@ -438,7 +432,7 @@ get : String -> Decoder a -> Task Http.Error a
 get name decoder =
     Http.task
         { method = "GET"
-        , headers = []
+        , headers = [ Http.header "Cache-Control" "no-cache" ]
         , url = "data/" ++ name ++ ".json"
         , body = Http.emptyBody
         , resolver = Http.stringResolver (resolve name decoder)
